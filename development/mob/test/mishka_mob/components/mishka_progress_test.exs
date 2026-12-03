@@ -144,4 +144,24 @@ defmodule MishkaMob.Components.MishkaProgressTest do
       refute Map.has_key?(MishkaProgress.progress(value: 60).props, :height)
     end
   end
+
+  describe "segments" do
+    test "a share of zero or less is left out rather than sent as a Compose weight" do
+      red = 0xFFB3564E
+      black = 0xFF1A1917
+      blue = 0xFF5B7CA8
+
+      flat =
+        MishkaProgress.progress(
+          value: 50,
+          render: :box,
+          segments: [{0, red}, {-1, black}, {1, blue}]
+        )
+        |> Mob.ScreenCase.flatten()
+
+      colors = for %{props: %{background: c}} <- flat, c in [red, black, blue], do: c
+      assert colors == [blue]
+      refute Enum.any?(flat, &(is_number(&1.props[:weight]) and &1.props[:weight] <= 0))
+    end
+  end
 end
