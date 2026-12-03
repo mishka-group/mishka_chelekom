@@ -129,7 +129,7 @@ defmodule <%= @module %> do
           |> put_some(:font_weight, Map.get(props, :font_weight) || :semibold)
           |> put_some(:letter_spacing, Map.get(props, :letter_spacing) || 0.16)
           |> put_some(:text_color, Map.get(props, :color) || :muted)
-          |> put_some(:font_family, Map.get(props, :font_family))
+          |> put_some(:font, Map.get(props, :font_family))
           |> put_some(:max_lines, Map.get(props, :max_lines) || 1)
         )
 

@@ -116,7 +116,7 @@ defmodule <%= @module %> do
             %{}
             |> put_some(:text_size, Map.get(props, :subtitle_size) || :sm)
             |> put_some(:text_color, Map.get(props, :subtitle_color) || :muted)
-            |> put_some(:font_family, Map.get(props, :subtitle_font))
+            |> put_some(:font, Map.get(props, :subtitle_font))
             |> put_some(:letter_spacing, Map.get(props, :subtitle_tracking))
             |> put_some(:max_lines, Map.get(props, :subtitle_lines) || 1)
           )

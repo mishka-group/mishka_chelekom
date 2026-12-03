@@ -40,6 +40,11 @@
   CMS bundles into `priv/cms_ui_kits` at the project version, or at `--bundle-version`
 
 ### Bug fixes:
+- **Mob**: the new components — `MishkaListRow`, `MishkaSectionLabel`, `MishkaPageHeader`,
+  `MishkaParagraph` and `MishkaSheet` — put their face on the node as Mob's **`font`** key. Mob's
+  Text reads `font`; a `font_family` prop on a Text node is ignored, so a glyph or mono line asked
+  for by the caller would silently draw in the app's face (the same defect PR #564 fixed in the
+  chart components). Each usage-rules page says so
 - **Breaking**: `flash_group/1` names each of its flashes after its own `id`: `<id>-info`,
   `<id>-error`, `<id>-client-error` and `<id>-server-error`, which is `flash-group-info`,
   `flash-group-error`, `flash-group-client-error` and `flash-group-server-error` by default. The

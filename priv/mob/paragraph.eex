@@ -65,7 +65,7 @@ defmodule <%= @module %> do
           |> put_some(:letter_spacing, Map.get(props, :tracking))
           |> put_some(:text_align, Map.get(props, :align))
           |> put_some(:max_lines, Map.get(props, :lines))
-          |> put_some(:font_family, Map.get(props, :font_family))
+          |> put_some(:font, Map.get(props, :font_family))
           |> put_some(:id, Map.get(props, :id))
         )
 
