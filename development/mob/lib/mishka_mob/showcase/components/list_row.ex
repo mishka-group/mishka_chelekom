@@ -54,10 +54,13 @@ defmodule MishkaMob.Showcase.Components.ListRow do
         />
         """,
         render: fn _assigns ->
+          # The gallery ships no icon font, so the live preview draws a node in
+          # the leading slot — the same slot `icon` fills in an app that has
+          # one. The code above is the call an app makes.
+          gear = ~MOB(<Text text="⚙️" text_size={18} />)
+
           MishkaMob.Components.MishkaListRow.list_row(%{
-            icon: "settings",
-            icon_size: 20,
-            icon_color: :on_surface,
+            leading: gear,
             title: "Settings",
             sub: "Account, appearance, data",
             title_weight: :semibold,
