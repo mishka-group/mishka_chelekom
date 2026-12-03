@@ -1,6 +1,9 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Features:
+- **Mob**: `MishkaPageHeader` joins the component set — the display title and the mono line under it,
+  with the Dynamic Type cap the design needs (a 28sp title at 235% wraps mid-word without one), an
+  optional trailing control in the same row, and every size, weight, colour and gap as a prop.
 - **Mob**: `MishkaListRow` and `MishkaSectionLabel` join the component set. `ListRow` is the row a
   settings screen rebuilt by hand — an icon or any leading node, a semibold title, a muted second
   line, a trailing chevron, switch or string, and `on_tap` / `on_long_press` wired the way the

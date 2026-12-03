@@ -65,6 +65,7 @@ defmodule MishkaMob.Components do
     {:mishka_number_formatter, MishkaMob.Components.MishkaNumberFormatter},
     {:mishka_otp_field, MishkaMob.Components.MishkaOtpField},
     {:mishka_overflow_list, MishkaMob.Components.MishkaOverflowList},
+    {:mishka_page_header, MishkaMob.Components.MishkaPageHeader},
     {:mishka_pill, MishkaMob.Components.MishkaPill},
     {:mishka_pills_input, MishkaMob.Components.MishkaPillsInput},
     {:mishka_popover, MishkaMob.Components.MishkaPopover},

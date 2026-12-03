@@ -90,6 +90,8 @@ defmodule MishkaMob.Showcase do
     {MishkaMob.Showcase.Components.ListRow, :mishka_list_row, MishkaMob.Components.MishkaListRow},
     {MishkaMob.Showcase.Components.SectionLabel, :mishka_section_label,
      MishkaMob.Components.MishkaSectionLabel},
+    {MishkaMob.Showcase.Components.PageHeader, :mishka_page_header,
+     MishkaMob.Components.MishkaPageHeader},
     {MishkaMob.Showcase.Components.Dock, :mishka_dock, MishkaMob.Components.MishkaDock,
      [mishka_dock_item: MishkaMob.Components.MishkaDockItem]},
     {MishkaMob.Showcase.Components.Mark, :mishka_mark, MishkaMob.Components.MishkaMark},
