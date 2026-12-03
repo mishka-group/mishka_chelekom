@@ -92,6 +92,16 @@ defmodule MishkaMob.Components.MishkaListRowTest do
     end
   end
 
+  describe "fonts" do
+    test "the glyph's face reaches the node as Mob's `font`" do
+      node = MishkaListRow.list_row(%{title: "A", icon: "settings", icon_font: "symbols"})
+      glyph = Enum.find(find_all(node, :text), &(&1.props[:text] == "settings"))
+
+      assert glyph.props.font == "symbols"
+      refute Map.has_key?(glyph.props, :font_family)
+    end
+  end
+
   describe "events" do
     test "a bare tag becomes the {pid, tag} pair the renderer registers" do
       node = MishkaListRow.list_row(%{title: "Tap me", on_tap: :open_settings})

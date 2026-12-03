@@ -143,7 +143,7 @@ defmodule MishkaMob.Components.MishkaListRow do
     %{}
     |> put_some(:text_size, Map.get(map, :size))
     |> put_some(:text_color, Map.get(map, :color))
-    |> put_some(:font_family, Map.get(map, :font))
+    |> put_some(:font, Map.get(map, :font))
   end
 
   defp body(_props, children) when children != [] do

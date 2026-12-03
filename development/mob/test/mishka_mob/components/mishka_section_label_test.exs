@@ -68,6 +68,16 @@ defmodule MishkaMob.Components.MishkaSectionLabelTest do
     end
   end
 
+  describe "fonts" do
+    test "the label's face reaches the node as Mob's `font`, never `font_family`" do
+      node = MishkaSectionLabel.section_label(%{label: "A", font_family: "mono"})
+      label = Enum.find(find_all(node, :text), &(&1.props[:text] == "A"))
+
+      assert label.props.font == "mono"
+      refute Map.has_key?(label.props, :font_family)
+    end
+  end
+
   describe "trailing and tail" do
     test "a string trailing takes its own tap and size" do
       node =

@@ -33,6 +33,16 @@ defmodule MishkaMob.Components.MishkaPageHeaderTest do
     end
   end
 
+  describe "fonts" do
+    test "the subtitle's face reaches the node as Mob's `font`" do
+      node = MishkaPageHeader.page_header(%{title: "A", subtitle: "B", subtitle_font: "mono"})
+      sub = Enum.find(find_all(node, :text), &(&1.props[:text] == "B"))
+
+      assert sub.props.font == "mono"
+      refute Map.has_key?(sub.props, :font_family)
+    end
+  end
+
   describe "defaults already look like a page header" do
     test "the title is the display size, bold, on the surface, capped" do
       node = MishkaPageHeader.page_header(%{title: "Plain"})

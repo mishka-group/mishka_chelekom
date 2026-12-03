@@ -1,6 +1,11 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Features:
+- **Mob**: `MishkaSheet` joins the component set — the scrim, the bottom-anchored paper with its
+  rounded top, the close disc and centred title, and the body inside a **Scroll** so a sheet taller
+  than the window keeps its commit reachable (a bottom-anchored column loses its tail silently on a
+  device). `commit` slots the sheet's one completion inside it; `scrim_color`, `background`,
+  `corner_radius`, the insets and the close disc's size are props.
 - **Mob**: `MishkaParagraph` joins the component set — one block of body text with size, colour, weight,
   leading (default 1.5), tracking, alignment, a line cap and the face as props. It documents the
   platform limit it cannot cross: Mob's `Text` takes one string and one style, so inline emphasis is a

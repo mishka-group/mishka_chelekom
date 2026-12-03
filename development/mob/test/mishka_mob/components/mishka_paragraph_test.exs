@@ -37,10 +37,16 @@ defmodule MishkaMob.Components.MishkaParagraphTest do
           letter_spacing: 0.1,
           text_align: :center,
           max_lines: 2,
-          font_family: "mono"
+          font: "mono"
         ] do
       assert node.props[key] == value
     end
+  end
+
+  test "the face reaches the node as Mob's `font`" do
+    node = MishkaParagraph.paragraph(%{text: "A", font_family: "mono"})
+    assert node.props.font == "mono"
+    refute Map.has_key?(node.props, :font_family)
   end
 
   test "children replace the text" do

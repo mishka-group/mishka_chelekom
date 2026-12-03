@@ -81,6 +81,7 @@ defmodule MishkaMob.Components do
     {:mishka_section_label, MishkaMob.Components.MishkaSectionLabel},
     {:mishka_segmented_control, MishkaMob.Components.MishkaSegmentedControl},
     {:mishka_select, MishkaMob.Components.MishkaSelect},
+    {:mishka_sheet, MishkaMob.Components.MishkaSheet},
     {:mishka_semi_circle_progress, MishkaMob.Components.MishkaSemiCircleProgress},
     {:mishka_separator, MishkaMob.Components.MishkaSeparator},
     {:mishka_skeleton, MishkaMob.Components.MishkaSkeleton},
