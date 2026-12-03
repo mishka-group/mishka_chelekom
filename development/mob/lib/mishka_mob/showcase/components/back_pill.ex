@@ -4,8 +4,6 @@ defmodule MishkaMob.Showcase.Components.BackPill do
   """
   use MishkaMob.Showcase.Page
 
-  import Mob.Sigil
-
   alias MishkaMob.Showcase.Example
 
   @impl true

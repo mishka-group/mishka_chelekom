@@ -50,6 +50,9 @@
   CMS bundles into `priv/cms_ui_kits` at the project version, or at `--bundle-version`
 
 ### Bug fixes:
+- **Mob**: `MishkaEmptyState`'s description takes its own size, colour and line height, the three gaps
+  (heading→description, indicator, actions) and the spacing between actions are props, and
+  `title_letter_spacing` — documented but never reaching its Text — now does
 - **Mob**: the new components — `MishkaListRow`, `MishkaSectionLabel`, `MishkaPageHeader`,
   `MishkaParagraph` and `MishkaSheet` — put their face on the node as Mob's **`font`** key. Mob's
   Text reads `font`; a `font_family` prop on a Text node is ignored, so a glyph or mono line asked

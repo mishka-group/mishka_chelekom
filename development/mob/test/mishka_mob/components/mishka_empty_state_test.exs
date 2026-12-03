@@ -49,6 +49,45 @@ defmodule MishkaMob.Components.MishkaEmptyStateTest do
     end
   end
 
+  describe "typography and gaps" do
+    test "description type, gaps and action spacing are props" do
+      node =
+        ES.empty_state(
+          title: "A",
+          description: "B",
+          description_size: 13,
+          description_color: :primary,
+          description_line_height: 1.55,
+          text_gap: 9,
+          title_letter_spacing: 0.2
+        )
+
+      desc = Enum.find(find_all(node, :text), &(&1.props[:text] == "B"))
+      assert desc.props.text_size == 13
+      assert desc.props.text_color == :primary
+      assert desc.props.line_height == 1.55
+
+      title = Enum.find(find_all(node, :text), &(&1.props[:text] == "A"))
+      assert title.props.letter_spacing == 0.2
+    end
+
+    test "the text gap reaches the spacer" do
+      node = ES.empty_state(title: "A", description: "B", text_gap: 9)
+      assert Enum.any?(find_all(node, :spacer), &(&1.props[:size] == 9))
+    end
+
+    test "action spacing and the gap above them reach the row" do
+      node =
+        ES.empty_state(
+          [title: "A", align: :left, actions_gap: 20, actions_spacing: 10],
+          [],
+          actions()
+        )
+
+      assert Enum.any?(find_all(node, :spacer), &(&1.props[:size] == 20))
+    end
+  end
+
   describe "actions" do
     test "render beneath the text when given" do
       tree = ES.empty_state(%{title: "x"}, [], actions())
