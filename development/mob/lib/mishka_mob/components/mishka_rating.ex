@@ -18,6 +18,14 @@ defmodule MishkaMob.Components.MishkaRating do
   The defaults are the text characters `"★"` and `"☆"`, so a rating renders
   without an icon set.
 
+  ## A cell you can press twice
+
+  A star is two targets on the web: the left half sets a half and the right
+  half sets a whole. `tap_tags` is that row — two tags per cell, left then
+  right, flattened across `count` cells — and each half is a transparent box
+  laid over the glyph's half. The tags go through `MishkaMob.Components.Event`,
+  so a bare atom arrives at the screen as `{:tap, tag}`.
+
   ## Cells hug their glyph
 
   Every cell is a Box with `fill_width: false` and **no width or height**, so
@@ -52,7 +60,7 @@ defmodule MishkaMob.Components.MishkaRating do
   | Prop | Values | Default | Meaning |
   |------|--------|---------|---------|
   | `value` | number | `0` | The rating, in stars — `3.5` is three and a half. |
-  | `count` | integer | `5` | How many cells. |
+  | `count` | integer | `5` | How many cells. `max` is accepted as the same prop. |
   | `size` | number | `22` | A string glyph's text size. Cells hug their glyph. |
   | `gap` | number | `2` | Space between cells. |
   | `icon` | string, node, or list of nodes | `"★"` | A full cell. |
@@ -60,6 +68,8 @@ defmodule MishkaMob.Components.MishkaRating do
   | `color` | color token / ARGB int | `:amber_500` | A string `icon`'s ink. |
   | `empty_color` | color token / ARGB int | `color` | A string `empty_icon`'s ink. |
   | `half` | boolean | `true` | Draw the half step when the value has one. |
+  | `tap_tags` | list of atoms or `{pid, tag}` pairs | unset | One tag per half step, left then right. Makes each cell report `{:tap, tag}` — see "A cell you can press twice". |
+  | `on_tap` | event tag | unset | The whole row one target, when a per-half tag is more than the caller needs. |
   | `id` | string | unset | Native testTag on the row. |
 
   Children are ignored; the row is data.
@@ -68,6 +78,8 @@ defmodule MishkaMob.Components.MishkaRating do
   """
 
   import Mob.Sigil
+
+  alias MishkaMob.Components.Event
 
   @doc """
   Composite expander (`<MishkaRating />`). Delegates to `rating/1`.
@@ -90,6 +102,35 @@ defmodule MishkaMob.Components.MishkaRating do
     </Row>
     """
     |> put(:id, Map.get(props, :id))
+    |> put(:on_tap, Event.handler(Map.get(props, :on_tap)))
+  end
+
+  # Two transparent halves over one glyph: the left tag sets a half, the right
+  # sets a whole. The row is exactly one glyph wide and tall, so it cannot
+  # steal a neighbour's press.
+  defp tappable(node, nil, _index, _size), do: node
+
+  defp tappable(node, tags, index, size) do
+    left = Event.handler(Enum.at(tags, index * 2 - 2))
+    right = Event.handler(Enum.at(tags, index * 2 - 1))
+
+    %{
+      type: :box,
+      props: %{fill_width: false},
+      children: [
+        node,
+        %{
+          type: :row,
+          props: %{width: size, height: size},
+          children: [
+            %{type: :box, props: %{width: size / 2, height: size}, children: []}
+            |> put(:on_tap, left),
+            %{type: :box, props: %{width: size / 2, height: size}, children: []}
+            |> put(:on_tap, right)
+          ]
+        }
+      ]
+    }
   end
 
   defp cells(props) do
@@ -97,14 +138,21 @@ defmodule MishkaMob.Components.MishkaRating do
     color = setting(props, :color, :amber_500)
     empty_color = setting(props, :empty_color, color)
     gap = setting(props, :gap, 2)
-    count = setting(props, :count, 5)
+    count = setting(props, :count, Map.get(props, :max) || 5)
     value = setting(props, :value, 0)
     full = trunc(value)
     half? = truthy?(Map.get(props, :half, true)) and value - full >= 0.5
 
+    tags = Map.get(props, :tap_tags)
+
     if count > 0 do
       1..count
-      |> Enum.map(&star(cell(&1, full, half?), props, size, color, empty_color))
+      |> Enum.map(
+        &(&1
+          |> cell(full, half?)
+          |> star(props, size, color, empty_color)
+          |> tappable(tags, &1, size))
+      )
       |> Enum.intersperse(gap_node(gap))
     else
       []

@@ -10,7 +10,7 @@
     mob: [
       composite_tag: "rating",
       function: "rating",
-      kit: []
+      kit: ["event"]
     ],
     docs: [
       stateful: false,

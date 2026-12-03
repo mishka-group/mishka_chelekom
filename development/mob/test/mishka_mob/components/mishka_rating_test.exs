@@ -40,6 +40,52 @@ defmodule MishkaMob.Components.MishkaRatingTest do
     end
   end
 
+  describe "taps" do
+    test "tap_tags puts two targets over each cell, left then right" do
+      tags = for i <- 1..10, do: :"star_#{i}"
+      node = MishkaMob.Components.MishkaRating.rating(value: 0, tap_tags: tags)
+
+      first = hd(cells(node))
+
+      # The cell box holds the glyph and the pair of transparent halves.
+      row = Enum.find(first.children, &(&1.type == :row))
+      assert row.props.width == 22
+      assert row.props.height == 22
+
+      [left, right] = row.children
+      assert left.props.on_tap == {self(), :star_1}
+      assert right.props.on_tap == {self(), :star_2}
+      assert left.props.width == 11
+    end
+
+    test "the nth cell carries the nth pair, flattened across cells" do
+      tags = for i <- 1..10, do: :"star_#{i}"
+      node = MishkaMob.Components.MishkaRating.rating(value: 0, count: 3, tap_tags: tags)
+
+      [first, second, third] = cells(node)
+
+      first_tag = fn cell ->
+        row = Enum.find(cell.children, &(is_map(&1) and Map.get(&1, :type) == :row))
+        row.children |> hd() |> Map.get(:props) |> Map.get(:on_tap)
+      end
+
+      assert first_tag.(first) == {self(), :star_1}
+      assert first_tag.(second) == {self(), :star_3}
+      assert first_tag.(third) == {self(), :star_5}
+    end
+
+    test "no tags leaves the cell exactly as it was" do
+      node = MishkaMob.Components.MishkaRating.rating(value: 2)
+      first = hd(cells(node))
+
+      assert Enum.find(first.children, &(&1.type == :row)) == nil
+    end
+
+    test "max is the same prop as count" do
+      assert length(cells(MishkaMob.Components.MishkaRating.rating(value: 0, max: 3))) == 3
+    end
+  end
+
   describe "the default ink" do
     # An atom that is neither a theme token nor a palette colour reaches native
     # as a string: iOS draws it fully transparent, Android in the fallback text
