@@ -1,6 +1,13 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Features:
+- **Mob**: `MishkaListRow` and `MishkaSectionLabel` join the component set. `ListRow` is the row a
+  settings screen rebuilt by hand — an icon or any leading node, a semibold title, a muted second
+  line, a trailing chevron, switch or string, and `on_tap` / `on_long_press` wired the way the
+  renderer registers them. `SectionLabel` is the line above a group: a short rule, a small tracked
+  label and an optional trailing control, with `uppercase` left to the caller because upcasing a
+  script without case is a no-op that reads as a mistake. Both draw their defaults from the theme
+  and take every one of them as a prop
 - `mix mishka.ui.gen.headless.components` takes `--import` (`-i`), `--helpers` and `--global` (`-g`), as the styled batch task does. `--import` writes a separate `<App>Web.Components.MishkaHeadlessComponents` macro for the headless modules, `--helpers` adds each component's helper functions to it, and `--global` appends `use` of it to `html_helpers/0`; the styled imports are left as they are, and the task warns when both macros would import the same function name. `mix mishka.ui.uninstall --headless` keeps the macro in step [#514](https://github.com/mishka-group/mishka_chelekom/issues/514) [#555](https://github.com/mishka-group/mishka_chelekom/pull/555)
 - **Mob**: `MishkaCalendar` joins the component set — one headless calendar with four views:
   a month grid (computed or from laid-out weeks, with single/multiple/range selection, bounds
