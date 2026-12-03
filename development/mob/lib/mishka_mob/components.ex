@@ -48,6 +48,7 @@ defmodule MishkaMob.Components do
     {:mishka_floating_indicator, MishkaMob.Components.MishkaFloatingIndicator},
     {:mishka_floating_window, MishkaMob.Components.MishkaFloatingWindow},
     {:mishka_highlight, MishkaMob.Components.MishkaHighlight},
+    {:mishka_icon, MishkaMob.Components.MishkaIcon},
     {:mishka_hue_slider, MishkaMob.Components.MishkaHueSlider},
     {:mishka_json_input, MishkaMob.Components.MishkaJsonInput},
     {:mishka_list_item, MishkaMob.Components.MishkaListItem},

@@ -1,6 +1,9 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Features:
+- **Mob**: `MishkaIcon` joins the component set — one glyph from the app's icon font with size,
+  colour, the face (`font`, not `font_family`) and the filled family variant as props. It draws no
+  hit area: a tappable glyph is `MishkaActionIcon`.
 - **Mob**: `MishkaSheet` joins the component set — the scrim, the bottom-anchored paper with its
   rounded top, the close disc and centred title, and the body inside a **Scroll** so a sheet taller
   than the window keeps its commit reachable (a bottom-anchored column loses its tail silently on a
