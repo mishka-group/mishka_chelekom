@@ -92,6 +92,8 @@ defmodule MishkaMob.Showcase do
      MishkaMob.Components.MishkaSectionLabel},
     {MishkaMob.Showcase.Components.PageHeader, :mishka_page_header,
      MishkaMob.Components.MishkaPageHeader},
+    {MishkaMob.Showcase.Components.Paragraph, :mishka_paragraph,
+     MishkaMob.Components.MishkaParagraph},
     {MishkaMob.Showcase.Components.Dock, :mishka_dock, MishkaMob.Components.MishkaDock,
      [mishka_dock_item: MishkaMob.Components.MishkaDockItem]},
     {MishkaMob.Showcase.Components.Mark, :mishka_mark, MishkaMob.Components.MishkaMark},

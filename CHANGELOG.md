@@ -1,6 +1,10 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Features:
+- **Mob**: `MishkaParagraph` joins the component set — one block of body text with size, colour, weight,
+  leading (default 1.5), tracking, alignment, a line cap and the face as props. It documents the
+  platform limit it cannot cross: Mob's `Text` takes one string and one style, so inline emphasis is a
+  second paragraph rather than a bold clause inside the first.
 - **Mob**: `MishkaPageHeader` joins the component set — the display title and the mono line under it,
   with the Dynamic Type cap the design needs (a 28sp title at 235% wraps mid-word without one), an
   optional trailing control in the same row, and every size, weight, colour and gap as a prop.
