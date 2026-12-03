@@ -65,8 +65,63 @@ defmodule MishkaMob.Components.MishkaStatBarTest do
       assert label.props.text_size == 15
       assert label.props.text_color == 0xFF112233
       assert value.props.font_weight == "semibold"
-      assert label.props.font_family == "mono"
+      assert label.props.font == "mono"
+      refute Map.has_key?(label.props, :font_family)
       assert bar, "the bar's height did not reach it"
+    end
+
+    test "font_family reaches every Text, leading glyph included, as `font`" do
+      texts =
+        MishkaStatBar.stat_bar(
+          leading: "●",
+          label: "Storage",
+          value_text: "90%",
+          font_family: "mono"
+        )
+        |> Mob.ScreenCase.flatten()
+        |> Enum.filter(&(&1.type == :text))
+
+      assert [_, _, _] = texts
+      assert Enum.all?(texts, &(&1.props[:font] == "mono"))
+      refute Enum.any?(texts, &Map.has_key?(&1.props, :font_family))
+    end
+
+    test "with no font_family no Text carries a font key, so the theme's font applies" do
+      texts =
+        MishkaStatBar.stat_bar(leading: "●", label: "Storage", value_text: "90%")
+        |> Mob.ScreenCase.flatten()
+        |> Enum.filter(&(&1.type == :text))
+
+      assert [_, _, _] = texts
+
+      refute Enum.any?(
+               texts,
+               &(Map.has_key?(&1.props, :font) or Map.has_key?(&1.props, :font_family))
+             )
+    end
+
+    test "a zero or negative gap leaves no flexible Spacer behind" do
+      for gap <- [0, 0.0, -4] do
+        spacers =
+          MishkaStatBar.stat_bar(
+            leading: "●",
+            leading_gap: gap,
+            label: "Storage",
+            label_flex: 1.0,
+            label_gap: gap,
+            value_text: "90%",
+            value: 1.0,
+            gap: gap
+          )
+          |> Mob.ScreenCase.flatten()
+          |> Enum.filter(&(&1.type == :spacer))
+
+        # A Spacer with neither a positive size nor a weight is flexible on iOS.
+        assert Enum.all?(spacers, fn %{props: props} ->
+                 Map.has_key?(props, :weight) or (is_number(props[:size]) and props[:size] > 0)
+               end),
+               "gap #{inspect(gap)} sent a flexible Spacer"
+      end
     end
   end
 
