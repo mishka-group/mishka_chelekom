@@ -142,6 +142,12 @@ defmodule MishkaMob.Device.SegmentedControlTest do
     assert state_of("sc-off-low") == "idle", "a disabled control responded to a tap"
   end
 
+  test "a plain text-only strip draws its labels" do
+    assert_text("Page")
+    assert_text("Percent")
+    assert_text("Minutes")
+  end
+
   test "the page renders every example and the props table" do
     for heading <- [
           "Always one selected",

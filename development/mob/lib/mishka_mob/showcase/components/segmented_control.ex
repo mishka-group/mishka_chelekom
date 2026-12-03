@@ -241,6 +241,54 @@ defmodule MishkaMob.Showcase.Components.SegmentedControl do
         end
       },
       %Example{
+        title: "A plain strip, sized to a dense form",
+        description:
+          "A text-only strip at 34pt in a 16pt trough — the control a form uses to switch the unit " <>
+            "a value is typed in. No icons, tighter radii, smaller labels: all of it props.",
+        code: ~S"""
+        <MishkaSegmentedControl
+          value={@unit}
+          on_change={:unit}
+          height={34}
+          segment_height={28}
+          track_padding={3}
+          corner_radius={16}
+          segment_radius={13}
+          padding={0}
+          segment_width={72}
+          text_size={12.5}
+          font_weight={:semibold}
+        >
+          <MishkaSegmentedControlOption id={:page} label="Page" />
+          <MishkaSegmentedControlOption id={:percent} label="Percent" />
+          <MishkaSegmentedControlOption id={:minutes} label="Minutes" />
+        </MishkaSegmentedControl>
+        """,
+        render: fn assigns ->
+          ~MOB"""
+          <Row fill_width={true}>
+            <MishkaSegmentedControl
+              value={@sc_view}
+              on_change={:sc_view}
+              height={34}
+              segment_height={28}
+              track_padding={3}
+              corner_radius={16}
+              segment_radius={13}
+              padding={0}
+              segment_width={72}
+              text_size={12.5}
+              font_weight={:semibold}
+            >
+              <MishkaSegmentedControlOption id={:day} label="Page" />
+              <MishkaSegmentedControlOption id={:week} label="Percent" />
+              <MishkaSegmentedControlOption id={:month} label="Minutes" />
+            </MishkaSegmentedControl>
+          </Row>
+          """
+        end
+      },
+      %Example{
         title: "Disabled",
         description:
           "One segment, or the whole control. A locked control is greyed, not accented.",

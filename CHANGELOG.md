@@ -1,6 +1,10 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Features:
+- **Mob**: `MishkaSegmentedControl` shows the plain text-only strip in its gallery — a 34pt control
+  in a 16pt trough with tighter radii and no icons, the shape a dense form uses to switch the unit a
+  value is typed in. Every value there was already a prop; the example is the proof, with a device
+  test.
 - **Mob**: `MishkaIcon` joins the component set — one glyph from the app's icon font with size,
   colour, the face (`font`, not `font_family`) and the filled family variant as props. It draws no
   hit area: a tappable glyph is `MishkaActionIcon`.
