@@ -24,6 +24,7 @@ defmodule MishkaMob.Components do
     {:mishka_angle_slider, MishkaMob.Components.MishkaAngleSlider},
     {:mishka_autocomplete, MishkaMob.Components.MishkaAutocomplete},
     {:mishka_avatar, MishkaMob.Components.MishkaAvatar},
+    {:mishka_back_pill, MishkaMob.Components.MishkaBackPill},
     {:mishka_burger, MishkaMob.Components.MishkaBurger},
     {:mishka_calendar, MishkaMob.Components.MishkaCalendar},
     {:mishka_card, MishkaMob.Components.MishkaCard},
