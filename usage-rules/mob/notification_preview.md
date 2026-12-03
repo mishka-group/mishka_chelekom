@@ -22,4 +22,6 @@ the app that wants to arm the notification does that itself.
 ## Headless
 
 `background`, `corner_radius`, `padding`, every text size and colour, `app_font`,
-`line_gap`, `body_gap` and `icon_gap` are props. Nothing is styled for you.
+`app_letter_spacing`, `body_line_height`, `line_gap`, `body_gap` and `icon_gap` are props.
+Nothing is styled for you. A gap of `0` draws no space at all, and without an `icon` there is no
+`icon_gap` either.

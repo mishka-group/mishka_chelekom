@@ -117,10 +117,23 @@ defmodule MishkaMob.Showcase.Components.NotificationPreview do
       %{name: "title", type: "string", default: "nil", description: "The notification's title."},
       %{name: "body", type: "string", default: "nil", description: "Its body, which may wrap."},
       %{
+        name: "layout",
+        type: ":inline / :stacked",
+        default: ":inline",
+        description: "The mark beside the text, or above it on its own line."
+      },
+      %{
         name: "icon",
         type: "string / node / nodes",
         default: "nil",
         description: "The app mark."
+      },
+      %{name: "icon_size", type: "number", default: "18", description: "A string mark's size."},
+      %{
+        name: "icon_color",
+        type: "color / ARGB",
+        default: "unset",
+        description: "A string mark's ink."
       },
       %{
         name: "background",
@@ -130,11 +143,68 @@ defmodule MishkaMob.Showcase.Components.NotificationPreview do
       },
       %{name: "corner_radius", type: "number", default: "0", description: "The card's corners."},
       %{name: "padding", type: "number", default: "12", description: "Inside the card."},
+      %{name: "app_size", type: "number", default: "10", description: "The first line's size."},
+      %{
+        name: "app_color",
+        type: "color / ARGB",
+        default: ":muted",
+        description: "The first line's ink."
+      },
       %{
         name: "app_font",
         type: "string",
         default: "unset",
         description: "The first line's face."
+      },
+      %{
+        name: "app_letter_spacing",
+        type: "number",
+        default: "unset",
+        description: "Tracking on the first line."
+      },
+      %{name: "title_size", type: "number", default: "13", description: "The title's size."},
+      %{
+        name: "title_color",
+        type: "color / ARGB",
+        default: ":on_surface",
+        description: "The title's ink."
+      },
+      %{
+        name: "title_weight",
+        type: "string",
+        default: "unset",
+        description: "The title's font weight."
+      },
+      %{name: "body_size", type: "number", default: "12", description: "The body's size."},
+      %{
+        name: "body_line_height",
+        type: "number",
+        default: "unset",
+        description: "The body's line-height multiplier."
+      },
+      %{
+        name: "body_color",
+        type: "color / ARGB",
+        default: ":muted",
+        description: "The body's ink."
+      },
+      %{
+        name: "line_gap",
+        type: "number",
+        default: "3 (9 under :stacked)",
+        description: "Space between the lines; 0 draws none."
+      },
+      %{
+        name: "body_gap",
+        type: "number",
+        default: "5",
+        description: "Under :stacked, space between the title and the body."
+      },
+      %{
+        name: "icon_gap",
+        type: "number",
+        default: "10 (9 under :stacked)",
+        description: "Space between the mark and the text; none without an icon."
       },
       %{name: "body_max_lines", type: "integer", default: "3", description: "Body line cap."},
       %{name: "id", type: "string", default: "nil", description: "TestTag on the card."}
