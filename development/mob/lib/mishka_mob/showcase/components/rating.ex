@@ -20,6 +20,23 @@ defmodule MishkaMob.Showcase.Components.Rating do
   end
 
   @impl true
+  def mount(socket), do: Mob.Socket.assign(socket, :picked, 0.0)
+
+  @impl true
+  def handle(tag, socket) do
+    case Atom.to_string(tag) do
+      "pick_" <> step ->
+        case Integer.parse(step) do
+          {n, ""} -> Mob.Socket.assign(socket, :picked, n / 2)
+          _ -> socket
+        end
+
+      _other ->
+        socket
+    end
+  end
+
+  @impl true
   def examples do
     [
       %Example{
@@ -99,6 +116,33 @@ defmodule MishkaMob.Showcase.Components.Rating do
           </Column>
           """
         end
+      },
+      %Example{
+        title: "A star you can press twice",
+        description:
+          "`tap_tags` puts two targets over each cell: the left half sets a half, the right a " <>
+            "whole. Tap a cell and the value under the row follows.",
+        code: ~S"""
+        <MishkaRating value={@picked} tap_tags={@tags} />
+
+        def handle("pick_" <> step, socket) do
+          {n, ""} = Integer.parse(step)
+          Mob.Socket.assign(socket, :picked, n / 2)
+        end
+        """,
+        render: fn assigns ->
+          picked = Map.get(assigns, :picked, 0.0)
+          tags = for i <- 1..10, do: String.to_atom("pick_" <> Integer.to_string(i))
+          assigns = %{picked: picked, tags: tags}
+
+          ~MOB"""
+          <Column fill_width={true}>
+            <MishkaRating id="rating-pick" value={@picked} tap_tags={@tags} />
+            <Spacer size={8} />
+            <Text text={"Picked: " <> Float.to_string(@picked)} text_size={:sm} text_color={:muted} />
+          </Column>
+          """
+        end
       }
     ]
   end
@@ -150,6 +194,13 @@ defmodule MishkaMob.Showcase.Components.Rating do
         default: "true",
         description: "Draw the half step when the value has one."
       },
+      %{
+        name: "tap_tags",
+        type: "list of atoms",
+        default: "unset",
+        description: "Two per cell, left then right — each half reports {:tap, tag}."
+      },
+      %{name: "max", type: "integer", default: "count", description: "The same prop as count."},
       %{name: "id", type: "string", default: "nil", description: "Native testTag."}
     ]
   end
