@@ -55,6 +55,7 @@ A bar can be banded: `colors: [blue, orange, red, black]` divides the filled par
 `segments: [{0.5, blue}, {0.3, orange}, {0.2, black}]` sets the shares. Per row or once on the
 chart; a row may stay a flat `color` beside them. Bands are drawn, not blended — a fade is this
 with enough stops — and they stack from the start of the bar (left for a bar, up for a column).
+A band whose share is zero or less is left out, and a row with no band left keeps its flat fill.
 The bar's `corner_radius` clips them, so a pill bar of four bands is still a pill.
 
 ## What it does not do
