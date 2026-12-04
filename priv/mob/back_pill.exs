@@ -1,7 +1,7 @@
 [
   back_pill: [
     name: "back_pill",
-    category: "navigation",
+    category: "mob",
     doc_url: "https://mishka.tools/chelekom/docs/mob/back-pill",
     args: [type: ["back_pill"], only: ["back_pill"], helpers: [], module: ""],
     optional: [],

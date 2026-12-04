@@ -244,6 +244,14 @@ defmodule <%= @module %> do
 
   defp spacer([], _gap), do: []
 
+  # A zero gap is no gap. `<Spacer size={0} />` is not nothing to the
+  # renderer: a spacer with no positive size gets `weight: 1` from
+  # `mobChildWeight`, so a zero gap beside the weighted text column took half
+  # the row and squeezed the body. Kati's book-detail *Follow* row showed it —
+  # "Follow John Siddique" truncated with half the row empty, because
+  # `SettingsList.row/4` passes `trailing_gap: 0`.
+  defp spacer(_slot, gap) when is_number(gap) and gap <= 0, do: []
+
   defp spacer(_slot, gap) do
     assigns = %{gap: gap}
     [~MOB"<Spacer size={@gap} />"]

@@ -1,7 +1,7 @@
 [
   section_label: [
     name: "section_label",
-    category: "data display",
+    category: "mob",
     doc_url: "https://mishka.tools/chelekom/docs/mob/section-label",
     args: [type: ["section_label"], only: ["section_label"], helpers: [], module: ""],
     optional: [],

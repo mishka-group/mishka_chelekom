@@ -1,7 +1,7 @@
 [
   list_row: [
     name: "list_row",
-    category: "data display",
+    category: "mob",
     doc_url: "https://mishka.tools/chelekom/docs/mob/list-row",
     args: [type: ["list_row"], only: ["list_row"], helpers: [], module: ""],
     optional: [],

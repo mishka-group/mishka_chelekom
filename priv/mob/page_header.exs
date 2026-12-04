@@ -1,7 +1,7 @@
 [
   page_header: [
     name: "page_header",
-    category: "data display",
+    category: "mob",
     doc_url: "https://mishka.tools/chelekom/docs/mob/page-header",
     args: [type: ["page_header"], only: ["page_header"], helpers: [], module: ""],
     optional: [],

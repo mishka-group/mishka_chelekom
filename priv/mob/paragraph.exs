@@ -1,7 +1,7 @@
 [
   paragraph: [
     name: "paragraph",
-    category: "data display",
+    category: "mob",
     doc_url: "https://mishka.tools/chelekom/docs/mob/paragraph",
     args: [type: ["paragraph"], only: ["paragraph"], helpers: [], module: ""],
     optional: [],

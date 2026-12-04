@@ -1,7 +1,7 @@
 [
   icon: [
     name: "icon",
-    category: "data display",
+    category: "mob",
     doc_url: "https://mishka.tools/chelekom/docs/mob/icon",
     args: [type: ["icon"], only: ["icon"], helpers: [], module: ""],
     optional: [],
