@@ -65,7 +65,8 @@ defmodule MishkaMob.ShowcaseTest do
                "Forms",
                "Layout",
                "Navigation",
-               "Overlays"
+               "Overlays",
+               "Typography"
              ]
     end
 

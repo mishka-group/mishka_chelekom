@@ -195,8 +195,15 @@ defmodule MishkaMob.GeneratedComponentsTest do
     test "the rendered tree is one the native layer can actually draw" do
       for path <- templates() do
         module = compiled_module(Generated.Plain, "", component_name(path))
+        tree = module.expand(%{}, [], %{screen: self()})
 
-        assert_renderable(module.expand(%{}, [], %{screen: self()}), extra: [:canvas])
+        # A text component called with no content has nothing to draw, and says
+        # so with `[]` — `MishkaParagraph` and `MishkaIcon` are the two. That is
+        # a legal slot in a parent's children; only a non-empty tree has to be a
+        # node the bridges know.
+        if is_list(tree),
+          do: assert(tree == [], "#{component_name(path)} expanded to #{inspect(tree)}"),
+          else: assert_renderable(tree, extra: [:canvas])
       end
     end
   end
