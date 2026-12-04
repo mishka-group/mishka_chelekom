@@ -1,5 +1,11 @@
 # Changelog for MishkaChelekom 0.0.11
 
+### Bug fixes:
+- **Mob**: `MishkaListRow` no longer draws a spacer for a zero gap. `<Spacer size={0} />` is not
+  inert: the renderer gives a sizeless spacer `weight: 1`, so a row called with `trailing_gap: 0`
+  put a phantom weighted sibling beside the text column and split the free space in half — a title
+  truncated with half the row empty. A non-positive gap now leaves no node.
+
 ### Features:
 - **Mob**: `MishkaSegmentedControl` takes per-option `leading` and `trailing` slots (a glyph beside the
   label, string or node, with their own size, face and gap), `segment_gap` between segments, and an

@@ -43,6 +43,24 @@ defmodule MishkaMob.Components.MishkaListRowTest do
       assert drawn =~ "Ada"
     end
 
+    # `<Spacer size={0} />` is not inert: `mobChildWeight` gives a sizeless
+    # spacer `weight: 1`, so a zero gap beside the weighted body took half the
+    # row. Found on a phone in Kati's book-detail Follow row.
+    test "a zero trailing gap leaves no weighted spacer in the row" do
+      node =
+        MishkaListRow.list_row(%{
+          leading: %{type: :box, props: %{width: 30, height: 30}, children: []},
+          title: "Follow John Siddique",
+          trailing: %{type: :box, props: %{width: 46, height: 28}, children: []},
+          trailing_gap: 0
+        })
+
+      assert Enum.all?(find_all(node, :spacer), &(&1.props[:size] != 0))
+
+      weighted = Enum.filter(node.children, &(Map.get(&1.props, :weight) == 1.0))
+      assert length(weighted) == 1, "only the text column may hold the free space"
+    end
+
     test "children replace the title and the sub" do
       node =
         MishkaListRow.list_row(%{title: "ignored", sub: "ignored too"}, [
