@@ -11,6 +11,11 @@ defmodule MishkaMob.Components.MishkaCardTest do
 
   defp slot(type, children), do: %{type: type, props: %{}, children: children}
 
+  test "on_long_press reaches the node" do
+    node = MishkaMob.Components.MishkaCard.card(%{on_long_press: :hold}, [])
+    assert node.props.on_long_press == {self(), :hold}
+  end
+
   describe "the surface" do
     test "is a Column carrying only the props it was given" do
       node = MishkaCard.card(%{background: :surface_raised, corner_radius: 22, padding: 17}, [])

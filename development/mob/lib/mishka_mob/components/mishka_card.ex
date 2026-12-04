@@ -83,6 +83,7 @@ defmodule MishkaMob.Components.MishkaCard do
   | `border_color` / `border_width` | color / number | unset | Outline. |
   | `align` | `:center`, `:leading`, … | unset | Cross-axis alignment, in either direction: a row's vertical, a column's horizontal. |
   | `on_tap` | event tag | unset | Makes the surface tappable. |
+  | `on_long_press` | event tag | unset | Long-press handler, where the platform has one. |
   | `id` | string | unset | Native testTag on the surface. |
 
   Every unset prop is left off the node entirely, not written as `nil`.
@@ -179,6 +180,7 @@ defmodule MishkaMob.Components.MishkaCard do
       |> put_some(:border_color, Map.get(props, :border_color))
       |> put_some(:border_width, Map.get(props, :border_width))
       |> put_some(:on_tap, Event.handler(Map.get(props, :on_tap)))
+      |> put_some(:on_long_press, Event.handler(Map.get(props, :on_long_press)))
       |> put_some(:id, Map.get(props, :id))
 
     base = put_some(base, :align, Map.get(props, :align))

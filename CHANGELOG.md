@@ -54,6 +54,9 @@
   CMS bundles into `priv/cms_ui_kits` at the project version, or at `--bundle-version`
 
 ### Bug fixes:
+- **Mob**: `MishkaCard` takes `on_long_press`, as every other tappable surface does, and
+  `MishkaChip`'s `font_family` reaches the label as Mob's `font` — a Text reads `font`, so a chip asked
+  for a mono label drew in the app's face instead
 - **Mob**: `MishkaScrollArea` accepts `lazy`, `on_end_reached`, `fill_width` and `accessibility_id` — a
   lazy list, the event it fires at its end, a scroller that spans its parent and a test tag on the
   node. `orientation` also takes the string form. They reached Kati's copy first and now reach every

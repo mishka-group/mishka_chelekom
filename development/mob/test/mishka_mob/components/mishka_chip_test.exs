@@ -6,6 +6,13 @@ defmodule MishkaMob.Components.MishkaChipTest do
 
   doctest MishkaMob.Components.MishkaChip
 
+  test "the label's face reaches the node as Mob's `font`" do
+    node = MishkaMob.Components.MishkaChip.chip(%{label: "A", font_family: "mono"})
+    label = Enum.find(find_all(node, :text), &(&1.props[:text] == "A"))
+    assert label.props.font == "mono"
+    refute Map.has_key?(label.props, :font_family)
+  end
+
   describe "shape" do
     test "is a pill-shaped tappable box holding its label" do
       node = MishkaChip.chip(label: "Elixir", on_toggle: :pick)
