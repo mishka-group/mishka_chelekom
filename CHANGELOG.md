@@ -1,6 +1,10 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Features:
+- **Mob**: `MishkaSegmentedControl` takes per-option `leading` and `trailing` slots (a glyph beside the
+  label, string or node, with their own size, face and gap), `segment_gap` between segments, and an
+  `on_tap` on any option. Unset slots are left off the option node, so an option that names only an id
+  and a label builds exactly the map it always did. The richer implementation is Kati's, merged back
 - **Mob**: `MishkaBackPill` joins the component set — the 44pt floating pill with a chevron and the
   name of where back goes, 64pt down and 21 in, with the chevron as a prop because a glyph does not
   mirror under RTL. Nil `on_tap`/`shadow` are scrubbed, so a disabled pill carries no dead handle.
