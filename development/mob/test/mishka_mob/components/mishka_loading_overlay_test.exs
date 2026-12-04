@@ -20,10 +20,13 @@ defmodule MishkaMob.Components.MishkaLoadingOverlayTest do
     assert {_pid, :__mishka_loading_ignore} = tree.props.on_tap
   end
 
-  test "uses the native indeterminate Progress — no value means it animates" do
+  test "draws a full bar rather than the platform's indeterminate one" do
     bar = find(MishkaLoadingOverlay.loading_overlay(%{visible: true}), :progress)
 
-    refute Map.has_key?(bar.props, :value)
+    # No `value` is Compose's INDETERMINATE bar: it animates forever,
+    # `waitForIdle()` never returns and every device test that visits the
+    # screen hangs. A full bar is chrome behind the caption instead.
+    assert bar.props.value == 1.0
   end
 
   test "an optional label renders under the indicator" do

@@ -130,6 +130,11 @@ defmodule <%= @module %> do
   # hugging panel is not expressible cross-platform. A Row hugs on both, but its
   # corner_radius is clipped only on Android — square on iOS. Fixed width is the
   # one construction that behaves the same on both.
+  # Mob's `Progress` with no `value` is the platform's INDETERMINATE bar: it
+  # animates forever, Compose never reaches `waitForIdle()`, and every device
+  # test that visits the screen hangs. A busy indicator with nothing to report
+  # draws a full bar instead — chrome behind a caption, not a claim about
+  # progress — and a caller that knows a fraction passes it.
   defp body(props, []) do
     label = Map.get(props, :label)
     color = Map.get(props, :color) || :primary
@@ -142,7 +147,7 @@ defmodule <%= @module %> do
     <Box width={width} padding={pad} align={:center} background={panel} corner_radius={:radius_lg}>
       <Column fill_width={true}>
         {centre(~MOB(<Box width={bar}>
-          <Progress color={color} />
+          <Progress color={color} value={1.0} />
         </Box>))}
         {caption(label, part_tag(props, "label"))}
       </Column>

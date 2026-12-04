@@ -54,6 +54,9 @@
   CMS bundles into `priv/cms_ui_kits` at the project version, or at `--bundle-version`
 
 ### Bug fixes:
+- **Mob**: `MishkaLoadingOverlay` draws a full bar instead of Mob's indeterminate `Progress`. An
+  indeterminate bar animates forever, `waitForIdle()` never returns and every device test that visits
+  the screen hangs; a busy indicator with nothing to report is chrome behind its caption
 - **Mob**: `MishkaCard` takes `on_long_press`, as every other tappable surface does, and
   `MishkaChip`'s `font_family` reaches the label as Mob's `font` — a Text reads `font`, so a chip asked
   for a mono label drew in the app's face instead
