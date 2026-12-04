@@ -45,6 +45,24 @@ not apply. The web showcase (`../web`) keeps it.
   genuinely needs it.
 - A new showcase component is **one module** implementing
   `use MishkaMob.Showcase.Page` + **one `register/1` line** — never a new screen.
+- **A `Text` styles with `font_weight` and `font` — never `weight` or
+  `font_family`.** Both bridges read `font` for the face and `font_weight` for
+  type; a bare `weight` on a Text is a layout weight for its parent, and
+  `font_family` is silently dropped. A component may *accept* `font_family` as
+  a prop, but it must reach the node as `font`.
+- **An empty slot draws nothing.** Return `[]` where a node list is expected,
+  or `<Box width={0} height={0} fill_width={false} />` where a node is. Never
+  `<Spacer size={0} />`: a spacer with no positive size gets `weight: 1`, so in
+  a Row it takes the free width — this truncated a title in Kati with half the
+  row empty. A spacer with a real size is a gap; `<Spacer weight={1.0} />` is
+  a deliberate share.
+- **Every documented prop must reach a node.** A props table entry that is read
+  into no node, or a nil that reaches the renderer (a nil `on_tap`, a nil
+  `shadow`), is the failure this set exists to prevent: it renders, and it
+  renders wrong. A nil prop is dropped, not passed.
+- `ComponentPropRulesTest` enforces the three tag-level rules over every
+  component source. It cannot see props built in maps; the doc and the review
+  still have to.
 - `weight` shares the parent's MAIN axis (width in a Row, height in a Column);
   a standalone full-width button uses `fill_width`, not `weight`. A Compose
   `Box` wraps its content (an iOS Box fills width) — full-width sheets are a
