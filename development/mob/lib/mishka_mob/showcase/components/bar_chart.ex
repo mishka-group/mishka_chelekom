@@ -340,6 +340,11 @@ defmodule MishkaMob.Showcase.Components.BarChart do
           gap={11}
           value_size={12}
         />
+
+        # the page keeps which row is selected; the chart only reports the tap
+        def handle_info({:tap, {:bc_select, key}}, socket) do
+          {:noreply, assign(socket, :bc_selected, key)}
+        end
         """,
         render: fn assigns ->
           ~MOB"""

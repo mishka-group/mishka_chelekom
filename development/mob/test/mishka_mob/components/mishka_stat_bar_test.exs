@@ -65,8 +65,63 @@ defmodule MishkaMob.Components.MishkaStatBarTest do
       assert label.props.text_size == 15
       assert label.props.text_color == 0xFF112233
       assert value.props.font_weight == "semibold"
-      assert label.props.font_family == "mono"
+      assert label.props.font == "mono"
+      refute Map.has_key?(label.props, :font_family)
       assert bar, "the bar's height did not reach it"
+    end
+
+    test "font_family reaches every Text, leading glyph included, as `font`" do
+      texts =
+        MishkaStatBar.stat_bar(
+          leading: "●",
+          label: "Storage",
+          value_text: "90%",
+          font_family: "mono"
+        )
+        |> Mob.ScreenCase.flatten()
+        |> Enum.filter(&(&1.type == :text))
+
+      assert [_, _, _] = texts
+      assert Enum.all?(texts, &(&1.props[:font] == "mono"))
+      refute Enum.any?(texts, &Map.has_key?(&1.props, :font_family))
+    end
+
+    test "with no font_family no Text carries a font key, so the theme's font applies" do
+      texts =
+        MishkaStatBar.stat_bar(leading: "●", label: "Storage", value_text: "90%")
+        |> Mob.ScreenCase.flatten()
+        |> Enum.filter(&(&1.type == :text))
+
+      assert [_, _, _] = texts
+
+      refute Enum.any?(
+               texts,
+               &(Map.has_key?(&1.props, :font) or Map.has_key?(&1.props, :font_family))
+             )
+    end
+
+    test "a zero or negative gap leaves no flexible Spacer behind" do
+      for gap <- [0, 0.0, -4] do
+        spacers =
+          MishkaStatBar.stat_bar(
+            leading: "●",
+            leading_gap: gap,
+            label: "Storage",
+            label_flex: 1.0,
+            label_gap: gap,
+            value_text: "90%",
+            value: 1.0,
+            gap: gap
+          )
+          |> Mob.ScreenCase.flatten()
+          |> Enum.filter(&(&1.type == :spacer))
+
+        # A Spacer with neither a positive size nor a weight is flexible on iOS.
+        assert Enum.all?(spacers, fn %{props: props} ->
+                 Map.has_key?(props, :weight) or (is_number(props[:size]) and props[:size] > 0)
+               end),
+               "gap #{inspect(gap)} sent a flexible Spacer"
+      end
     end
   end
 
@@ -101,6 +156,88 @@ defmodule MishkaMob.Components.MishkaStatBarTest do
       node = MishkaNotificationPreview.notification(title: "x", icon: icon)
 
       assert Enum.any?(Mob.ScreenCase.flatten(node), &(&1 == icon))
+    end
+
+    test "a missing icon or app line leaves no flexible Spacer and no icon gap" do
+      for layout <- [:inline, :stacked] do
+        flat =
+          MishkaNotificationPreview.notification(title: "Dinner", layout: layout, icon_gap: 17)
+          |> Mob.ScreenCase.flatten()
+
+        spacers = Enum.filter(flat, &(&1.type == :spacer))
+
+        # A Spacer with no positive size is flexible on iOS and eats the row.
+        assert Enum.all?(spacers, &(is_number(&1.props[:size]) and &1.props[:size] > 0)),
+               "#{layout} left a flexible Spacer"
+
+        refute Enum.any?(spacers, &(&1.props[:size] == 17)), "#{layout} kept the icon gap"
+      end
+
+      flat =
+        MishkaNotificationPreview.notification(title: "Dinner", icon: "●", icon_gap: 17)
+        |> Mob.ScreenCase.flatten()
+
+      assert Enum.any?(flat, &(&1.type == :spacer and &1.props[:size] == 17))
+    end
+
+    test "a zero gap is no Spacer at all, in either layout" do
+      for layout <- [:inline, :stacked] do
+        flat =
+          MishkaNotificationPreview.notification(
+            app: "KATI",
+            title: "Dinner",
+            body: "Prep the miso.",
+            icon: "●",
+            layout: layout,
+            icon_gap: 0,
+            line_gap: 0,
+            body_gap: 0
+          )
+          |> Mob.ScreenCase.flatten()
+
+        refute Enum.any?(flat, &(&1.type == :spacer)), "#{layout} sent a zero-size Spacer"
+      end
+    end
+
+    test "app font, tracking and body line height reach their Text" do
+      flat =
+        MishkaNotificationPreview.notification(
+          app: "KATI",
+          app_font: "mono",
+          app_letter_spacing: 1.2,
+          body: "Prep the miso.",
+          body_line_height: 1.4
+        )
+        |> Mob.ScreenCase.flatten()
+
+      line = Enum.find(flat, &(&1.type == :text and &1.props.text == "KATI"))
+      body = Enum.find(flat, &(&1.type == :text and &1.props.text == "Prep the miso."))
+
+      assert line.props.font == "mono"
+      assert line.props.letter_spacing == 1.2
+      refute Map.has_key?(line.props, :font_family)
+      assert body.props.line_height == 1.4
+    end
+
+    test "unset font, tracking, weight and line height leave no keys behind" do
+      flat =
+        MishkaNotificationPreview.notification(
+          app: "KATI",
+          title: "Dinner",
+          body: "Prep the miso."
+        )
+        |> Mob.ScreenCase.flatten()
+
+      line = Enum.find(flat, &(&1.type == :text and &1.props.text == "KATI"))
+      title = Enum.find(flat, &(&1.type == :text and &1.props.text == "Dinner"))
+      body = Enum.find(flat, &(&1.type == :text and &1.props.text == "Prep the miso."))
+
+      refute Map.has_key?(line.props, :font)
+      refute Map.has_key?(line.props, :font_family)
+      refute Map.has_key?(line.props, :letter_spacing)
+      refute Map.has_key?(title.props, :font_weight)
+      refute Map.has_key?(body.props, :font_weight)
+      refute Map.has_key?(body.props, :line_height)
     end
   end
 
