@@ -26,6 +26,9 @@ defmodule MishkaMob.Components.MishkaSheet do
   | `padding_top` | number | `40` | Top inset, clearing the phone's status bar. |
   | `padding_bottom` | number | `34` | Bottom inset, clearing the nav bar. |
   | `close_size` | number | `36` | The close disc's edge. |
+  | `close` | node | `nil` | Replaces the built close disc — for an app whose glyph face is not the root's. |
+  | `close_icon` | string | `"✕"` | The built disc's glyph. |
+  | `close_background` | color token / ARGB int | `:surface_raised` | The built disc's fill. |
   | `title_size` | text token / number | `:base` | Header title size. |
   | `title_weight` | `:semibold` `:bold` | `:bold` | Header title weight. |
   | `font_family` | string | unset | The header's face, when the app sets none. |
@@ -85,11 +88,13 @@ defmodule MishkaMob.Components.MishkaSheet do
 
   defp header(props) do
     close =
-      MishkaCloseButton.close_button(%{
-        size: Map.get(props, :close_size) || 36,
-        background: :surface_raised,
-        on_tap: Map.get(props, :on_close)
-      })
+      Map.get(props, :close) ||
+        MishkaCloseButton.close_button(%{
+          size: Map.get(props, :close_size) || 36,
+          icon: Map.get(props, :close_icon) || "✕",
+          background: Map.get(props, :close_background) || :surface_raised,
+          on_tap: Map.get(props, :on_close)
+        })
 
     assigns = %{title: Map.get(props, :title) || ""}
 

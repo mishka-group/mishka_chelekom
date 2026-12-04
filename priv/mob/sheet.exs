@@ -1,11 +1,11 @@
 [
   sheet: [
     name: "sheet",
-    category: "overlays",
+    category: "mob",
     doc_url: "https://mishka.tools/chelekom/docs/mob/sheet",
     args: [type: ["sheet"], only: ["sheet"], helpers: [], module: ""],
     optional: [],
-    necessary: ["close_button", "action_icon"],
+    necessary: [],
     scripts: [],
     mob: [
       composite_tag: "sheet",
