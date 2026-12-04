@@ -50,6 +50,7 @@ defmodule MishkaMob.ComponentPropRulesTest do
           do: {file, tag}
 
     assert offenders == [],
-           "a zero-size Spacer gets weight 1; draw an empty Box or nothing: " <> inspect(offenders)
+           "a zero-size Spacer gets weight 1; draw an empty Box or nothing: " <>
+             inspect(offenders)
   end
 end
