@@ -98,8 +98,11 @@ defmodule MishkaMob.Components.MishkaSheet do
 
     assigns = %{title: Map.get(props, :title) || ""}
 
+    # `weight` on a Text is a dead prop: type weight is `font_weight` in both
+    # bridges, and iOS has no layout weight at all. The title takes the middle
+    # of the row from a Box, which is where a weight is read.
     title =
-      ~MOB(<Text text={@title} weight={1.0} text_align="center" max_lines={1} />)
+      ~MOB(<Text text={@title} text_align="center" max_lines={1} />)
       |> merge_props(
         %{}
         |> put_some(:text_size, Map.get(props, :title_size) || :base)
@@ -108,15 +111,15 @@ defmodule MishkaMob.Components.MishkaSheet do
         |> put_some(:text_color, :on_surface)
       )
 
-    assigns = %{close: close, title_props: title.props}
+    assigns = %{close: close, title: title}
 
-    # The title's props are read off the node built above, so the face, size
-    # and weight the caller gave are the ones the row draws.
     ~MOB"""
     <Column fill_width={true}>
       <Row fill_width={true} align="center">
         {@close}
-        {%{type: :text, props: @title_props, children: []}}
+        <Box weight={1.0}>
+          {@title}
+        </Box>
         <Box width={36} height={36} />
       </Row>
       <Spacer size={20} />
