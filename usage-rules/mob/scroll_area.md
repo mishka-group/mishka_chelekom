@@ -44,6 +44,10 @@ No events. To scroll it from a handler rather than a finger, see
 | `id` | string | `nil` — registers the native scroll view so it can be scrolled by id |
 | `background` | colour token / ARGB int | `nil` |
 | `padding` | spacing token / number | `nil` |
+| `lazy` | boolean | `false` — compose only visible rows |
+| `on_end_reached` | event tag | — |
+| `fill_width` | boolean | — |
+| `accessibility_id` | string | — |
 | `corner_radius` | radius token / number | `nil` |
 
 Not ported: the `*_class` attrs, which style a scrollbar the platform owns.

@@ -10,7 +10,7 @@
     mob: [
       composite_tag: "scroll_area",
       function: "scroll_area",
-      kit: []
+      kit: ["event"]
     ],
     docs: [
       stateful: false,

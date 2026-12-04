@@ -6,6 +6,26 @@ defmodule MishkaMob.Components.MishkaScrollAreaTest do
 
   defp content, do: [%{type: :text, props: %{text: "inside"}, children: []}]
 
+  test "lazy, on_end_reached, fill_width and accessibility_id reach the node" do
+    node =
+      SA.scroll_area(
+        %{
+          height: 300,
+          lazy: true,
+          on_end_reached: :more,
+          fill_width: true,
+          accessibility_id: "feed"
+        },
+        [%{type: :text, props: %{text: "row"}, children: []}]
+      )
+
+    scroll = hd(node.children)
+    assert scroll.props.lazy == true
+    assert scroll.props.on_end_reached == {self(), :more}
+    assert node.props.fill_width == true
+    assert node.props.accessibility_id == "feed"
+  end
+
   describe "the scroller" do
     test "is Mob's native Scroll, so the platform owns momentum and the scrollbar" do
       tree = SA.scroll_area(%{}, content())

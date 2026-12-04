@@ -50,6 +50,10 @@
   CMS bundles into `priv/cms_ui_kits` at the project version, or at `--bundle-version`
 
 ### Bug fixes:
+- **Mob**: `MishkaScrollArea` accepts `lazy`, `on_end_reached`, `fill_width` and `accessibility_id` — a
+  lazy list, the event it fires at its end, a scroller that spans its parent and a test tag on the
+  node. `orientation` also takes the string form. They reached Kati's copy first and now reach every
+  consumer
 - **Mob**: `MishkaEmptyState`'s description takes its own size, colour and line height, the three gaps
   (heading→description, indicator, actions) and the spacing between actions are props, and
   `title_letter_spacing` — documented but never reaching its Text — now does
