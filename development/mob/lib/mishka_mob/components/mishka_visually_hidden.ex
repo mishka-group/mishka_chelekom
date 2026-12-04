@@ -52,7 +52,7 @@ defmodule MishkaMob.Components.MishkaVisuallyHidden do
   """
   @spec visually_hidden(map() | keyword(), [map()]) :: map()
   def visually_hidden(_props \\ %{}, _children \\ []) do
-    ~MOB(<Spacer size={0} />)
+    ~MOB(<Box width={0} height={0} fill_width={false} />)
   end
 
   @doc """

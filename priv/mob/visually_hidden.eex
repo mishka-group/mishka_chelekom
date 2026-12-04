@@ -52,7 +52,7 @@ defmodule <%= @module %> do
   """
   @spec <%= @component_prefix %>visually_hidden(map() | keyword(), [map()]) :: map()
   def <%= @component_prefix %>visually_hidden(_props \\ %{}, _children \\ []) do
-    ~MOB(<Spacer size={0} />)
+    ~MOB(<Box width={0} height={0} fill_width={false} />)
   end
 
   @doc """
