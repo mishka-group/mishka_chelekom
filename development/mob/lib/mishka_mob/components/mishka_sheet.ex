@@ -92,6 +92,7 @@ defmodule MishkaMob.Components.MishkaSheet do
         MishkaCloseButton.close_button(%{
           size: Map.get(props, :close_size) || 36,
           icon: Map.get(props, :close_icon) || "✕",
+          variant: :filled,
           background: Map.get(props, :close_background) || :surface_raised,
           on_tap: Map.get(props, :on_close)
         })

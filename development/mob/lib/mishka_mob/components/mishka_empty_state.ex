@@ -359,6 +359,8 @@ defmodule MishkaMob.Components.MishkaEmptyState do
   # an aligned Box, and a Column cannot align its own children (Mob maps it to a
   # bare Compose Column, no horizontalAlignment). Fill the Row and the actions
   # silently move to the left edge.
+  defp actions_row([], _props), do: ~MOB(<Column />)
+
   defp actions_row(actions, props) do
     spacing = Map.get(props, :actions_spacing) || 8
     assigns = %{spacing: spacing, gap: Map.get(props, :actions_gap) || 16}

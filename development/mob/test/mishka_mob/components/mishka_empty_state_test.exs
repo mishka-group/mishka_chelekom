@@ -274,4 +274,15 @@ defmodule MishkaMob.Components.MishkaEmptyStateTest do
       assert_renderable(ES.empty_state(props))
     end
   end
+
+  describe "a title-only state" do
+    test "carries no actions gap in any layout" do
+      for align <- [:center, :leading, :left] do
+        tree = ES.empty_state(%{title: "x", align: align}, [], [])
+
+        refute Enum.any?(find_all(tree, :spacer), &(&1.props[:size] == 16)),
+               "#{align} left the actions gap behind"
+      end
+    end
+  end
 end

@@ -36,4 +36,10 @@ defmodule MishkaMob.Components.MishkaSheetTest do
     node = MishkaSheet.sheet(%{title: "A", scroll: false}, [~MOB(<Text text="x" />)])
     assert find_all(node, :scroll) == []
   end
+
+  test "the built close disc is filled, so its background paints" do
+    node = MishkaSheet.sheet(%{title: "A", close_background: :primary})
+
+    assert Enum.any?(find_all(node, :box), &(&1.props[:background] == :primary))
+  end
 end
