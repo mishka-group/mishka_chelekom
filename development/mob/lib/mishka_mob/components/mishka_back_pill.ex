@@ -119,6 +119,7 @@ defmodule MishkaMob.Components.MishkaBackPill do
         shadow={@shadow}
         padding_left={@padding_left}
         padding_right={@padding_right}
+        gap={@gap}
         align="center"
         on_tap={@tap}
       >

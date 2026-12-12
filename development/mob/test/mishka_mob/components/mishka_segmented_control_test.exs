@@ -236,4 +236,18 @@ defmodule MishkaMob.Components.MishkaSegmentedControlTest do
       assert_renderable(build(props))
     end
   end
+
+  test "a glyph's family reaches the `font` prop the bridges read" do
+    tree =
+      SC.segmented_control(
+        %{value: :day, leading_family: "Glyphs", trailing_family: "Glyphs"},
+        [SC.option(:day, "Day", leading: "★", trailing: "›")]
+      )
+
+    for glyph <- ["★", "›"] do
+      node = find(tree, :text, text: glyph)
+      assert node.props[:font] == "Glyphs"
+      refute Map.has_key?(node.props, :font_family)
+    end
+  end
 end
