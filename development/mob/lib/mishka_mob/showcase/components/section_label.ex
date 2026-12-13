@@ -85,15 +85,15 @@ defmodule MishkaMob.Showcase.Components.SectionLabel do
         title: "No rule, no caps",
         description:
           "For a script that has no case, `uppercase` stays off: upcasing Arabic " <>
-            "or Persian is a silent no-op, so the label is drawn as written. The " <>
+            "or Hebrew is a silent no-op, so the label is drawn as written. The " <>
             "rule can be dropped the same way with `dash={false}`.",
         code: ~S"""
-        <MishkaSectionLabel label="بخش‌ها" dash={false} text_size={11} color={:muted} />
+        <MishkaSectionLabel label="الأقسام" dash={false} text_size={11} color={:muted} />
         """,
         render: fn _assigns ->
-          fa =
+          ar =
             MishkaMob.Components.MishkaSectionLabel.section_label(%{
-              label: "بخش‌ها",
+              label: "الأقسام",
               dash: false,
               text_size: 11,
               color: :muted
@@ -107,11 +107,11 @@ defmodule MishkaMob.Showcase.Components.SectionLabel do
               color: :muted
             })
 
-          assigns = %{fa: fa, en: en}
+          assigns = %{ar: ar, en: en}
 
           ~MOB"""
           <Column fill_width={true}>
-            {@fa}
+            {@ar}
             <Spacer size={10} />
             {@en}
           </Column>

@@ -11,7 +11,7 @@ defmodule MishkaMob.Components.MishkaSelectTest do
   defp opts do
     [
       S.option(:uk, "United Kingdom"),
-      S.option(:ir, "Iran"),
+      S.option(:iq, "Iraq"),
       S.option(:jp, "Japan", disabled: true)
     ]
   end
@@ -85,18 +85,18 @@ defmodule MishkaMob.Components.MishkaSelectTest do
     test "is absent while closed" do
       tree = build(%{})
 
-      refute text(tree) =~ "Iran"
+      refute text(tree) =~ "Iraq"
     end
 
     test "shows every option when open" do
       tree = build(%{open: true})
 
-      for label <- ["United Kingdom", "Iran", "Japan"], do: assert(text(tree) =~ label)
+      for label <- ["United Kingdom", "Iraq", "Japan"], do: assert(text(tree) =~ label)
     end
 
     test "ticks the chosen options" do
       single = build(%{open: true, value: :uk})
-      multi = build(%{open: true, value: [:uk, :ir], multiple: true})
+      multi = build(%{open: true, value: [:uk, :iq], multiple: true})
 
       assert text(single) =~ "✓"
       # one tick per chosen option
@@ -111,7 +111,7 @@ defmodule MishkaMob.Components.MishkaSelectTest do
         |> Enum.reject(&is_nil/1)
 
       assert Enum.member?(taps, {self(), {:pick, :uk}})
-      assert Enum.member?(taps, {self(), {:pick, :ir}})
+      assert Enum.member?(taps, {self(), {:pick, :iq}})
     end
 
     test "a disabled option is not tappable" do
@@ -140,7 +140,7 @@ defmodule MishkaMob.Components.MishkaSelectTest do
     tree = S.expand(%{open: true}, opts() ++ [stray], %{screen: self()})
 
     refute text(tree) =~ "stray"
-    assert text(tree) =~ "Iran"
+    assert text(tree) =~ "Iraq"
   end
 
   describe "groups" do
@@ -240,13 +240,13 @@ defmodule MishkaMob.Components.MishkaSelectTest do
       tree =
         S.select(%{id: "s", open: true, value: :uk}, [
           ~MOB(<MishkaSelectOption id={:uk} label="United Kingdom" />),
-          ~MOB(<MishkaSelectOption id={:ir} label="Iran" />)
+          ~MOB(<MishkaSelectOption id={:iq} label="Iraq" />)
         ])
 
       ids = tree |> find_all(:box) |> Enum.map(& &1.props[:id])
 
       assert "s-option-uk-selected" in ids
-      assert "s-option-ir-idle" in ids
+      assert "s-option-iq-idle" in ids
     end
 
     test "no option marker reaches the renderer" do

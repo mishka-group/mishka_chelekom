@@ -134,7 +134,7 @@ defmodule MishkaMob.Showcase.Components.Calendar do
         title: "Weekday headings of your own",
         description:
           "weekday_nodes wins over weekday_labels, so each letter can carry its " <>
-            "own typeface — which is what a Persian, Arabic or Hebrew week needs.",
+            "own typeface — which is what an Arabic or Hebrew week needs.",
         code: ~S"""
         <MishkaCalendar weeks={weeks} weekday_nodes={heading_nodes}
                         on_select={:calendar_pick} />

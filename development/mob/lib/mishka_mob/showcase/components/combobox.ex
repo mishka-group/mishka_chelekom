@@ -13,7 +13,7 @@ defmodule MishkaMob.Showcase.Components.Combobox do
   alias MishkaMob.Showcase.Example
 
   @countries [
-    {:ir, "Iran"},
+    {:iq, "Iraq"},
     {:uk, "United Kingdom"},
     {:de, "Germany"},
     {:jp, "Japan"},
@@ -69,7 +69,7 @@ defmodule MishkaMob.Showcase.Components.Combobox do
           on_clear={:clear}
         >
           <MishkaSelectOption id={:uk} label="United Kingdom" />
-          <MishkaSelectOption id={:ir} label="Iran" />
+          <MishkaSelectOption id={:iq} label="Iraq" />
         </MishkaCombobox>
 
         MishkaCombobox.filter(pairs, query)   # "cafe" finds "Café"
@@ -120,7 +120,7 @@ defmodule MishkaMob.Showcase.Components.Combobox do
         code: ~S"""
         <MishkaCombobox multiple={true} value={@values} on_select={:pick}>
           <MishkaSelectOption id={:uk} label="United Kingdom" />
-          <MishkaSelectOption id={:ir} label="Iran" />
+          <MishkaSelectOption id={:iq} label="Iraq" />
         </MishkaCombobox>
         """,
         render: fn assigns ->
@@ -193,7 +193,7 @@ defmodule MishkaMob.Showcase.Components.Combobox do
         code: ~S"""
         <MishkaCombobox query="zzz" open={true} empty_text="Nothing found">
           <MishkaSelectOption id={:uk} label="United Kingdom" />
-          <MishkaSelectOption id={:ir} label="Iran" />
+          <MishkaSelectOption id={:iq} label="Iraq" />
         </MishkaCombobox>
         """,
         render: fn _assigns ->
@@ -212,7 +212,7 @@ defmodule MishkaMob.Showcase.Components.Combobox do
         code: ~S"""
         <MishkaCombobox filter={:starts_with} query="u" open={true}>
           <MishkaSelectOption id={:uk} label="United Kingdom" />
-          <MishkaSelectOption id={:ir} label="Iran" />
+          <MishkaSelectOption id={:iq} label="Iraq" />
         </MishkaCombobox>
         """,
         render: fn _assigns ->

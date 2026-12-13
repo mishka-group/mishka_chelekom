@@ -6,16 +6,16 @@ defmodule MishkaMob.Components.MishkaAutocompleteTest do
 
   doctest MishkaMob.Components.MishkaAutocomplete
 
-  @cities ["Iran", "Ireland", "Italy", "Berlin"]
+  @cities ["Iraq", "Ireland", "Italy", "Berlin"]
 
   describe "suggest/3" do
     test "prefix-matches by default — that is what autocomplete means" do
-      assert MishkaAutocomplete.suggest(@cities, "ir") == ["Iran", "Ireland"]
-      assert MishkaAutocomplete.suggest(@cities, "ran") == []
+      assert MishkaAutocomplete.suggest(@cities, "ir") == ["Iraq", "Ireland"]
+      assert MishkaAutocomplete.suggest(@cities, "raq") == []
     end
 
     test "contains mode matches anywhere" do
-      assert MishkaAutocomplete.suggest(@cities, "ran", mode: :contains) == ["Iran"]
+      assert MishkaAutocomplete.suggest(@cities, "raq", mode: :contains) == ["Iraq"]
     end
 
     test "an empty query offers everything" do
@@ -24,8 +24,8 @@ defmodule MishkaMob.Components.MishkaAutocompleteTest do
     end
 
     test "an exact match suggests NOTHING — there is nothing left to complete" do
-      assert MishkaAutocomplete.suggest(@cities, "Iran") == []
-      assert MishkaAutocomplete.suggest(@cities, "iran") == []
+      assert MishkaAutocomplete.suggest(@cities, "Iraq") == []
+      assert MishkaAutocomplete.suggest(@cities, "iraq") == []
     end
 
     test "is accent-insensitive, like the combobox it builds on" do
@@ -35,14 +35,14 @@ defmodule MishkaMob.Components.MishkaAutocompleteTest do
 
   describe "exact?/2" do
     test "true only for a full, case-insensitive match" do
-      assert MishkaAutocomplete.exact?(["Iran"], "iran")
-      assert MishkaAutocomplete.exact?(["Iran"], "IRAN")
-      refute MishkaAutocomplete.exact?(["Iran"], "ir")
+      assert MishkaAutocomplete.exact?(["Iraq"], "iraq")
+      assert MishkaAutocomplete.exact?(["Iraq"], "IRAQ")
+      refute MishkaAutocomplete.exact?(["Iraq"], "ir")
     end
 
     test "an empty query is never exact" do
-      refute MishkaAutocomplete.exact?(["Iran"], "")
-      refute MishkaAutocomplete.exact?(["Iran"], nil)
+      refute MishkaAutocomplete.exact?(["Iraq"], "")
+      refute MishkaAutocomplete.exact?(["Iraq"], nil)
     end
   end
 
@@ -56,13 +56,13 @@ defmodule MishkaMob.Components.MishkaAutocompleteTest do
     test "only matching suggestions render" do
       tree = MishkaAutocomplete.autocomplete(query: "ir", suggestions: @cities, open: true)
 
-      assert text(tree) =~ "Iran"
+      assert text(tree) =~ "Iraq"
       assert text(tree) =~ "Ireland"
       refute text(tree) =~ "Berlin"
     end
 
     test "an exact query leaves nothing to suggest" do
-      tree = MishkaAutocomplete.autocomplete(query: "Iran", suggestions: @cities, open: true)
+      tree = MishkaAutocomplete.autocomplete(query: "Iraq", suggestions: @cities, open: true)
 
       refute text(tree) =~ "Ireland"
     end
@@ -78,7 +78,7 @@ defmodule MishkaMob.Components.MishkaAutocompleteTest do
 
       taps = tree |> find_all(:box) |> Enum.map(& &1.props[:on_tap]) |> Enum.reject(&is_nil/1)
 
-      assert Enum.member?(taps, {self(), {:choose, "Iran"}})
+      assert Enum.member?(taps, {self(), {:choose, "Iraq"}})
     end
 
     test "no suggestions renders the empty message" do
@@ -196,53 +196,53 @@ defmodule MishkaMob.Components.MishkaAutocompleteTest do
 
   describe "the exact-match rule drops ONE suggestion, not the list" do
     test "a longer completion survives the query that names a shorter one" do
-      # "Iran" is the answer for itself, but "Iranian Rial" is exactly what a
+      # "Iraq" is the answer for itself, but "Iraqi Dinar" is exactly what a
       # user typing a prefix is still looking for. Blanking the whole list threw
       # it away and then claimed there was nothing to suggest.
       tree =
         MishkaAutocomplete.autocomplete(
-          query: "Iran",
-          suggestions: ["Iran", "Iranian Rial"],
+          query: "Iraq",
+          suggestions: ["Iraq", "Iraqi Dinar"],
           open: true
         )
 
-      assert text(tree) =~ "Iranian Rial"
+      assert text(tree) =~ "Iraqi Dinar"
       refute text(tree) =~ "No suggestions"
     end
 
     test "the exactly-named suggestion itself is gone" do
       tree =
         MishkaAutocomplete.autocomplete(
-          query: "Iran",
-          suggestions: ["Iran", "Iranian Rial"],
+          query: "Iraq",
+          suggestions: ["Iraq", "Iraqi Dinar"],
           open: true
         )
 
       # The completion is offered and the word already in the field is not. An
-      # exact-text check, because "Iran" is a prefix of "Iranian Rial".
-      assert text(tree) =~ "Iranian Rial"
-      refute tree |> find_all(:text) |> Enum.any?(&(&1.props[:text] == "Iran"))
+      # exact-text check, because "Iraq" is a prefix of "Iraqi Dinar".
+      assert text(tree) =~ "Iraqi Dinar"
+      refute tree |> find_all(:text) |> Enum.any?(&(&1.props[:text] == "Iraq"))
     end
 
     test "no panel at all when the exact match was the only thing left" do
       # "No suggestions" is information when nothing matches what you typed, and
       # a lie when the only match was dropped for already being the answer.
-      tree = MishkaAutocomplete.autocomplete(query: "Iran", suggestions: ["Iran"], open: true)
+      tree = MishkaAutocomplete.autocomplete(query: "Iraq", suggestions: ["Iraq"], open: true)
 
       refute text(tree) =~ "No suggestions"
     end
 
     test "a query nothing matches still says so" do
-      tree = MishkaAutocomplete.autocomplete(query: "zzzz", suggestions: ["Iran"], open: true)
+      tree = MishkaAutocomplete.autocomplete(query: "zzzz", suggestions: ["Iraq"], open: true)
 
       assert text(tree) =~ "No suggestions"
     end
 
     test "exact_match?/2 folds case and accents" do
-      assert MishkaAutocomplete.exact_match?("Iran", "iran")
+      assert MishkaAutocomplete.exact_match?("Iraq", "iraq")
       assert MishkaAutocomplete.exact_match?("Café", "cafe")
-      refute MishkaAutocomplete.exact_match?("Ireland", "iran")
-      refute MishkaAutocomplete.exact_match?("Iran", "")
+      refute MishkaAutocomplete.exact_match?("Ireland", "iraq")
+      refute MishkaAutocomplete.exact_match?("Iraq", "")
     end
   end
 
@@ -252,7 +252,7 @@ defmodule MishkaMob.Components.MishkaAutocompleteTest do
         MishkaAutocomplete.autocomplete(
           id: "ac",
           query: "Te",
-          suggestions: ["Tehran"],
+          suggestions: ["Temuco"],
           open: true,
           clear: true,
           trigger: true,

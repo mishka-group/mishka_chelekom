@@ -31,7 +31,7 @@ defmodule MishkaMob.Device.ComboboxTest do
   # the examples now start CLOSED, like the web, rather than hardcoding open={true}.
   # Open each list through its own ▾, the way a user would.
   setup do
-    open_list("cb-one", "ir")
+    open_list("cb-one", "iq")
     open_list("cb-food", "apple")
     :ok
   end
@@ -77,7 +77,7 @@ defmodule MishkaMob.Device.ComboboxTest do
     tap("cb-one-input")
     type("ira")
 
-    assert_eventually(fn -> options_of("cb-one", @countries) == ["ir"] end,
+    assert_eventually(fn -> options_of("cb-one", @countries) == ["iq"] end,
       message: fn -> ~s("ira" filtered to #{inspect(options_of("cb-one", @countries))}) end
     )
 
@@ -101,7 +101,7 @@ defmodule MishkaMob.Device.ComboboxTest do
 
     assert_shown("cb-one-empty")
     assert_text(@empty_text)
-    refute listed?("cb-one", "ir"), "an option survived a query nothing matches"
+    refute listed?("cb-one", "iq"), "an option survived a query nothing matches"
   end
 
   test "the clear button empties the query" do
@@ -119,7 +119,7 @@ defmodule MishkaMob.Device.ComboboxTest do
     tap("cb-one-on_clear")
 
     # Clearing restores the full list, which is the observable half.
-    assert_eventually(fn -> listed?("cb-one", "ir") and listed?("cb-one", "de") end)
+    assert_eventually(fn -> listed?("cb-one", "iq") and listed?("cb-one", "de") end)
     refute_shown("cb-one-empty")
 
     # And empties the FIELD, which is what the button is named for: the restored
@@ -133,14 +133,14 @@ defmodule MishkaMob.Device.ComboboxTest do
   test "the trigger opens and closes the list" do
     # The setup opened it through this same button, so getting here at all is half
     # the assertion.
-    assert listed?("cb-one", "ir"), "the list is not open"
+    assert listed?("cb-one", "iq"), "the list is not open"
 
     tap("cb-one-on_toggle")
-    refute_shown("cb-one-option-ir-idle")
-    refute listed?("cb-one", "ir")
+    refute_shown("cb-one-option-iq-idle")
+    refute listed?("cb-one", "iq")
 
     tap("cb-one-on_toggle")
-    assert_eventually(fn -> listed?("cb-one", "ir") end)
+    assert_eventually(fn -> listed?("cb-one", "iq") end)
   end
 
   test "a chosen option becomes a removable chip" do
@@ -224,14 +224,14 @@ defmodule MishkaMob.Device.ComboboxTest do
   test "tapping the field opens the list" do
     # Close it first: the setup opens it, and "already open" proves nothing.
     tap("cb-one-on_toggle")
-    refute_shown("cb-one-option-ir-idle")
-    refute listed?("cb-one", "ir")
+    refute_shown("cb-one-option-iq-idle")
+    refute listed?("cb-one", "iq")
 
     # A tap into the field focuses it, and a tap is what opens the list. Without
     # this a user has to find the ▾ before they can search.
     tap("cb-one-input")
 
-    assert_eventually(fn -> listed?("cb-one", "ir") end,
+    assert_eventually(fn -> listed?("cb-one", "iq") end,
       message: "tapping the field did not open the list"
     )
   end
@@ -241,20 +241,20 @@ defmodule MishkaMob.Device.ComboboxTest do
     # was, so the next keystroke is typed by someone with the list closed.
     tap("cb-one-input")
     tap("cb-one-on_toggle")
-    refute_shown("cb-one-option-ir-idle")
-    refute listed?("cb-one", "ir")
+    refute_shown("cb-one-option-iq-idle")
+    refute listed?("cb-one", "iq")
 
     # Someone who taps and starts typing before the list appears must not have to
     # tap again.
     type("ira")
 
-    assert_eventually(fn -> listed?("cb-one", "ir") end,
+    assert_eventually(fn -> listed?("cb-one", "iq") end,
       message: "typing did not open the list"
     )
   end
 
   test "tapping outside the control closes the list" do
-    assert listed?("cb-one", "ir"), "the list is not open"
+    assert listed?("cb-one", "iq"), "the list is not open"
 
     # The caption below the control is part of the card, not the combobox. The
     # list renders in flow rather than in an overlay, so nothing covers the page to
@@ -263,8 +263,8 @@ defmodule MishkaMob.Device.ComboboxTest do
     # is the only thing guaranteed to be outside the control.
     tap("cb-caption")
 
-    refute_shown("cb-one-option-ir-idle")
-    refute listed?("cb-one", "ir")
+    refute_shown("cb-one-option-iq-idle")
+    refute listed?("cb-one", "iq")
   end
 
   test "picking an option does not close a multiple list" do

@@ -17,8 +17,8 @@ column
 └── spacer `tail` (omitted at 0)
 ```
 
-`uppercase` is a plain upcase, not a locale-aware one: a script without case is untouched by it, but a
-Persian label holding a Latin trade name is not — pass the label already cased when the locale
+`uppercase` is a plain upcase, not a locale-aware one: a script without case is untouched by it, but an
+Arabic label holding a Latin trade name is not — pass the label already cased when the locale
 matters.
 
 ## Fonts

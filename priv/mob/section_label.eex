@@ -17,7 +17,7 @@ defmodule <%= @module %> do
   ## Case is a locale question, not a style one
 
   `uppercase: true` upcases the label — and an app in a script without case
-  (Arabic, Persian, Hebrew) must not call it, because upcasing is a silent
+  (Arabic, Hebrew, Hindi) must not call it, because upcasing is a silent
   no-op there that reads as a section label set in the same weight as its
   body. The prop exists because the caller knows which script the app is in;
   this component cannot.

@@ -20,8 +20,8 @@ defmodule MishkaMob.Components.MishkaAutocomplete do
   free-text field needs.
 
   Once the query names a suggestion exactly, that suggestion is dropped — there
-  is nothing left to suggest about it. Only that one: "Iran" still offers
-  "Iranian Rial", because a longer completion is exactly what a user typing a
+  is nothing left to suggest about it. Only that one: "Iraq" still offers
+  "Iraqi Dinar", because a longer completion is exactly what a user typing a
   prefix is looking for. If dropping it leaves nothing at all, the panel is not
   drawn rather than being drawn empty: "No suggestions" is false when the reason
   is that you already typed the answer.
@@ -78,16 +78,16 @@ defmodule MishkaMob.Components.MishkaAutocomplete do
   already matches one exactly.
 
       iex> alias MishkaMob.Components.MishkaAutocomplete, as: A
-      ...> A.suggest(["Iran", "Ireland", "Italy"], "ir")
-      ["Iran", "Ireland"]
+      ...> A.suggest(["Iraq", "Ireland", "Italy"], "ir")
+      ["Iraq", "Ireland"]
 
       iex> alias MishkaMob.Components.MishkaAutocomplete, as: A
-      ...> A.suggest(["Iran", "Ireland"], "Iran")
+      ...> A.suggest(["Iraq", "Ireland"], "Iraq")
       []
 
       iex> alias MishkaMob.Components.MishkaAutocomplete, as: A
-      ...> A.suggest(["Iran", "Ireland"], "")
-      ["Iran", "Ireland"]
+      ...> A.suggest(["Iraq", "Ireland"], "")
+      ["Iraq", "Ireland"]
   """
   @spec suggest([String.t()], String.t() | nil, keyword()) :: [String.t()]
   def suggest(suggestions, query, opts \\ []) do
@@ -110,11 +110,11 @@ defmodule MishkaMob.Components.MishkaAutocomplete do
   Whether the query already names a suggestion exactly — in which case there is
   nothing left to suggest.
 
-      iex> MishkaMob.Components.MishkaAutocomplete.exact?(["Iran"], "iran")
+      iex> MishkaMob.Components.MishkaAutocomplete.exact?(["Iraq"], "iraq")
       true
-      iex> MishkaMob.Components.MishkaAutocomplete.exact?(["Iran"], "ir")
+      iex> MishkaMob.Components.MishkaAutocomplete.exact?(["Iraq"], "ir")
       false
-      iex> MishkaMob.Components.MishkaAutocomplete.exact?(["Iran"], "")
+      iex> MishkaMob.Components.MishkaAutocomplete.exact?(["Iraq"], "")
       false
   """
   @spec exact?([String.t()], String.t() | nil) :: boolean()
@@ -126,9 +126,9 @@ defmodule MishkaMob.Components.MishkaAutocomplete do
   @doc """
   Whether `suggestion` is exactly what the query already says.
 
-      iex> MishkaMob.Components.MishkaAutocomplete.exact_match?("Iran", "iran")
+      iex> MishkaMob.Components.MishkaAutocomplete.exact_match?("Iraq", "iraq")
       true
-      iex> MishkaMob.Components.MishkaAutocomplete.exact_match?("Ireland", "iran")
+      iex> MishkaMob.Components.MishkaAutocomplete.exact_match?("Ireland", "iraq")
       false
   """
   @spec exact_match?(String.t(), String.t() | nil) :: boolean()
@@ -147,7 +147,7 @@ defmodule MishkaMob.Components.MishkaAutocomplete do
 
     # Drop ONLY the suggestion the query already names, not the whole list. It
     # used to blank every option the moment the query matched one exactly, which
-    # hid longer completions — typing "Iran" threw away "Iranian Rial" — and
+    # hid longer completions — typing "Iraq" threw away "Iraqi Dinar" — and
     # left the panel showing "No suggestions", which was simply false.
     remaining = Enum.reject(all, &exact_match?(&1, query))
 

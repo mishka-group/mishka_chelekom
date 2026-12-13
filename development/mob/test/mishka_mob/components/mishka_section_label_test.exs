@@ -62,9 +62,9 @@ defmodule MishkaMob.Components.MishkaSectionLabelTest do
       refute drawn =~ "WATCHING"
     end
 
-    test "a Persian label is drawn as written — upcasing is a no-op there" do
-      node = MishkaSectionLabel.section_label(%{label: "بخش‌ها", uppercase: true})
-      assert text(node) =~ "بخش‌ها"
+    test "an Arabic label is drawn as written — upcasing is a no-op there" do
+      node = MishkaSectionLabel.section_label(%{label: "الأقسام", uppercase: true})
+      assert text(node) =~ "الأقسام"
     end
   end
 

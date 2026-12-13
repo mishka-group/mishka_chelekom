@@ -12,7 +12,7 @@ defmodule MishkaMob.Showcase.Components.Select do
 
   @countries [
     {:uk, "United Kingdom"},
-    {:ir, "Iran"},
+    {:iq, "Iraq"},
     {:de, "Germany"},
     {:jp, "Japan"}
   ]
@@ -48,7 +48,7 @@ defmodule MishkaMob.Showcase.Components.Select do
         code: ~S"""
         <MishkaSelect value={@country} open={@open?} on_toggle={:open} on_select={:pick}>
           <MishkaSelectOption id={:uk} label="United Kingdom" />
-          <MishkaSelectOption id={:ir} label="Iran" />
+          <MishkaSelectOption id={:iq} label="Iraq" />
         </MishkaSelect>
 
         {value, close?} = MishkaSelect.toggle(@country, id, false)
@@ -66,7 +66,7 @@ defmodule MishkaMob.Showcase.Components.Select do
               id="sel-country"
             >
               <MishkaSelectOption id={:uk} label="United Kingdom" />
-              <MishkaSelectOption id={:ir} label="Iran" />
+              <MishkaSelectOption id={:iq} label="Iraq" />
               <MishkaSelectOption id={:de} label="Germany" />
               <MishkaSelectOption id={:jp} label="Japan" />
             </MishkaSelect>
