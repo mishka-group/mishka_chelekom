@@ -12,7 +12,7 @@ defmodule <%= @module %> do
 
   `filter/3` supports the two modes the web component names, `:contains` and
   `:starts_with`, and is **case- and accent-insensitive**, so typing `"ir"`
-  finds `"Iran"` and typing `"cafe"` finds `"Café"`. Diacritic folding matters
+  finds `"Iraq"` and typing `"cafe"` finds `"Café"`. Diacritic folding matters
   more on a phone than on a desktop, where a physical keyboard makes accents
   easy — it is the difference between a working search and a dead one.
 
@@ -129,8 +129,8 @@ defmodule <%= @module %> do
   make a list unsearchable. An empty query matches everything.
 
       iex> alias <%= @namespace %>.<%= @module_prefix_camel %>Combobox, as: C
-      ...> C.filter([{:ir, "Iran"}, {:uk, "United Kingdom"}], "ir")
-      [{:ir, "Iran"}]
+      ...> C.filter([{:iq, "Iraq"}, {:uk, "United Kingdom"}], "ir")
+      [{:iq, "Iraq"}]
 
       iex> alias <%= @namespace %>.<%= @module_prefix_camel %>Combobox, as: C
       ...> C.filter([{:a, "Café"}], "cafe")

@@ -94,7 +94,7 @@ completing what someone has begun typing. The combobox defaults the other way, b
 searching a list rather than finishing a word. `:contains` is one prop away when you want it.
 
 **Only the exactly-typed suggestion is dropped.** Once the query names a suggestion exactly there is
-nothing left to suggest *about that one* — but "Iran" still offers "Iranian Rial", because a longer
+nothing left to suggest *about that one* — but "Iraq" still offers "Iraqi Dinar", because a longer
 completion is precisely what a prefix-typer is after. Blanking the whole list on an exact match hid
 those completions and then claimed there was nothing to suggest.
 

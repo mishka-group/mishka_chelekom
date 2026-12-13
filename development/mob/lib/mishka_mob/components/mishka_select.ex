@@ -52,7 +52,7 @@ defmodule MishkaMob.Components.MishkaSelect do
 
       <MishkaSelect value={@country} open={@open?} on_toggle={:open} on_select={:pick}>
         <MishkaSelectOption id={:uk} label="United Kingdom" />
-        <MishkaSelectOption id={:ir} label="Iran" />
+        <MishkaSelectOption id={:iq} label="Iraq" />
         <MishkaSelectOption id={:jp} label="Japan" disabled={true} />
       </MishkaSelect>
 

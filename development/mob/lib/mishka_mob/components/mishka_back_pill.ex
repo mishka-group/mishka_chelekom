@@ -11,7 +11,7 @@ defmodule MishkaMob.Components.MishkaBackPill do
   ## Which way the chevron points is the caller's
 
   A glyph does not mirror under a right-to-left layout — mob rotates the row,
-  not the character — so a pill in a Persian app that names the back arrow
+  not the character — so a pill in an Arabic app that names the back arrow
   would point at the edge the reader did not come from. `glyph` is therefore a
   prop, and a right-to-left app passes its own forward chevron.
 

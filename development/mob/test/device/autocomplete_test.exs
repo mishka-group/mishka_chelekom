@@ -34,18 +34,18 @@ defmodule MishkaMob.Device.AutocompleteTest do
   test "the panel is closed until the field is tapped" do
     # It used to be pinned open={true}, standing permanently expanded with
     # every city listed before the user touched anything.
-    refute offered?("ac-city", "Tehran")
+    refute offered?("ac-city", "Temuco")
 
     # Park focus on the OTHER field first, and close its card: the first field's
     # panel must not open for a tap that was never on it.
     tap("ac-any-input")
     close_card()
 
-    refute offered?("ac-city", "Tehran"), "the panel opened without a tap"
+    refute offered?("ac-city", "Temuco"), "the panel opened without a tap"
 
     tap("ac-city-input")
 
-    assert_eventually(fn -> offered?("ac-city", "Tehran") end,
+    assert_eventually(fn -> offered?("ac-city", "Temuco") end,
       message: "tapping the field did not open the panel"
     )
   end
@@ -56,12 +56,12 @@ defmodule MishkaMob.Device.AutocompleteTest do
 
     # :starts_with is the default, which is what "autocomplete" means. A
     # combobox defaults to :contains.
-    assert_eventually(fn -> offered?("ac-city", "Tehran") end)
+    assert_eventually(fn -> offered?("ac-city", "Temuco") end)
 
     # The mid-word check used to name "Istanbul", which is not one of the six
     # cities this page offers, so no option tag for it can ever exist and the
     # negation held for every query and every mode. "te" cannot discriminate
-    # either: Tehran is the only city containing it, and it contains it at the
+    # either: Temuco is the only city containing it, and it contains it at the
     # front, so :contains and :starts_with return the same list. "on" is the real
     # discriminator: mid-word in Toronto, final in Lisbon, initial in neither, so
     # :contains would offer both and the prefix default offers nothing at all.
@@ -76,37 +76,37 @@ defmodule MishkaMob.Device.AutocompleteTest do
   test "choosing fills the field and closes" do
     tap("ac-city-input")
     type("te")
-    assert_eventually(fn -> offered?("ac-city", "Tehran") end)
+    assert_eventually(fn -> offered?("ac-city", "Temuco") end)
 
-    tap("ac-city-option-Tehran-idle")
+    tap("ac-city-option-Temuco-idle")
 
     # The query IS the value: the suggestion's TEXT lands in the field.
-    refute_shown("ac-city-option-Tehran-idle")
-    refute offered?("ac-city", "Tehran")
+    refute_shown("ac-city-option-Temuco-idle")
+    refute offered?("ac-city", "Temuco")
 
-    # Read the FIELD, not the page. "Tehran" is on this screen twice over without
-    # the field ever changing: the caption below prints Value: "Tehran" off the
+    # Read the FIELD, not the page. "Temuco" is on this screen twice over without
+    # the field ever changing: the caption below prints Value: "Temuco" off the
     # same assign. A page-wide search for the word therefore passed even for the
     # bug this component's moduledoc warns about: the assign updated, the field
     # left blank.
-    assert_eventually(fn -> assert value_of("ac-city-input") == "Tehran" end,
+    assert_eventually(fn -> assert value_of("ac-city-input") == "Temuco" end,
       message: "the chosen suggestion did not fill the field"
     )
   end
 
   test "an exactly typed suggestion leaves no dead panel" do
     tap("ac-city-input")
-    type("Tehran")
+    type("Temuco")
 
     # Typing reached the screen, and the screen asked for the panel to be open...
-    assert_eventually(fn -> assigns().ac_query == "Tehran" end)
+    assert_eventually(fn -> assigns().ac_query == "Temuco" end)
     assert assigns().ac_open
 
     # ...yet the panel used to blank its whole option list here and then draw
     # "No suggestions", which is false, and which nothing could dismiss because
     # there was no trigger, no focus wiring and no backdrop.
     refute_shown("ac-city-empty")
-    refute offered?("ac-city", "Tehran")
+    refute offered?("ac-city", "Temuco")
     refute offered?("ac-city", "Toronto")
   end
 
@@ -121,15 +121,15 @@ defmodule MishkaMob.Device.AutocompleteTest do
   test "tapping outside closes the panel" do
     tap("ac-city-input")
     type("te")
-    assert_eventually(fn -> offered?("ac-city", "Tehran") end)
+    assert_eventually(fn -> offered?("ac-city", "Temuco") end)
 
     # The caption, NOT the example's title: the title is rendered by the screen
     # OUTSIDE the container that carries the backdrop, so tapping it is not
     # "inside the card" at all.
     close_card()
 
-    refute_shown("ac-city-option-Tehran-idle")
-    refute offered?("ac-city", "Tehran")
+    refute_shown("ac-city-option-Temuco-idle")
+    refute offered?("ac-city", "Temuco")
   end
 
   test "the two examples no longer move in lockstep" do

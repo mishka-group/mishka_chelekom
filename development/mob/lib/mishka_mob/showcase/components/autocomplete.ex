@@ -11,7 +11,7 @@ defmodule MishkaMob.Showcase.Components.Autocomplete do
   alias MishkaMob.Components.{MishkaCombobox, MishkaMenu}
   alias MishkaMob.Showcase.Example
 
-  @cities ["Tehran", "Toronto", "Tokyo", "Berlin", "Bergen", "Lisbon"]
+  @cities ["Temuco", "Toronto", "Tokyo", "Berlin", "Bergen", "Lisbon"]
 
   @impl true
   def entry do

@@ -52,7 +52,7 @@ defmodule <%= @module %> do
 
       <<%= @module_prefix_camel %>Select value={@country} open={@open?} on_toggle={:open} on_select={:pick}>
         <<%= @module_prefix_camel %>SelectOption id={:uk} label="United Kingdom" />
-        <<%= @module_prefix_camel %>SelectOption id={:ir} label="Iran" />
+        <<%= @module_prefix_camel %>SelectOption id={:iq} label="Iraq" />
         <<%= @module_prefix_camel %>SelectOption id={:jp} label="Japan" disabled={true} />
       </<%= @module_prefix_camel %>Select>
 

@@ -159,9 +159,9 @@ Use multiple `<.footer_section>` blocks to separate a main grid area from a bord
   <.footer_section class="flex justify-between items-center">
     <img src="/logo-white.svg" alt="Logo" class="h-8" />
     <div class="flex gap-4">
-      <a href="https://twitter.com"><.icon name="fa-twitter" /></a>
-      <a href="https://github.com"><.icon name="fa-github" /></a>
-      <a href="https://linkedin.com"><.icon name="fa-linkedin" /></a>
+      <a href="https://twitter.com"><.icon name="hero-megaphone" /></a>
+      <a href="https://github.com"><.icon name="hero-code-bracket" /></a>
+      <a href="https://linkedin.com"><.icon name="hero-briefcase" /></a>
     </div>
   </.footer_section>
 </.footer>

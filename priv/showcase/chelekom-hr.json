@@ -11,7 +11,7 @@
     },
     {
       "label": "Ornamental break between a pull quote and its attribution",
-      "source": "<div class=\"mx-auto max-w-xl text-center\">\n  <.component component_name=\"chelekom-p\" site=\"Global\" size=\"large\" class=\"italic text-zinc-700\">We moved eleven client sites onto Mishka over one weekend, and the editors never filed a single ticket about it.</.component>\n  <.component component_name=\"chelekom-hr\" site=\"Global\" color=\"silver\" margin=\"large\">\n    <:icon name=\"hero-sparkles\" class=\"bg-white\" icon_class=\"size-4 text-zinc-400\" />\n  </.component>\n  <.component component_name=\"chelekom-p\" site=\"Global\" size=\"small\" class=\"text-zinc-500\">Sara Mehrabi, founder of Studio Karimi</.component>\n</div>"
+      "source": "<div class=\"mx-auto max-w-xl text-center\">\n  <.component component_name=\"chelekom-p\" site=\"Global\" size=\"large\" class=\"italic text-zinc-700\">We moved eleven client sites onto Mishka over one weekend, and the editors never filed a single ticket about it.</.component>\n  <.component component_name=\"chelekom-hr\" site=\"Global\" color=\"silver\" margin=\"large\">\n    <:icon name=\"hero-sparkles\" class=\"bg-white\" icon_class=\"size-4 text-zinc-400\" />\n  </.component>\n  <.component component_name=\"chelekom-p\" site=\"Global\" size=\"small\" class=\"text-zinc-500\">Sara Marques, founder of Studio Karimi</.component>\n</div>"
     },
     {
       "label": "Dashed break between the summary and the totals of an invoice",

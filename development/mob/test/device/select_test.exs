@@ -33,7 +33,7 @@ defmodule MishkaMob.Device.SelectTest do
   #
   # A page-wide search cannot answer that. The page carries two other renderers of
   # the same words: every example's source is drawn as an ordinary text node (the
-  # "Single choice" snippet spells out `option(:ir, "Iran")`), and an open list
+  # "Single choice" snippet spells out `option(:iq, "Iraq")`), and an open list
   # draws each option's label. So a page-global query for a label is true whether
   # the trigger followed the pick or stayed on its placeholder.
   #
@@ -63,7 +63,7 @@ defmodule MishkaMob.Device.SelectTest do
   test "single mode replaces the value and CLOSES" do
     open_it("sel-country")
 
-    tap("sel-country-option-ir-idle")
+    tap("sel-country-option-iq-idle")
 
     # Both halves matter. toggle/3 returns {value, close?} precisely so the screen
     # can do this, and a screen that drops close? leaves the list hanging open over
@@ -72,16 +72,16 @@ defmodule MishkaMob.Device.SelectTest do
     refute open?("sel-country")
 
     # Both of these are about the trigger, so both ask the trigger. A page-wide
-    # search for "Iran" was already true at mount off the code sample above the
+    # search for "Iraq" was already true at mount off the code sample above the
     # select, and would have passed on a trigger still reading "Choose a
     # country..." or on a display/3 that returned nothing.
-    assert trigger_shows?("sel-country", "Iran"), "the trigger did not show the new choice"
+    assert trigger_shows?("sel-country", "Iraq"), "the trigger did not show the new choice"
 
     refute trigger_shows?("sel-country", "Choose a country"),
            "the trigger kept its placeholder after a choice"
 
     open_it("sel-country")
-    assert picked?("sel-country", "ir"), "the chosen option is not ticked"
+    assert picked?("sel-country", "iq"), "the chosen option is not ticked"
     refute picked?("sel-country", "uk"), "single mode kept a second choice"
 
     # And picking another REPLACES rather than accumulating.
@@ -90,7 +90,7 @@ defmodule MishkaMob.Device.SelectTest do
     open_it("sel-country")
 
     assert picked?("sel-country", "de"), "the new choice is not ticked"
-    refute picked?("sel-country", "ir"), "single mode accumulated two values"
+    refute picked?("sel-country", "iq"), "single mode accumulated two values"
   end
 
   test "multiple mode accumulates and STAYS OPEN" do

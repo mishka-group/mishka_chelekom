@@ -1,7 +1,7 @@
 defmodule MishkaMob.Device.SectionLabelTest do
   @moduledoc """
   Device tests for the Section Label page: the rule, the label in its two
-  cases, the trailing control and the Persian line.
+  cases, the trailing control and the Arabic line.
   """
   use MishkaMob.DeviceCase, page: :section_label
 
@@ -11,8 +11,8 @@ defmodule MishkaMob.Device.SectionLabelTest do
     assert_text("Coming up")
   end
 
-  test "the no-caps example draws a Persian label and an English one" do
-    assert_text("بخش‌ها")
+  test "the no-caps example draws an Arabic label and an English one" do
+    assert_text("الأقسام")
     assert_text("sections")
   end
 

@@ -20,7 +20,7 @@ const START_AUTO_CHANGE_DELAY = 400;
 const CHANGE_VALUE_TICK_DELAY = 60;
 
 const ARABIC = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-const PERSIAN = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+const EXTENDED_ARABIC_INDIC = Array.from({ length: 10 }, (_, i) => String.fromCharCode(0x06f0 + i));
 const FULLWIDTH = ["０", "１", "２", "３", "４", "５", "６", "７", "８", "９"];
 const HAN = { 零: "0", "〇": "0", 一: "1", 二: "2", 三: "3", 四: "4", 五: "5", 六: "6", 七: "7", 八: "8", 九: "9" };
 const MINUS = ["-", "−", "－", "‒", "–", "—", "﹣"];
@@ -143,7 +143,7 @@ const NumberField = {
     input = replaceAll(replaceAll(input, "٫", "."), "٬", "");
 
     ARABIC.forEach((ch, i) => (input = replaceAll(input, ch, String(i))));
-    PERSIAN.forEach((ch, i) => (input = replaceAll(input, ch, String(i))));
+    EXTENDED_ARABIC_INDIC.forEach((ch, i) => (input = replaceAll(input, ch, String(i))));
     FULLWIDTH.forEach((ch, i) => (input = replaceAll(input, ch, String(i))));
     Object.keys(HAN).forEach((ch) => (input = replaceAll(input, ch, HAN[ch])));
 

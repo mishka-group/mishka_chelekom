@@ -6,7 +6,7 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
 
   doctest MishkaMob.Components.MishkaCombobox
 
-  defp pairs, do: [{:ir, "Iran"}, {:uk, "United Kingdom"}, {:de, "Germany"}, {:ca, "Café"}]
+  defp pairs, do: [{:iq, "Iraq"}, {:uk, "United Kingdom"}, {:de, "Germany"}, {:ca, "Café"}]
   defp opts, do: Enum.map(pairs(), fn {id, label} -> C.option(id, label) end)
 
   defp build(props),
@@ -26,14 +26,14 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
 
   describe "filter/3" do
     test "matches anywhere by default" do
-      assert C.filter(pairs(), "ir") == [{:ir, "Iran"}]
+      assert C.filter(pairs(), "ir") == [{:iq, "Iraq"}]
       assert C.filter(pairs(), "king") == [{:uk, "United Kingdom"}]
     end
 
     test "ignores case AND accents — a phone keyboard has neither" do
       assert C.filter(pairs(), "cafe") == [{:ca, "Café"}]
       assert C.filter(pairs(), "CAFÉ") == [{:ca, "Café"}]
-      assert C.filter(pairs(), "IRAN") == [{:ir, "Iran"}]
+      assert C.filter(pairs(), "IRAQ") == [{:iq, "Iraq"}]
     end
 
     test "an empty or nil query matches everything" do
@@ -47,9 +47,9 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
     end
 
     test "starts_with only matches the beginning" do
-      assert C.filter(pairs(), "ir", mode: :starts_with) == [{:ir, "Iran"}]
-      assert C.filter(pairs(), "ran", mode: :starts_with) == []
-      assert C.filter(pairs(), "ran") == [{:ir, "Iran"}]
+      assert C.filter(pairs(), "ir", mode: :starts_with) == [{:iq, "Iraq"}]
+      assert C.filter(pairs(), "raq", mode: :starts_with) == []
+      assert C.filter(pairs(), "raq") == [{:iq, "Iraq"}]
     end
   end
 
@@ -58,12 +58,12 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
       tree = build(%{query: "ir"})
 
       assert find(tree, :text_field)
-      assert text(tree) =~ "Iran"
+      assert text(tree) =~ "Iraq"
       refute text(tree) =~ "Germany"
     end
 
     test "the list is hidden while closed" do
-      refute text(C.combobox(%{query: ""}, opts())) =~ "Iran"
+      refute text(C.combobox(%{query: ""}, opts())) =~ "Iraq"
     end
 
     test "no matches renders a message rather than collapsing" do
@@ -80,7 +80,7 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
     end
 
     test "chosen options are ticked" do
-      assert text(build(%{query: "", value: :ir})) =~ "✓"
+      assert text(build(%{query: "", value: :iq})) =~ "✓"
       refute text(build(%{query: ""})) =~ "✓"
     end
 
@@ -91,7 +91,7 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
         |> Enum.map(& &1.props[:on_tap])
         |> Enum.reject(&is_nil/1)
 
-      assert taps == [{self(), {:pick, :ir}}]
+      assert taps == [{self(), {:pick, :iq}}]
     end
 
     test "typing reports through on_query" do
@@ -123,37 +123,37 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
   test "expand/3 reads option children" do
     tree = C.expand(%{open: true, query: "ir"}, opts(), %{screen: self()})
 
-    assert text(tree) =~ "Iran"
+    assert text(tree) =~ "Iraq"
   end
 
   describe "chips" do
     test "multiple shows the selection as removable chips inside the control" do
-      tree = build(%{multiple: true, value: [:ir, :de]})
+      tree = build(%{multiple: true, value: [:iq, :de]})
 
       # Without these the selection is invisible until you reopen the list.
-      assert text(tree) =~ "Iran"
+      assert text(tree) =~ "Iraq"
       assert text(tree) =~ "Germany"
     end
 
     test "single mode renders no chips" do
-      # Not a text assertion: "Iran" is also an OPTION in the open list, so the
+      # Not a text assertion: "Iraq" is also an OPTION in the open list, so the
       # page contains it either way. The chip's own tag is the honest witness.
       ids =
-        C.combobox(%{id: "cb", open: true, value: :ir, multiple: false}, opts())
+        C.combobox(%{id: "cb", open: true, value: :iq, multiple: false}, opts())
         |> find_all(:box)
         |> Enum.map(& &1.props[:id])
 
-      refute "cb-chip-ir" in ids
+      refute "cb-chip-iq" in ids
     end
 
     test "a chip's ✕ reports the id it would remove" do
       # The pill puts its remove handler on a ROW, not the pill box.
       taps =
-        build(%{multiple: true, value: [:ir], on_remove: :drop})
+        build(%{multiple: true, value: [:iq], on_remove: :drop})
         |> find_all(:row)
         |> Enum.map(& &1.props[:on_tap])
 
-      assert {self(), {:drop, :ir}} in taps
+      assert {self(), {:drop, :iq}} in taps
     end
 
     test "a value with no matching option still shows, as its own id" do
@@ -225,17 +225,17 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
     end
 
     test "offers it even when a PARTIAL match is on screen" do
-      # The web offers "Create Ira" while "Iran" is listed; only an EXACT match
+      # The web offers "Create Ira" while "Iraq" is listed; only an EXACT match
       # suppresses it, which is the difference between a create row and a
       # duplicate.
       tree = build(%{creatable: true, query: "Ira"})
 
-      assert text(tree) =~ "Iran"
+      assert text(tree) =~ "Iraq"
       assert text(tree) =~ ~s(Create "Ira")
     end
 
     test "an exact match suppresses it, case- and accent-insensitively" do
-      refute text(build(%{creatable: true, query: "Iran"})) =~ "Create"
+      refute text(build(%{creatable: true, query: "Iraq"})) =~ "Create"
       refute text(build(%{creatable: true, query: "cafe"})) =~ "Create"
     end
 
@@ -277,7 +277,7 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
     test "the input, the buttons and every option are addressable" do
       tree =
         C.combobox(
-          %{id: "cb", open: true, clear: true, trigger: true, value: :ir, multiple: true},
+          %{id: "cb", open: true, clear: true, trigger: true, value: :iq, multiple: true},
           opts()
         )
 
@@ -286,8 +286,8 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
       assert find(tree, :text_field).props.id == "cb-input"
       assert "cb-on_clear" in ids
       assert "cb-on_toggle" in ids
-      assert "cb-chip-ir" in ids
-      assert "cb-option-ir-selected" in ids
+      assert "cb-chip-iq" in ids
+      assert "cb-option-iq-selected" in ids
       assert "cb-option-uk-idle" in ids
     end
   end
@@ -297,7 +297,7 @@ defmodule MishkaMob.Components.MishkaComboboxTest do
           %{},
           %{open: true},
           %{open: true, query: "zzz"},
-          %{open: true, value: [:ir], multiple: true}
+          %{open: true, value: [:iq], multiple: true}
         ] do
       assert_renderable(C.combobox(props, opts()))
     end
