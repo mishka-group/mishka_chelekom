@@ -49,4 +49,11 @@ defmodule MishkaMob.Components.MishkaBackPillTest do
     [pill | _] = MishkaBackPill.back_pill(%{label: "A", on_tap: :back, disabled: true}).children
     refute Map.has_key?(pill.props, :on_tap)
   end
+
+  test "the gap separates the glyph from the label, 6 by default" do
+    pill = fn props -> hd(MishkaBackPill.back_pill(Map.put(props, :label, "Health")).children) end
+
+    assert pill.(%{}).props.gap == 6
+    assert pill.(%{gap: 10}).props.gap == 10
+  end
 end
