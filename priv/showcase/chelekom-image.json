@@ -19,7 +19,7 @@
     },
     {
       "label": "Author byline with a round avatar",
-      "source": "<div class=\"flex items-center gap-3\">\n  <.component component_name=\"chelekom-image\" site=\"Global\" src=\"/images/person-2.svg\" alt=\"Portrait of Sara Mehrabi\" rounded=\"full\" width={44} height={44} class=\"size-11 object-cover\" />\n  <div>\n    <.component component_name=\"chelekom-p\" site=\"Global\" size=\"small\" font_weight=\"font-semibold\">Sara Mehrabi</.component>\n    <.component component_name=\"chelekom-small\" site=\"Global\" size=\"small\" class=\"text-zinc-500\">Product designer, 6 min read</.component>\n  </div>\n</div>"
+      "source": "<div class=\"flex items-center gap-3\">\n  <.component component_name=\"chelekom-image\" site=\"Global\" src=\"/images/person-2.svg\" alt=\"Portrait of Sara Marques\" rounded=\"full\" width={44} height={44} class=\"size-11 object-cover\" />\n  <div>\n    <.component component_name=\"chelekom-p\" site=\"Global\" size=\"small\" font_weight=\"font-semibold\">Sara Marques</.component>\n    <.component component_name=\"chelekom-small\" site=\"Global\" size=\"small\" class=\"text-zinc-500\">Product designer, 6 min read</.component>\n  </div>\n</div>"
     }
   ]
 }

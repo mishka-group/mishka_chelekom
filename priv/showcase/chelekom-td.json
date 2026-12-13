@@ -7,7 +7,7 @@
   "examples": [
     {
       "label": "Customer cell stacking the name over the email",
-      "source": "<.component component_name=\"chelekom-td\" site=\"Global\" id=\"td-customer-cell\">\n  <div class=\"leading-tight\">\n    <div class=\"font-semibold\">Nadia Rahmani</div>\n    <div class=\"text-xs opacity-70\">nadia@mishka.life</div>\n  </div>\n</.component>"
+      "source": "<.component component_name=\"chelekom-td\" site=\"Global\" id=\"td-customer-cell\">\n  <div class=\"leading-tight\">\n    <div class=\"font-semibold\">Nadia Romano</div>\n    <div class=\"text-xs opacity-70\">nadia@mishka.life</div>\n  </div>\n</.component>"
     },
     {
       "label": "Payment status cell with a badge and the settled date",

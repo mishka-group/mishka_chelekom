@@ -47,7 +47,7 @@
     },
     {
       "label": "Deployment regions with icons and free-form detail",
-      "source": "<.component component_name=\"chelekom-checkbox-card\" site=\"Global\" id=\"checkbox-card-deployment-regions\" name=\"regions[]\" label=\"Deploy to\" cols=\"two\" variant=\"shadow\" color=\"natural\" padding=\"medium\" class=\"max-w-xl\">\n  <:checkbox value=\"fra\" icon=\"hero-globe-alt\" title=\"Frankfurt\" checked={true}>\n    <div class=\"mt-1 text-xs opacity-70\">18 ms from Tehran &middot; 3 nodes free</div>\n  </:checkbox>\n  <:checkbox value=\"iad\" icon=\"hero-globe-alt\" title=\"Virginia\">\n    <div class=\"mt-1 text-xs opacity-70\">96 ms from Tehran &middot; 7 nodes free</div>\n  </:checkbox>\n</.component>"
+      "source": "<.component component_name=\"chelekom-checkbox-card\" site=\"Global\" id=\"checkbox-card-deployment-regions\" name=\"regions[]\" label=\"Deploy to\" cols=\"two\" variant=\"shadow\" color=\"natural\" padding=\"medium\" class=\"max-w-xl\">\n  <:checkbox value=\"fra\" icon=\"hero-globe-alt\" title=\"Frankfurt\" checked={true}>\n    <div class=\"mt-1 text-xs opacity-70\">18 ms from Lisbon &middot; 3 nodes free</div>\n  </:checkbox>\n  <:checkbox value=\"iad\" icon=\"hero-globe-alt\" title=\"Virginia\">\n    <div class=\"mt-1 text-xs opacity-70\">96 ms from Lisbon &middot; 7 nodes free</div>\n  </:checkbox>\n</.component>"
     }
   ]
 }
