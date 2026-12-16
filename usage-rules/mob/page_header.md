@@ -14,14 +14,15 @@ With `--module-prefix mishka_` it is `<MishkaPageHeader />`.
 ```
 row  fill_width, align: :center
 ├── column weight 1
-│   ├── text  title (:xl, :bold, :on_surface, max_lines 2, tracking -0.03, max_font_scale 1.6)
+│   ├── text  title (:xl, :bold, :on_surface, max_lines 2, tracking -0.03)
 │   ├── spacer 5      (only when a subtitle exists)
 │   └── text  subtitle (:sm, :muted, 1 line, `font`)
 └── trailing node
 ```
 
-`max_font_scale` exists because a 28sp display title at Android's 235% Dynamic Type wraps mid-word;
-the cap scales the title less than body copy without freezing it. `max_font_scale: :none` lifts it.
+The title grows with the system font size, uncapped: Mob has no per-node cap on font scaling. At
+Android's largest settings a 28sp title can wrap mid-word; `title_lines` keeps it to two lines, and
+a smaller `title_size` is the lever if a screen needs one.
 
 ## Fonts
 
