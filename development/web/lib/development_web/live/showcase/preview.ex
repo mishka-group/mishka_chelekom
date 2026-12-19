@@ -657,8 +657,7 @@ defmodule DevelopmentWeb.Showcase.Preview do
       </div>
       <p :if={@smart?} class="mt-3 text-center text-xs text-[var(--c-base-content)]/50">
         Smart position on: the trigger sits low in the viewport, so opening the menu flips it
-        <span class="font-medium">upward</span>
-        when there's no room below.
+        <span class="font-medium">upward</span> when there's no room below.
       </p>
     </div>
     """
