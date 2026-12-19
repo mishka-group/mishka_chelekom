@@ -67,9 +67,16 @@ defmodule MishkaChelekom.CmsBundle.Heex do
         {tokens, cont} =
           Enum.reduce(eex_nodes, {[], {:text, :enabled}}, &reduce_eex_node(&1, &2, source, file))
 
-        # `Phoenix.LiveView.TagEngine.Tokenizer.finalize/4` already reverses the
+        # `Phoenix.LiveView.TagEngine.Tokenizer.finalize/5` already reverses the
         # prepend-accumulator into source order — return as-is.
-        {:ok, Phoenix.LiveView.TagEngine.Tokenizer.finalize(tokens, file, cont, source)}
+        {:ok,
+         Phoenix.LiveView.TagEngine.Tokenizer.finalize(
+           tokens,
+           file,
+           cont,
+           source,
+           &Phoenix.LiveView.TagEngine.Tokenizer.trim_leading/1
+         )}
       rescue
         e in Phoenix.LiveView.TagEngine.Tokenizer.ParseError -> {:error, Exception.message(e)}
         e -> {:error, Exception.message(e)}
