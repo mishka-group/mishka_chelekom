@@ -76,8 +76,8 @@ defmodule MishkaChelekom.MixProject do
       {:guarded_struct, "~> 0.1.12"},
       # Layer 3 declarative config DSL (already present transitively via guarded_struct).
       {:spark, "~> 2.7"},
-      {:igniter_js, "~> 0.5 and >= 0.5.2"},
-      {:igniter_css, "~> 1.1 and >= 1.1.2"},
+      {:igniter_js, "~> 0.5"},
+      {:igniter_css, "~> 1.1"},
       {:owl, "~> 0.13"},
       {:ex_doc, "~> 0.40", only: :dev, runtime: false},
       # Checks the lockfile against the Elixir security advisories. The harness apps have
@@ -104,7 +104,7 @@ defmodule MishkaChelekom.MixProject do
        compile: false,
        depth: 1,
        only: :dev},
-      {:plug, "~> 1.18 and >= 1.20.3"},
+      {:plug, "~> 1.18"},
       {:usage_rules, "~> 1.2", only: :test},
       {:anubis_mcp, "~> 2.0"},
       {:bandit, "~> 1.12", optional: true},
