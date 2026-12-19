@@ -71,12 +71,11 @@ defmodule MishkaChelekom.MixProject do
 
   defp deps do
     [
-      # TODO: drop override after igniter_css/igniter_js release with igniter ~> 0.9
-      {:igniter, "~> 0.9", override: true},
+      {:igniter, "~> 0.9"},
       {:guarded_struct, "~> 0.1.12"},
       # Layer 3 declarative config DSL (already present transitively via guarded_struct).
       {:spark, "~> 2.7"},
-      {:igniter_js, "~> 0.5"},
+      {:igniter_js, "~> 0.5.3"},
       {:igniter_css, "~> 1.1"},
       {:owl, "~> 0.13"},
       {:ex_doc, "~> 0.40", only: :dev, runtime: false},
