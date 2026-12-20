@@ -337,8 +337,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessGalleryLive do
       class="rounded-2xl border border-dashed border-[var(--c-base-300)] p-6 text-center text-sm text-[var(--c-base-content)]/50"
     >
       No daisyUI skin for this component yet — add
-      <code>priv/headless/skins/daisyui/{@component}.css.eex</code>
-      and it shows up here.
+      <code>priv/headless/skins/daisyui/{@component}.css.eex</code> and it shows up here.
     </p>
     """
   end

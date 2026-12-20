@@ -60,7 +60,7 @@ defmodule MishkaMob.MixProject do
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev], runtime: false},
       {:mishka_chelekom, path: "../..", only: [:dev], runtime: false},
-      {:igniter, "~> 0.8.6", only: [:dev], runtime: false}
+      {:igniter, "~> 0.9", only: [:dev], runtime: false}
     ]
   end
 
