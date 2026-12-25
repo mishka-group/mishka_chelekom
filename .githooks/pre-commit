@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Mishka Group contributors <https://github.com/mishka-group/mishka_chelekom/graphs/contributors>
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Fast checks on the staged Elixir files before every commit. The full gate is `mix ci`.
+# Turned on once per clone with `git config core.hooksPath .githooks`.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+# Third-party agent skills under .claude/ are kept as their authors wrote them, and the apps under development/ have a
+# formatter and a gate of their own (mix precommit), so neither is checked here.
+STAGED=$(git diff --cached --name-only --diff-filter=ACM -- '*.ex' '*.exs' ':!.claude/' ':!development/')
+[ -z "$STAGED" ] && exit 0
+
+mix format --check-formatted $STAGED
+MIX_ENV=test mix credo --strict $STAGED
