@@ -1,0 +1,28 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Mishka Group contributors <https://github.com/mishka-group/mishka_chelekom/graphs/contributors>
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Two notes before a push: how far the branch is behind master, and code that changed with no test.
+# It never stops a push: both can be right, and a check that is often wrong is one people learn to skip.
+# Turned on once per clone with `git config core.hooksPath .githooks`.
+REMOTE=${1:-origin}
+git fetch --quiet "$REMOTE" master 2>/dev/null
+MASTER=$(git rev-parse --verify --quiet "refs/remotes/$REMOTE/master") || exit 0
+
+# git sends one line for each ref: <local ref> <local sha> <remote ref> <remote sha>.
+while read -r _ LOCAL REF _; do
+  # A deleted branch has a sha of zeros.
+  case "$LOCAL" in *[!0]*) ;; *) continue ;; esac
+
+  BEHIND=$(git rev-list --count "$LOCAL..$MASTER" 2>/dev/null) || continue
+  [ "$BEHIND" -eq 0 ] || echo "note: ${REF#refs/heads/} is $BEHIND commit(s) behind $REMOTE/master." >&2
+
+  CHANGED=$(git diff --name-only "$MASTER...$LOCAL" 2>/dev/null) || continue
+  CODE=$(printf '%s\n' "$CHANGED" | grep -E '^(lib|src)/')
+  if [ -n "$CODE" ] && ! printf '%s\n' "$CHANGED" | grep -qE '^test/'; then
+    echo "note: ${REF#refs/heads/} changes code and no test:" >&2
+    printf '%s\n' "$CODE" | head -5 | sed 's/^/  /' >&2
+  fi
+done
+exit 0
