@@ -1,6 +1,11 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Bug fixes:
+- **Breaking**: the library requires `igniter` 0.9, `guarded_struct` 0.1.12 and `igniter_js` 0.5.3
+  or newer. A project held on an older `igniter` updates it together with Mishka Chelekom
+- **Mob**: `MishkaVisuallyHidden`, a `MishkaTree` row without a disclosure or an icon, and a
+  missing `MishkaSplitter` pane no longer rely on a sizeless `Spacer`, which the renderer gives
+  `weight: 1`. The first two now take no free space, and the empty pane states its weight
 - Dependencies and security: the library requires `plug` 1.21, which fixes advisory
   EEF-CVE-2026-155471, and every Hex dependency of the library, `development/web` and
   `development/mob` moves to the newest release it can, among them `igniter_css` 1.2.0, `mob` 0.9.45
@@ -11,6 +16,21 @@
   truncated with half the row empty. A non-positive gap now leaves no node.
 
 ### Features:
+- **Mob**: `MishkaBarChart` joins the component set: rows on one scale from zero, as a horizontal
+  ranking or as columns. `color_scale` colours a bar by where it falls (`:steps` or `:fade`),
+  `colors` or `segments` split one bar into bands, taps and long presses carry the row, `selected`
+  names one, and `limit` with `more_text` caps a long list
+- **Mob**: `MishkaHeatmap` joins the component set: a grid of equal cells in the caller's colours,
+  `columns` wide, where a cell may carry a tick and a tap
+- **Mob**: `MishkaStatBar` joins the component set: a label, a reading and a bar for a `0.0..1.0`
+  value. `leading` draws a mark before the label, and `label_flex` with `label_gap` keeps the
+  reading at the right edge while a long label truncates
+- **Mob**: `MishkaNotificationPreview` joins the component set: a push notification drawn as a card
+  (app mark, app and time, title and body), `:inline` or `layout={:stacked}`. It delivers nothing
+- **Mob**: `MishkaProgress` takes `segments`, which splits the filled part into bands of colour
+  (`:box` only), and `MishkaPill` takes `weight`, its share of a parent `Row` or `Column`
+- **Mob**: `MishkaRating` takes `tap_tags`, two per cell for its left and right halves, or `on_tap`
+  for the whole row, and `max` as another name for `count`
 - **Mob**: `MishkaSegmentedControl` takes per-option `leading` and `trailing` slots (a glyph beside the
   label, string or node, with their own size, face and gap), `segment_gap` between segments, and an
   `on_tap` on any option. Unset slots are left off the option node, so an option that names only an id
@@ -239,6 +259,10 @@
   an outside tap never closed the menu on Android
 
 ### Refactors:
+- `mix ci` also runs Credence and `mix deps.unlock --check-unused`, and Credo runs in CI with the
+  shared house checks. `recon`, `erlfmt` and `usage_rules` are development dependencies, and
+  `dependency-rules.md` links the usage rules of the dependencies. None of them reaches a project
+  that uses the library
 - The headless editor pins `@tiptap/core`, `@tiptap/pm` and `@tiptap/starter-kit` at 3.32.3, the
   latest release, in its `.exs`, in `development/web` and in the exported headless CMS bundle, and the
   `@tiptap/extension-table` hint names the same version
