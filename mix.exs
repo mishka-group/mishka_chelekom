@@ -153,7 +153,7 @@ defmodule MishkaChelekom.MixProject do
     [
       extra: %{igniter_only: ["dev"]},
       files: ~w(lib .formatter.exs mix.exs LICENSE README* MCP.md usage-rules.md usage-rules
-           priv/assets priv/demos priv/headless
+           priv/assets priv/demos priv/headless priv/mob
            priv/components/*.exs priv/components/*.eex),
       licenses: ["Apache-2.0"],
       maintainers: ["Shahryar Tavakkoli", "Mona Aghili", "Arian Alijani"],

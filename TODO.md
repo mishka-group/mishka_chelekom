@@ -9,4 +9,3 @@ line and every mention of the gap in the commit that fixes it.
 - [ ] No telemetry is emitted (hard rule 20).
 - [ ] `development/mob/MISHKA_MOB_INTEGRATION.md` was written before the app, at Mob 0.6.18. What it says Mob cannot do is old.
 - [ ] What iOS draws otherwise than Android, in Mob itself: `development/mob/IOS_TODO.md`.
-- [ ] `files:` in `mix.exs` does not name `priv/mob`, which `mix mishka.ui.gen.mob` reads: from the Hex package the task finds no template.

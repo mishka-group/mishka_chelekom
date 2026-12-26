@@ -1,6 +1,7 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Bug fixes:
+- The Hex package ships `priv/mob`, so `mix mishka.ui.gen.mob` finds its templates
 - **Breaking**: the library requires `igniter` 0.9, `guarded_struct` 0.1.12 and `igniter_js` 0.5.3
   or newer. A project held on an older `igniter` updates it together with Mishka Chelekom
 - **Mob**: `MishkaVisuallyHidden`, a `MishkaTree` row without a disclosure or an icon, and a
