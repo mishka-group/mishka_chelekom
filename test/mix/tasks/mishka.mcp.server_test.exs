@@ -27,7 +27,9 @@ defmodule Mix.Tasks.Mishka.Mcp.ServerTest do
 
       stop_supervisor.()
 
-      port = Enum.random(5000..5999)
+      {:ok, socket} = :gen_tcp.listen(0, [])
+      {:ok, port} = :inet.port(socket)
+      :ok = :gen_tcp.close(socket)
       on_exit(stop_supervisor)
 
       {:ok, port: port}

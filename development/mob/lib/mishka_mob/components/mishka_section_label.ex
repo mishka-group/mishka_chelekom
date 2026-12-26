@@ -125,12 +125,12 @@ defmodule MishkaMob.Components.MishkaSectionLabel do
         ~MOB"<Text text={@label} />"
         |> merge_props(
           %{}
-          |> put_some(:text_size, Map.get(props, :text_size) || :xs)
-          |> put_some(:font_weight, Map.get(props, :font_weight) || :semibold)
-          |> put_some(:letter_spacing, Map.get(props, :letter_spacing) || 0.16)
-          |> put_some(:text_color, Map.get(props, :color) || :muted)
+          |> put_some(:text_size, prop(props, :text_size, :xs))
+          |> put_some(:font_weight, prop(props, :font_weight, :semibold))
+          |> put_some(:letter_spacing, prop(props, :letter_spacing, 0.16))
+          |> put_some(:text_color, prop(props, :color, :muted))
           |> put_some(:font, Map.get(props, :font_family))
-          |> put_some(:max_lines, Map.get(props, :max_lines) || 1)
+          |> put_some(:max_lines, prop(props, :max_lines, 1))
         )
 
       _none ->
@@ -191,4 +191,6 @@ defmodule MishkaMob.Components.MishkaSectionLabel do
   defp truthy?("true"), do: true
   defp truthy?(1), do: true
   defp truthy?(_other), do: false
+
+  defp prop(props, key, default), do: Map.get(props, key) || default
 end

@@ -24,8 +24,6 @@ jobs:
       # Some library tests run bun.
       test-bun: true
       test-args: --trace
-      # credo --strict reports 2 warnings in test/ today; it was never in CI.
-      credo: false
       sobelow: true
       ex-dna-args: --max-clones 0
       subprojects: '["development/mob"]'

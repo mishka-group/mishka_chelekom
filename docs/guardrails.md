@@ -1,7 +1,7 @@
 # Guardrails
 
 The full gate of the library is `mix ci` (it runs in the test env; the steps are the `ci` alias of `mix.exs`). CI on GitHub
-(`.github/workflows/ci.yml`, see `.claude/skills/mishka-ci/`) runs all of them but Credo through the shared Mishka workflow, and more: the
+(`.github/workflows/ci.yml`, see `.claude/skills/mishka-ci/`) runs all of them through the shared Mishka workflow, and more: the
 rows marked CI. The two apps under `development/` have a gate of their own, `mix precommit` in their folder. No rule a tool holds
 is repeated in `AGENTS.md`.
 
@@ -17,7 +17,7 @@ One-time per clone: `git config core.hooksPath .githooks`.
 | Audit, daily | `.github/workflows/hex-audit.yml` | an advisory published after the package was locked |
 | Compile | `mix compile --warnings-as-errors` | every warning |
 | Format | `mix format --check-formatted` | style drift, in the `.exs` of the styled components too |
-| Lint | `mix credo --strict` (with `ex_slop` and `jump_credo_checks`, `.credo.exs`), only in `mix ci` | bugs, smells, patterns written by habit |
+| Lint | `mix credo --strict` (with `ex_slop` and `jump_credo_checks`, `.credo.exs`) | bugs, smells, patterns written by habit |
 | Security | `mix sobelow --config` (`.sobelow-conf`); CI: `.github/workflows/semgrep.yml` | unsafe code and config |
 | Types | `mix dialyzer` (exceptions in `.dialyzer_ignore.exs`) | wrong shapes |
 | Copies | `mix ex_dna --max-clones 0` | copied code |

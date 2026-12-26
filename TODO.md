@@ -6,7 +6,6 @@ line and every mention of the gap in the commit that fixes it.
 - [ ] The shared checks of my-ai-project-setup (its Credo checks, Credence, the policy check, the usage-rules links, recon and
   erlfmt as dependencies) are not here yet; then `docs/guardrails.md` gets their rows.
 - [ ] `mix ci` does not run `mix spark.formatter --check` and `mix spark.cheat_sheets --check` for `MishkaChelekom.Kit.Dsl`.
-- [ ] `credo --strict` runs in `mix ci` and not in CI: it reports two warnings in `test/` (`.github/workflows/ci.yml`).
 - [ ] The files written before `REUSE.toml` came have no SPDX header, so `reuse lint` names them. The vendored scripts in
   `development/web/assets/vendor` need their own licence there.
 - [ ] No telemetry is emitted (hard rule 20).
