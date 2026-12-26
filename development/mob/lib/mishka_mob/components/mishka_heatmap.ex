@@ -80,7 +80,16 @@ defmodule MishkaMob.Components.MishkaHeatmap do
   @spec heatmap(map() | keyword()) :: map()
   def heatmap(props \\ %{}) do
     props = Map.new(props)
-    cells = props |> Map.get(:cells) |> List.wrap() |> Enum.map(&normalise_cell/1)
+    # Indexed before rows are cut, so a default id is the cell's place in the
+    # whole grid: per-row indices would repeat `<id>-0` on every row, and the
+    # native frame registries key by id.
+    cells =
+      props
+      |> Map.get(:cells)
+      |> List.wrap()
+      |> Enum.map(&normalise_cell/1)
+      |> Enum.with_index()
+
     gap = setting(props, :gap, 4)
 
     ~MOB"""
@@ -110,7 +119,6 @@ defmodule MishkaMob.Components.MishkaHeatmap do
   defp row(cells, props, gap) do
     children =
       cells
-      |> Enum.with_index()
       |> Enum.map(fn {cell, index} -> cell_node(cell, index, props) end)
       |> Enum.intersperse(horizontal_gap(gap))
 

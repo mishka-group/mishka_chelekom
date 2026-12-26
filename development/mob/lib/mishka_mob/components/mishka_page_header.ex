@@ -5,8 +5,7 @@ defmodule MishkaMob.Components.MishkaPageHeader do
 
   Every screen that opens a section writes the same two lines by hand — a 28pt
   bold title and a mono label under it naming the section the page belongs to
-  — and the spacer between them, and the cap on how far the title may grow
-  with the system font size. Restated per page, those drift: one screen sets 28
+  — and the spacer between them. Restated per page, those drift: one screen sets 28
   and another 27, one keeps the mono line at 11 and another at 10.5.
 
   So the pair is here and the numbers are props. Called with a title alone it
@@ -14,13 +13,12 @@ defmodule MishkaMob.Components.MishkaPageHeader do
   mono line only exists when `subtitle` does — a header with no second line
   leaves no gap for one.
 
-  ## Why the title is capped
+  ## Large system font sizes
 
-  `max_font_scale` is not an aesthetic: at Android's 235% Dynamic Type a 28sp
-  display title wants more width than a phone column has and wraps
-  mid-word. The header caps the *scale* (not the size) so the title still
-  grows with the reader's setting, just not past the point where it stops
-  fitting. `max_font_scale: :none` lifts the cap.
+  The title grows with the reader's font size setting, uncapped: Mob has no
+  per-node cap on font scaling yet. At Android's largest settings a 28sp
+  title can wrap mid-word in a phone column; `title_lines` keeps it to two
+  lines, and a smaller `title_size` is the lever if a screen needs one.
 
   ## Props
 
@@ -33,7 +31,6 @@ defmodule MishkaMob.Components.MishkaPageHeader do
   | `title_color` | color token / ARGB int | `:on_surface` | Title colour. |
   | `title_lines` | integer | `2` | Caps the title. |
   | `title_tracking` | number (em) | `-0.03` | Title letter spacing. |
-  | `max_font_scale` | number / `:none` | `1.6` | Cap on Dynamic Type scaling. |
   | `subtitle_size` | text token / number | `:sm` | Mono line size. |
   | `subtitle_color` | color token / ARGB int | `:muted` | Mono line colour. |
   | `subtitle_font` | string | unset | Mono line face; the app sets its own at the root. |
@@ -96,7 +93,6 @@ defmodule MishkaMob.Components.MishkaPageHeader do
           |> put_some(:text_color, Map.get(props, :title_color) || :on_surface)
           |> put_some(:max_lines, Map.get(props, :title_lines) || 2)
           |> put_some(:letter_spacing, tracking(Map.get(props, :title_tracking, -0.03)))
-          |> put_some(:max_font_scale, cap(Map.get(props, :max_font_scale, 1.6)))
           |> put_some(:id, Map.get(props, :id))
         )
 
@@ -138,9 +134,6 @@ defmodule MishkaMob.Components.MishkaPageHeader do
   # locale's tracking (`Kati.Locale.tracking/1` is Kati's) and passes it.
   defp tracking(nil), do: nil
   defp tracking(value), do: value
-
-  defp cap(:none), do: nil
-  defp cap(value), do: value
 
   defp put_some(map, _key, nil), do: map
   defp put_some(map, key, value), do: Map.put(map, key, value)

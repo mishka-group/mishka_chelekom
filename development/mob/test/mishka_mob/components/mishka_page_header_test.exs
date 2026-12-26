@@ -44,14 +44,13 @@ defmodule MishkaMob.Components.MishkaPageHeaderTest do
   end
 
   describe "defaults already look like a page header" do
-    test "the title is the display size, bold, on the surface, capped" do
+    test "the title is the display size, bold, on the surface" do
       node = MishkaPageHeader.page_header(%{title: "Plain"})
       title = Enum.find(find_all(node, :text), &(&1.props[:text] == "Plain"))
 
       assert title.props.text_size == :xl
       assert title.props.font_weight == :bold
       assert title.props.text_color == :on_surface
-      assert title.props.max_font_scale == 1.6
       assert title.props.letter_spacing == -0.03
       assert title.props.max_lines == 2
     end
@@ -65,8 +64,8 @@ defmodule MishkaMob.Components.MishkaPageHeaderTest do
       assert sub.props.max_lines == 1
     end
 
-    test "max_font_scale: :none lifts the cap" do
-      node = MishkaPageHeader.page_header(%{title: "A", max_font_scale: :none})
+    test "sends no font-scale cap, which no Mob renderer reads" do
+      node = MishkaPageHeader.page_header(%{title: "A", max_font_scale: 1.6})
       title = Enum.find(find_all(node, :text), &(&1.props[:text] == "A"))
 
       refute Map.has_key?(title.props, :max_font_scale)

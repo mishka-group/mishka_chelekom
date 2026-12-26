@@ -121,6 +121,13 @@ defmodule MishkaMob.Components.MishkaHeatmapTest do
       assert second.props.id == "today"
     end
 
+    test "default cell ids stay unique across rows" do
+      grid = MishkaHeatmap.heatmap(id: "month", cells: List.duplicate(@green, 10), columns: 7)
+
+      ids = grid |> rows() |> List.flatten() |> Enum.map(& &1.props.id)
+      assert ids == Enum.map(0..9, &"month-#{&1}")
+    end
+
     test "an on_tap tuple is passed through untouched" do
       pid = self()
       grid = MishkaHeatmap.heatmap(cells: [%{color: @green, on_tap: {pid, :day_1}}])
