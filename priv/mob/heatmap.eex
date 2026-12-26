@@ -56,6 +56,9 @@ defmodule <%= @module %> do
   | `tick_color` | color token / ARGB int | `:on_primary` | A string `tick_icon`'s ink. |
   | `id` | string | unset | Native testTag on the grid; cells are `<id>-<index>` unless they carry their own. |
 
+  The index counts the whole grid, not one row, because the native frame
+  registries key nodes by id.
+
   Children are ignored; the grid is data.
 
   **Documentation:** https://mishka.tools/chelekom/docs/mob/heatmap
@@ -80,9 +83,6 @@ defmodule <%= @module %> do
   @spec <%= @component_prefix %>heatmap(map() | keyword()) :: map()
   def <%= @component_prefix %>heatmap(props \\ %{}) do
     props = Map.new(props)
-    # Indexed before rows are cut, so a default id is the cell's place in the
-    # whole grid: per-row indices would repeat `<id>-0` on every row, and the
-    # native frame registries key by id.
     cells =
       props
       |> Map.get(:cells)

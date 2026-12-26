@@ -1,6 +1,10 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Bug fixes:
+- **Mob**: `MishkaHeatmap` numbers its default cell ids over the whole grid. With `columns` set,
+  every row started again at `<id>-0`
+- **Mob**: `MishkaPageHeader` no longer takes `max_font_scale`, which no Mob renderer reads. The
+  title was never capped; a call that still passes it draws as before
 - The MCP server, its docs tool and the generated Kit say `0.0.11`, not `0.0.9`
 - The Kit's formatter rules take `color` and `variant` without parentheses with one argument too,
   and its cheat sheet lists the options it had been missing
