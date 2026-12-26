@@ -382,8 +382,7 @@ defmodule DevelopmentWeb.Showcase.TreeDemos do
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           A node with <code>has_children: true</code>
           and no children asks the server once, then the server pushes
-          <code>tree:&lt;id&gt;:children</code>
-          back.
+          <code>tree:&lt;id&gt;:children</code> back.
         </p>
         <div class="mt-3">
           <Tree.tree

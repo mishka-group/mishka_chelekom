@@ -503,6 +503,12 @@ mix mishka.ui.export ./my_components --name my_preset
 - Check Phoenix version is 1.8+
 - Ensure `lib/your_app_web/components/` directory exists
 
+## Telemetry
+
+`[:mishka_chelekom, :export, :component]` is a `:telemetry.span/3` around each component a CMS export converts
+(metadata `:kit`, `:version`, and `:outcome` on `:stop`). MCP tool calls are
+`[:anubis_mcp, :server, :tool_call]`, from `anubis_mcp`.
+
 ## Support
 
 If you have questions or encounter problems, open an issue:

@@ -85,7 +85,7 @@ defmodule MishkaChelekom.FixedOverlayMarginTest do
           {"bottom_right", "mr-2"}
         ] do
       {"alert", "a flash group at #{position}",
-       ~s|<.flash_group flash={%{}} position="#{position}" />|, ~w(fixed m-0 #{margin}), []}
+       ~s|<.flash_group flash={%{}} position="#{position}" />|, ["fixed", "m-0", margin], []}
     end
   ]
 
@@ -166,6 +166,8 @@ defmodule MishkaChelekom.FixedOverlayMarginTest do
   # its scroll wrapper are children of a `relative` root that `space-y-*` reaches, not of the page.
   @inner_only ~w(modal)
 
+  # The subject is the templates in `priv/`, which are files to read, not modules to call.
+  # credo:disable-for-next-line Jump.CredoChecks.VacuousTest
   test "no other styled template draws a fixed element" do
     fixed = ~r/"[^"\n]*(?<![\w-])fixed(?![\w-])[^"\n]*"/
 

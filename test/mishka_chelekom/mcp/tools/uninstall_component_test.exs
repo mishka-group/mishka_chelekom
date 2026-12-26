@@ -1,9 +1,9 @@
 defmodule MishkaChelekom.MCP.Tools.UninstallComponentTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Tools.UninstallComponent
-  alias MishkaChelekom.MCP.ComponentConfig
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.ComponentConfig
+  alias MishkaChelekom.MCP.Tools.UninstallComponent
 
   defp run(params) do
     {:reply, response, _frame} = UninstallComponent.execute(params, %Frame{})

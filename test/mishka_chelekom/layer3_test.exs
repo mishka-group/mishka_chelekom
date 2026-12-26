@@ -14,7 +14,7 @@ defmodule MishkaChelekom.Layer3Test do
     end
 
     test "honors a configured class_merger" do
-      Application.put_env(:mishka_chelekom, :class_merger, fn s -> String.upcase(s) end)
+      Application.put_env(:mishka_chelekom, :class_merger, &String.upcase/1)
       on_exit(fn -> Application.delete_env(:mishka_chelekom, :class_merger) end)
       assert CSS.classes(["px-2"]) == "PX-2"
     end

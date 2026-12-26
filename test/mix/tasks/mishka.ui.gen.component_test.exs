@@ -1,8 +1,8 @@
 defmodule Mix.Tasks.Mishka.Ui.Gen.ComponentTest do
   use ExUnit.Case
   import MishkaChelekom.ComponentTestHelper
-  alias Mix.Tasks.Mishka.Ui.Gen.Component
   alias MishkaChelekom.Generators.{Assets, Core}
+  alias Mix.Tasks.Mishka.Ui.Gen.Component
   @moduletag :igniter
 
   setup do

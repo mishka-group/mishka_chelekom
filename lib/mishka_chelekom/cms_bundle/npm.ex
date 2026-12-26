@@ -42,17 +42,19 @@ defmodule MishkaChelekom.CmsBundle.Npm do
 
     with {:ok, state, queue} <- place_pins(pins, state),
          {:ok, state} <- walk(queue, state) do
-      {:ok,
-       state.placed
-       |> Enum.map(fn {path, pkg} ->
-         %{
-           "name" => pkg.name,
-           "version" => pkg.version,
-           "path" => path,
-           "integrity" => pkg.integrity
-         }
-       end)
-       |> Enum.sort_by(& &1["path"])}
+      entries =
+        state.placed
+        |> Enum.map(fn {path, pkg} ->
+          %{
+            "name" => pkg.name,
+            "version" => pkg.version,
+            "path" => path,
+            "integrity" => pkg.integrity
+          }
+        end)
+        |> Enum.sort_by(& &1["path"])
+
+      {:ok, entries}
     end
   end
 
@@ -397,7 +399,7 @@ defmodule MishkaChelekom.CmsBundle.Npm do
         case String.split(text, ".") do
           [major] -> numbers([major, nil, nil])
           [major, minor] -> numbers([major, minor, nil])
-          [major, minor, patch] -> numbers([major, minor, patch])
+          [_, _, _] = parts -> numbers(parts)
           _ -> :error
         end
     end

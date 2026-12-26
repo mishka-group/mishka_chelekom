@@ -1,9 +1,9 @@
 defmodule MishkaChelekom.MCP.Tools.GetJsHookInfoTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Tools.GetJsHookInfo
-  alias MishkaChelekom.MCP.ComponentConfig
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.ComponentConfig
+  alias MishkaChelekom.MCP.Tools.GetJsHookInfo
 
   defp run(params) do
     {:reply, response, _frame} = GetJsHookInfo.execute(params, %Frame{})

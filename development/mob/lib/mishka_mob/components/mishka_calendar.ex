@@ -181,26 +181,26 @@ defmodule MishkaMob.Components.MishkaCalendar do
     assigns = %{
       id: Map.get(lane, :id),
       tap: Event.handler(Map.get(lane, :tag)),
-      weekday: Map.get(lane, :weekday) || "",
-      day: Map.get(lane, :day) || "",
-      weekday_size: Map.get(props, :weekday_size) || 10,
-      weekday_color: Map.get(props, :weekday_color) || :muted,
+      weekday: prop(lane, :weekday, ""),
+      day: prop(lane, :day, ""),
+      weekday_size: prop(props, :weekday_size, 10),
+      weekday_color: prop(props, :weekday_color, :muted),
       weekday_family: Map.get(props, :weekday_font_family),
       weekday_spacing: Map.get(props, :weekday_letter_spacing),
-      day_size: Map.get(props, :day_size) || 13,
-      day_color: Map.get(props, :day_color) || :on_surface,
-      today_color: Map.get(props, :today_color) || :primary,
+      day_size: prop(props, :day_size, 13),
+      day_color: prop(props, :day_color, :on_surface),
+      today_color: prop(props, :today_color, :primary),
       today?: Map.get(lane, :today) == true or Map.get(lane, :state) == :today,
       header_background:
         if(selected?,
-          do: Map.get(props, :lane_selected_background) || :surface_raised,
-          else: Map.get(props, :lane_header_background) || :transparent
+          do: prop(props, :lane_selected_background, :surface_raised),
+          else: prop(props, :lane_header_background, :transparent)
         ),
       header_shadow: if(selected?, do: Map.get(props, :lane_selected_shadow)),
-      header_radius: Map.get(props, :lane_corner_radius) || 12,
-      header_top: Map.get(props, :lane_header_padding_top) || 7,
-      header_bottom: Map.get(props, :lane_header_padding_bottom) || 9,
-      day_gap: Map.get(props, :lane_day_gap) || 6,
+      header_radius: prop(props, :lane_corner_radius, 12),
+      header_top: prop(props, :lane_header_padding_top, 7),
+      header_bottom: prop(props, :lane_header_padding_bottom, 9),
+      day_gap: prop(props, :lane_day_gap, 6),
       blocks: lane_blocks(lane, props)
     }
 
@@ -267,24 +267,23 @@ defmodule MishkaMob.Components.MishkaCalendar do
   # props are the defaults for a lane that does not.
   defp week_block(block, props) do
     block = Map.new(block)
-    height = Map.get(block, :height) || 44
+    height = prop(block, :height, 44)
 
     assigns = %{
       id: Map.get(block, :id),
       height: height,
-      background:
-        Map.get(block, :background) || Map.get(props, :block_background) || :surface_raised,
-      rail: Map.get(block, :rail) || Map.get(props, :block_rail) || :primary,
+      background: prop(block, :background, prop(props, :block_background, :surface_raised)),
+      rail: prop(block, :rail, prop(props, :block_rail, :primary)),
       shadow: Map.get(block, :shadow) || Map.get(props, :block_shadow),
-      color: Map.get(block, :text_color) || Map.get(props, :block_text_color) || :muted,
-      size: Map.get(block, :text_size) || Map.get(props, :block_text_size) || 10,
+      color: prop(block, :text_color, prop(props, :block_text_color, :muted)),
+      size: prop(block, :text_size, prop(props, :block_text_size, 10)),
       family: Map.get(block, :font_family) || Map.get(props, :block_font_family),
-      label: Map.get(block, :label) || "",
-      radius: Map.get(props, :block_corner_radius) || 9,
-      rail_width: Map.get(props, :block_rail_width) || 2.5,
-      padding: Map.get(props, :block_padding) || 6,
-      pad_top: Map.get(props, :block_padding_top) || 7,
-      pad_bottom: Map.get(props, :block_padding_bottom) || 7,
+      label: prop(block, :label, ""),
+      radius: prop(props, :block_corner_radius, 9),
+      rail_width: prop(props, :block_rail_width, 2.5),
+      padding: prop(props, :block_padding, 6),
+      pad_top: prop(props, :block_padding_top, 7),
+      pad_bottom: prop(props, :block_padding_bottom, 7),
       tap: Event.handler(Map.get(block, :tag))
     }
 
@@ -417,25 +416,25 @@ defmodule MishkaMob.Components.MishkaCalendar do
     assigns = %{
       id: Map.get(row, :id),
       tap: Event.handler(Map.get(row, :tag)),
-      time: Map.get(row, :time) || "",
-      title: Map.get(row, :title) || "",
+      time: prop(row, :time, ""),
+      title: prop(row, :title, ""),
       meta: meta_node(Map.get(row, :meta), props),
       trailing: trailing_node(Map.get(row, :duration), props),
-      rail: Map.get(row, :colour) || Map.get(props, :row_rail) || :primary,
-      rule: if(rule?, do: Map.get(props, :rule_color) || :border, else: nil),
-      time_width: Map.get(props, :time_width) || 44,
-      time_size: Map.get(props, :time_size) || 11,
-      time_color: Map.get(props, :time_color) || :muted,
+      rail: prop(row, :colour, prop(props, :row_rail, :primary)),
+      rule: if(rule?, do: prop(props, :rule_color, :border), else: nil),
+      time_width: prop(props, :time_width, 44),
+      time_size: prop(props, :time_size, 11),
+      time_color: prop(props, :time_color, :muted),
       time_family: Map.get(row, :font_family) || Map.get(props, :time_font_family),
-      title_size: Map.get(props, :title_size) || 13,
-      title_color: Map.get(props, :title_color) || :on_surface,
-      title_weight: Map.get(props, :title_weight) || :semibold,
-      gap: Map.get(props, :row_gap) || 12,
-      pad_top: Map.get(props, :row_padding_top) || 11,
-      pad_bottom: Map.get(props, :row_padding_bottom) || 11,
-      rail_width: Map.get(props, :row_rail_width) || 3,
-      rail_height: Map.get(props, :row_rail_height) || 20,
-      rail_radius: Map.get(props, :row_rail_radius) || 2,
+      title_size: prop(props, :title_size, 13),
+      title_color: prop(props, :title_color, :on_surface),
+      title_weight: prop(props, :title_weight, :semibold),
+      gap: prop(props, :row_gap, 12),
+      pad_top: prop(props, :row_padding_top, 11),
+      pad_bottom: prop(props, :row_padding_bottom, 11),
+      rail_width: prop(props, :row_rail_width, 3),
+      rail_height: prop(props, :row_rail_height, 20),
+      rail_radius: prop(props, :row_rail_radius, 2),
       leading: Map.get(row, :leading)
     }
 
@@ -618,11 +617,11 @@ defmodule MishkaMob.Components.MishkaCalendar do
     else
       assigns = %{
         label: label || "",
-        prev: arrow(prev, Map.get(props, :prev_icon) || "‹", props),
-        next: arrow(next, Map.get(props, :next_icon) || "›", props),
-        gap: Map.get(props, :header_gap) || 10,
-        size: Map.get(props, :month_label_size) || 15,
-        color: Map.get(props, :month_label_color) || :on_surface
+        prev: arrow(prev, prop(props, :prev_icon, "‹"), props),
+        next: arrow(next, prop(props, :next_icon, "›"), props),
+        gap: prop(props, :header_gap, 10),
+        size: prop(props, :month_label_size, 15),
+        color: prop(props, :month_label_color, :on_surface)
       }
 
       ~MOB"""
@@ -723,14 +722,14 @@ defmodule MishkaMob.Components.MishkaCalendar do
   # calendar computes on the server. `fixed_weeks` always draws six rows so the
   # grid does not change height between months.
   defp computed_weeks(props) do
-    first_day = Map.get(props, :first_day_of_week) || 1
-    today = Map.get(props, :today) || Date.utc_today()
-    month = Map.get(props, :month) || today
+    first_day = prop(props, :first_day_of_week, 1)
+    today = prop(props, :today, Date.utc_today())
+    month = prop(props, :month, today)
     first = Date.beginning_of_month(month)
     lead = rem(Date.day_of_week(first) - first_day + 7, 7)
     days = Date.days_in_month(first)
     count = if Map.get(props, :fixed_weeks, true), do: 6, else: div(lead + days + 6, 7)
-    mode = Map.get(props, :mode) || :single
+    mode = prop(props, :mode, :single)
     value = Map.get(props, :value)
     outside? = Map.get(props, :show_outside_days, true)
 
@@ -1043,4 +1042,6 @@ defmodule MishkaMob.Components.MishkaCalendar do
 
     %{node | props: props}
   end
+
+  defp prop(props, key, default), do: Map.get(props, key) || default
 end

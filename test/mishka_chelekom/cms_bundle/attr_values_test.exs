@@ -5,8 +5,8 @@ defmodule MishkaChelekom.CmsBundle.AttrValuesTest do
   """
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.CmsBundleExporter
   alias MishkaChelekom.CmsBundle.AttrValues
+  alias MishkaChelekom.CmsBundleExporter
 
   doctest AttrValues
 

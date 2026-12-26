@@ -1,8 +1,8 @@
 defmodule MishkaChelekom.MCP.Tools.UpdateConfigTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Tools.UpdateConfig
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.Tools.UpdateConfig
 
   describe "component metadata" do
     test "input_schema/0 returns a valid JSON schema" do

@@ -1,8 +1,8 @@
 defmodule Mix.Tasks.Mishka.Ui.Gen.HeadlessTest do
   use ExUnit.Case
   import MishkaChelekom.ComponentTestHelper
-  alias Mix.Tasks.Mishka.Ui.Gen.Headless
   alias MishkaChelekom.Generators.Core
+  alias Mix.Tasks.Mishka.Ui.Gen.Headless
   @moduletag :igniter
 
   setup do

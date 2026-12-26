@@ -76,7 +76,8 @@ defmodule MishkaChelekom.CmsBundle.Icons do
       for {suffix, source, _label} <- @variants,
           path <- Path.wildcard(Path.join([dir, source, "*.svg"])),
           into: %{} do
-        {"hero-" <> Path.basename(path, ".svg") <> suffix, path |> File.read!() |> String.trim()}
+        svg = path |> File.read!() |> String.trim()
+        {"hero-" <> Path.basename(path, ".svg") <> suffix, svg}
       end
 
     case map_size(glyphs) do

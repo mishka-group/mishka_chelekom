@@ -153,24 +153,24 @@ defmodule MishkaMob.Components.MishkaListRow do
   defp body(props, []) do
     title =
       text_node(Map.get(props, :title), %{
-        size: Map.get(props, :title_size) || :base,
-        weight: Map.get(props, :title_weight) || :semibold,
-        color: Map.get(props, :title_color) || :on_surface,
-        lines: Map.get(props, :title_lines) || 1
+        size: prop(props, :title_size, :base),
+        weight: prop(props, :title_weight, :semibold),
+        color: prop(props, :title_color, :on_surface),
+        lines: prop(props, :title_lines, 1)
       })
 
     sub =
       case text_node(Map.get(props, :sub), %{
-             size: Map.get(props, :sub_size) || :sm,
+             size: prop(props, :sub_size, :sm),
              weight: nil,
-             color: Map.get(props, :sub_color) || :muted,
-             lines: Map.get(props, :sub_lines) || 1
+             color: prop(props, :sub_color, :muted),
+             lines: prop(props, :sub_lines, 1)
            }) do
         [] ->
           []
 
         node ->
-          assigns = %{gap: Map.get(props, :text_gap) || 3, node: node}
+          assigns = %{gap: prop(props, :text_gap, 3), node: node}
           [~MOB"<Spacer size={@gap} />", node]
       end
 
@@ -275,4 +275,6 @@ defmodule MishkaMob.Components.MishkaListRow do
   defp truthy?("true"), do: true
   defp truthy?(1), do: true
   defp truthy?(_other), do: false
+
+  defp prop(props, key, default), do: Map.get(props, key) || default
 end

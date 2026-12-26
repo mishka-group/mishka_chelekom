@@ -1,0 +1,17 @@
+# Friction log
+
+A row for every guess, or every missing tool to see the real result. **Rows are never deleted**: closing a row fills
+the last column with what catches it now, one of:
+
+- `check:<name>`: a step in `mix ci`, a CI job, or a test
+- `skill rule`: written in `AGENTS.md` or a skill
+- `helper:<name>`: a test helper (its doc says what it does not prove)
+- `decided`: a design choice, written where the code is
+- `open`: nothing yet. An `open` row seen twice must become a `check`.
+
+| Date | What was missing or guessed | Where | How it is caught now |
+|---|---|---|---|
+| 2026-12-26 | A regenerated file that changed after a dependency bump was reverted as noise; CI then failed on `master`. | `development/web/assets/vendor/mishka_chelekom_headless.css` | check:CI `extra-checks` (`idempotency_check.exs`); run it before handing over a dependency bump |
+| 2026-12-26 | A branch made with `git worktree add -b <name> <path> origin/master` tracks `master`, so a plain push or a sync from it went to `master`. | git, a new branch | skill rule: `mishka-code-design`, "Git, commits and PRs" (`--no-track`) |
+| 2026-12-26 | The MCP server test drew a random port from 5000 to 5999 and hit a local Postgres on 5432. | `test/mix/tasks/mishka.mcp.server_test.exs` | check:test (it takes a free port) |
+| 2026-12-26 | Hard rule 20 says every step worth watching; I took that as the CMS export only, since `anubis_mcp` covers MCP tools and nobody attaches to a one-shot mix task. | `lib/mishka_chelekom/cms_bundle_exporter.ex` | decision: no event for the generator tasks, stated in `docs/handoffs/2026-12-26-release-gaps.md` |

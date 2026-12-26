@@ -1,8 +1,8 @@
 defmodule MishkaChelekom.MCP.Resources.ListCssVariablesTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Resources.ListCssVariables
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.Resources.ListCssVariables
 
   describe "component metadata" do
     test "name/0 returns the resource name" do

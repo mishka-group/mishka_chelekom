@@ -13,8 +13,8 @@ defmodule MishkaChelekom.CmsBundleExporterTest do
   """
 
   use ExUnit.Case, async: true
-  alias MishkaChelekom.CmsBundleExporter
   alias MishkaChelekom.CmsBundle.Heex, as: HeexTagRewriter
+  alias MishkaChelekom.CmsBundleExporter
 
   doctest MishkaChelekom.CmsBundleExporter
 
@@ -83,7 +83,7 @@ defmodule MishkaChelekom.CmsBundleExporterTest do
       dispatchers =
         for c <- cps,
             {name, clauses} <- Enum.group_by(c["helpers"] || [], & &1["name"]),
-            length(clauses) > 1,
+            Enum.count_until(clauses, 2) > 1,
             Enum.any?(clauses, &(&1["discriminators"] not in [nil, []])) do
           {c["name"], name, Enum.any?(clauses, &all_wildcard_args?(&1["args"]))}
         end
@@ -94,6 +94,23 @@ defmodule MishkaChelekom.CmsBundleExporterTest do
       # and EVERY one now ends in a total catch-all (added by the exporter — the source has none).
       missing = for {comp, fname, false} <- dispatchers, do: "#{comp}.#{fname}"
       assert missing == [], "dispatchers missing a total catch-all: #{inspect(missing)}"
+    end
+  end
+
+  describe "convert/5 — telemetry" do
+    test "one span names the kit, the version and the outcome", %{button_exs: e, button_eex: t} do
+      stop = [:mishka_chelekom, :export, :component, :stop]
+      ref = :telemetry_test.attach_event_handlers(self(), [stop])
+
+      {:ok, _} = CmsBundleExporter.convert(e, t, "telemetry_ok", "1.0")
+      {:error, _} = CmsBundleExporter.convert("nonsense(", t, "telemetry_error", "1.0")
+
+      assert_received {^stop, ^ref, %{duration: _},
+                       %{kit: "telemetry_ok", version: "1.0", outcome: :ok}}
+
+      assert_received {^stop, ^ref, %{duration: _}, %{kit: "telemetry_error", outcome: :error}}
+
+      :telemetry.detach(ref)
     end
   end
 
@@ -711,7 +728,8 @@ defmodule MishkaChelekom.CmsBundleExporterTest do
 
       by_args =
         Map.new(cvs, fn h ->
-          {h["args"], h["discriminators"] |> Enum.map(&{&1["axis"], &1["values"]}) |> Enum.sort()}
+          axes = h["discriminators"] |> Enum.map(&{&1["axis"], &1["values"]}) |> Enum.sort()
+          {h["args"], axes}
         end)
 
       assert by_args["\"default\", \"primary\""] ==

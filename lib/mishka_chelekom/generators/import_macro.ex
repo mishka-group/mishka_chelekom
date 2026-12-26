@@ -10,8 +10,11 @@ defmodule MishkaChelekom.Generators.ImportMacro do
   styled `CoreComponents` / `MishkaComponents` import is never touched.
   """
 
-  alias MishkaChelekom.Generators.Core
+  alias Igniter.Code.Common
+  alias Igniter.Libs.Phoenix, as: IgniterPhoenix
+  alias Igniter.Project.Module, as: IgniterModule
   alias MishkaChelekom.Config
+  alias MishkaChelekom.Generators.Core
 
   @doc """
   Creates the import-macro module for `list` of components when `opts[:import]` is set and the
@@ -23,13 +26,13 @@ defmodule MishkaChelekom.Generators.ImportMacro do
   # sobelow_skip ["DOS.ModuleConcat"]
   def create(igniter, list, opts) do
     if opts[:import] && Map.get(igniter, :issues, []) == [] do
-      web_module = Igniter.Libs.Phoenix.web_module(igniter)
+      web_module = IgniterPhoenix.web_module(igniter)
       layer = Keyword.get(opts, :layer, :styled)
       file = macro_file(layer)
 
       proper_location =
         Module.concat([web_module, "components", file])
-        |> then(&Igniter.Project.Module.proper_location(igniter, &1))
+        |> then(&IgniterModule.proper_location(igniter, &1))
 
       module_name = Core.module_atom(Macro.underscore(web_module) <> ".components.#{file}")
 
@@ -71,10 +74,10 @@ defmodule MishkaChelekom.Generators.ImportMacro do
   # The project's own web module.
   # sobelow_skip ["DOS.ModuleConcat"]
   defp new_phoenix(igniter, true) do
-    web_module = Igniter.Libs.Phoenix.web_module(igniter)
+    web_module = IgniterPhoenix.web_module(igniter)
     module_name = Module.concat(web_module, "Layouts")
 
-    case Igniter.Project.Module.find_module(igniter, module_name) do
+    case IgniterModule.find_module(igniter, module_name) do
       {:ok, {_igniter, _source, zipper}} ->
         {igniter, Sourceror.Zipper.find(zipper, &flash_group_def?/1) != nil}
 
@@ -117,7 +120,7 @@ defmodule MishkaChelekom.Generators.ImportMacro do
   defp styled_functions(igniter, web_module) do
     module = Module.concat([web_module, "Components", "MishkaComponents"])
 
-    with {:ok, {_igniter, source, _zipper}} <- Igniter.Project.Module.find_module(igniter, module),
+    with {:ok, {_igniter, source, _zipper}} <- IgniterModule.find_module(igniter, module),
          {:ok, quoted} <- Code.string_to_quoted(Rewrite.Source.get(source, :content)) do
       {_, names} =
         Macro.prewalk(quoted, [], fn
@@ -134,13 +137,13 @@ defmodule MishkaChelekom.Generators.ImportMacro do
   # The project's own web module.
   # sobelow_skip ["DOS.StringToAtom"]
   defp globalize_components(igniter, import_module, true, layer) do
-    web_module_name = Igniter.Libs.Phoenix.web_module(igniter)
+    web_module_name = IgniterPhoenix.web_module(igniter)
 
     core_components_module =
       (Module.split(web_module_name) |> Enum.map(&String.to_atom/1)) ++ [:CoreComponents]
 
     igniter
-    |> Igniter.Project.Module.find_and_update_module!(web_module_name, fn zipper ->
+    |> IgniterModule.find_and_update_module!(web_module_name, fn zipper ->
       case Igniter.Code.Function.move_to_defp(zipper, :html_helpers, 0) do
         {:ok, zipper} ->
           use_import_module(zipper, import_module, core_components_module, layer)
@@ -166,7 +169,7 @@ defmodule MishkaChelekom.Generators.ImportMacro do
         if layer == :headless,
           do: zipper,
           else:
-            Igniter.Code.Common.replace_code(
+            Common.replace_code(
               zipper,
               replace_core_import(zipper.node, import_module, core_components_module)
             )
@@ -196,11 +199,9 @@ defmodule MishkaChelekom.Generators.ImportMacro do
   # The import module this task generates.
   # sobelow_skip ["DOS.ModuleConcat"]
   defp append_use(zipper, import_module) do
-    with {:ok, body} <- Igniter.Code.Common.move_to_do_block(zipper),
+    with {:ok, body} <- Common.move_to_do_block(zipper),
          last when not is_nil(last) <- last_statement(body) do
-      Igniter.Code.Common.add_code(last, "use #{inspect(Module.concat([import_module]))}",
-        expand_env?: false
-      )
+      Common.add_code(last, "use #{inspect(Module.concat([import_module]))}", expand_env?: false)
     else
       _ -> zipper
     end
@@ -214,7 +215,7 @@ defmodule MishkaChelekom.Generators.ImportMacro do
   # The import module this task generates.
   # sobelow_skip ["DOS.ModuleConcat"]
   defp has_use?(zipper, import_module) do
-    with {:ok, body} <- Igniter.Code.Common.move_to_do_block(zipper),
+    with {:ok, body} <- Common.move_to_do_block(zipper),
          {:ok, _use} <- Igniter.Code.Module.move_to_use(body, Module.concat([import_module])) do
       true
     else

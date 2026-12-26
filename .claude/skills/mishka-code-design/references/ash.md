@@ -105,13 +105,11 @@ A limit or a count (downloads against a limit, "only the first caller delivers")
 
 The host starts Oban (`AshOban.config/2` over its `:ash_domains`), and core's test boot does it in tests. An extension only names its queues in config and never starts Oban itself.
 
-## Anti-patterns to avoid
+## Several areas on one record
 
-- Writing through `Repo` around an Ash action.
-- `authorize?: false` to dodge a policy.
-- Read-then-write without a transaction or an identity.
-- Re-implementing what an Ash type, change, validation or extension already provides.
-- Uniqueness or state checks in code that the database could enforce.
+- **Never load a relationship the actor may not read together with the record.** A relationship of another policy area (an order's notes or refund requests, read by an admin who holds only the order area, or by the buyer) refuses the whole read, not just the relationship. Read it apart, for the actors that may.
+- **An AshOban trigger of a multi-tenant resource needs `list_tenants`.** Without it the scheduler reads nothing. The kind's `resync_after` names no tenants, so write the trigger on the resource, with `list_tenants &Sites.ids/0` and the `AshOban.Checks.AshObanInteraction` bypass.
+- **A money action asks for its own area.** Let the broad area's policy pass the action (`authorize_if action(:refund)`) and give the action a policy of its own, so reading orders never refunds one.
 
 ## Database rules in the resource
 
@@ -120,3 +118,11 @@ The host starts Oban (`AshOban.config/2` over its `:ash_domains`), and core's te
 - **An append-only table is a trigger in `custom_statements`** that raises `check_violation` with `CONSTRAINT = '<name>'`, and a `check_constraint :attr, "<name>", message: "..."` with no `check:` maps it to a plain sentence. Let a foreign key's own cascade through (`pg_trigger_depth() > 1`), and give a legitimate path (an erasure) a transaction-local flag (`set_config('<app>.<flag>', 'on', true)`), compared with `IS DISTINCT FROM 'on'` so an unset flag refuses.
 - **PaperTrail on a hard-deleted resource:** `create_version_on_destroy? false` (the version's key to the deleted row fails), `sensitive_attributes :ignore`, and `store_action_inputs? false` when an action takes a `:term` argument. An atomic update writes a version each time it runs.
 - **A bypass of a buyer's own rows** is added to every query of the resource, admins' too: give it a condition that only the buyer meets, or a site's counts cannot come from an index.
+
+## Anti-patterns to avoid
+
+- Writing through `Repo` around an Ash action.
+- `authorize?: false` to dodge a policy.
+- Read-then-write without a transaction or an identity.
+- Re-implementing what an Ash type, change, validation or extension already provides.
+- Uniqueness or state checks in code that the database could enforce.

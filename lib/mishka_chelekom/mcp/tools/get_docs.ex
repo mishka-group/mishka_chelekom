@@ -217,7 +217,7 @@ defmodule MishkaChelekom.MCP.Tools.GetDocs do
 
     ```bash
     # Add to mix.exs
-    {:mishka_chelekom, "~> 0.0.9"}
+    {:mishka_chelekom, "~> 0.0.11"}
 
     # Install dependencies
     mix deps.get
@@ -255,7 +255,7 @@ defmodule MishkaChelekom.MCP.Tools.GetDocs do
 
   defp quick_reference("roadmap") do
     """
-    ### Current Version: v0.0.9
+    ### Current Version: v0.0.11
 
     Key milestones:
     - Tailwind CSS 4 migration

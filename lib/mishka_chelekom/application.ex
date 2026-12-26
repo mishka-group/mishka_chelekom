@@ -2,19 +2,25 @@ defmodule MishkaChelekom.Application do
   @moduledoc false
   use Application
 
+  @doc """
+  Starts the MCP server process with its transport.
+
+  The transport is overridable through the app env, so `mix mishka.mcp.server --transport stdio` can swap in `:stdio`
+  before the app boots. The default keeps the HTTP behaviour (the Phoenix-integrated route and the standalone Bandit
+  server).
+
+  The server process does not start an HTTP server of its own:
+
+    * Phoenix integration: the router forward handles HTTP.
+    * Standalone HTTP: `MCP.Supervisor` starts Bandit.
+    * Stdio: the Anubis stdio transport reads JSON-RPC from stdin and stdout.
+  """
   @impl true
   def start(_type, _args) do
-    # Transport is overridable via app env so `mix mishka.mcp.server --transport stdio`
-    # can swap in :stdio before the app boots. Default preserves the existing
-    # HTTP behavior (Phoenix-integrated route and standalone Bandit server).
     transport =
       Application.get_env(:mishka_chelekom, :mcp_transport, {:streamable_http, start: true})
 
     children = [
-      # MCP Server process with transport (does NOT start its own HTTP server)
-      # - Phoenix integration: router forward handles HTTP
-      # - Standalone HTTP: MCP.Supervisor starts Bandit
-      # - Stdio: Anubis stdio transport reads JSON-RPC from stdin/stdout
       {MishkaChelekom.MCP.Server, transport: transport}
     ]
 

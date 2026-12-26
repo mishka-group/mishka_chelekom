@@ -299,10 +299,12 @@ defmodule Mix.Tasks.Mishka.Mcp.Setup do
         # Insert the route code after the current position
         new_code = Sourceror.parse_string!(route_code)
 
-        {:ok,
-         zipper
-         |> Sourceror.Zipper.insert_right(new_code)
-         |> Sourceror.Zipper.right()}
+        inserted =
+          zipper
+          |> Sourceror.Zipper.insert_right(new_code)
+          |> Sourceror.Zipper.right()
+
+        {:ok, inserted}
 
       :error ->
         # If no good insertion point, add at the end of the module
@@ -323,19 +325,13 @@ defmodule Mix.Tasks.Mishka.Mcp.Setup do
 
   defp has_mcp_route?(zipper, mcp_path) do
     # Search for existing forward to MCP path
-    case Sourceror.Zipper.find(zipper, fn node ->
-           match?(
-             {:forward, _, [{:__block__, _, [^mcp_path]} | _]},
-             node
-           ) or
-             match?(
-               {:forward, _, [^mcp_path | _]},
-               node
-             )
-         end) do
-      nil -> false
-      _ -> true
-    end
+    route =
+      Sourceror.Zipper.find(zipper, fn node ->
+        match?({:forward, _, [{:__block__, _, [^mcp_path]} | _]}, node) or
+          match?({:forward, _, [^mcp_path | _]}, node)
+      end)
+
+    route != nil
   end
 
   defp find_insertion_point(zipper) do

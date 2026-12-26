@@ -24,9 +24,7 @@ defmodule MishkaMob.Showcase.Components.PageHeader do
     [
       %Example{
         title: "A page title",
-        description:
-          "A semibold display title and the small mono line that names the section. " <>
-            "The title is capped so 235% Dynamic Type grows it without wrapping mid-word.",
+        description: "A semibold display title and the small mono line that names the section.",
         code: ~S"""
         <MishkaPageHeader title="Health" subtitle="TODAY" />
         """,
@@ -99,12 +97,6 @@ defmodule MishkaMob.Showcase.Components.PageHeader do
       %{name: "subtitle", type: "string", default: "nil", description: "The mono line under it."},
       %{name: "title_size", type: "token / number", default: ":xl", description: "Title size."},
       %{name: "title_weight", type: "atom", default: ":bold", description: "Title weight."},
-      %{
-        name: "max_font_scale",
-        type: "number / :none",
-        default: "1.6",
-        description: "Dynamic Type cap."
-      },
       %{
         name: "subtitle_font",
         type: "string",

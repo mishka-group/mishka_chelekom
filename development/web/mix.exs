@@ -69,7 +69,7 @@ defmodule Development.MixProject do
       # editing templates/JS/CSS in ../../priv reflects live when regenerating here.
       # See README.md. (Path is ../../ since this app moved under development/web/.)
       {:mishka_chelekom, path: "../../", only: [:dev, :test]},
-      {:igniter, "~> 0.8 and >= 0.8.6", only: [:dev, :test]},
+      {:igniter, "~> 0.9", only: [:dev, :test]},
       # Quality gate — see `mix precommit` and CLAUDE.md. Latest versions.
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:sobelow, "~> 0.14", only: [:dev, :test], runtime: false},

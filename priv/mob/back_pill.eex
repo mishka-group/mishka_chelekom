@@ -60,13 +60,13 @@ defmodule <%= @module %> do
     props = Map.new(props)
     disabled? = truthy?(Map.get(props, :disabled, false))
 
-    assigns = %{glyph: Map.get(props, :glyph) || "‹"}
+    assigns = %{glyph: prop(props, :glyph, "‹")}
 
     glyph =
       ~MOB(<Text text={@glyph} />)
       |> merge_props(
         %{}
-        |> put_some(:text_size, Map.get(props, :icon_size) || 17)
+        |> put_some(:text_size, prop(props, :icon_size, 17))
         |> put_some(:font, Map.get(props, :icon_font))
         |> put_some(:max_lines, 1)
       )
@@ -79,10 +79,10 @@ defmodule <%= @module %> do
           ~MOB(<Text text={@label} />)
           |> merge_props(
             %{}
-            |> put_some(:text_size, Map.get(props, :label_size) || 13.5)
-            |> put_some(:font_weight, Map.get(props, :label_weight) || :semibold)
+            |> put_some(:text_size, prop(props, :label_size, 13.5))
+            |> put_some(:font_weight, prop(props, :label_weight, :semibold))
             |> put_some(:letter_spacing, Map.get(props, :label_tracking))
-            |> put_some(:text_color, Map.get(props, :label_color) || :on_surface)
+            |> put_some(:text_color, prop(props, :label_color, :on_surface))
             |> put_some(:max_lines, 1)
           )
 
@@ -96,15 +96,15 @@ defmodule <%= @module %> do
     # A Row and not a Box: a Box without a numeric width fills its parent, and
     # a full-width pill paints over whatever trailer the screen draws.
     assigns = %{
-      top: Map.get(props, :top) || 64,
-      edge: Map.get(props, :edge) || 21,
-      height: Map.get(props, :height) || 44,
-      radius: Map.get(props, :corner_radius) || 22,
-      background: Map.get(props, :background) || :surface_raised,
+      top: prop(props, :top, 64),
+      edge: prop(props, :edge, 21),
+      height: prop(props, :height, 44),
+      radius: prop(props, :corner_radius, 22),
+      background: prop(props, :background, :surface_raised),
       shadow: Map.get(props, :shadow),
-      padding_left: Map.get(props, :padding_left) || 13,
-      padding_right: Map.get(props, :padding_right) || 16,
-      gap: Map.get(props, :gap) || 6,
+      padding_left: prop(props, :padding_left, 13),
+      padding_right: prop(props, :padding_right, 16),
+      gap: prop(props, :gap, 6),
       glyph: glyph,
       label: label,
       tap: if(disabled?, do: nil, else: Event.handler(Map.get(props, :on_tap)))
@@ -160,4 +160,6 @@ defmodule <%= @module %> do
   defp truthy?("true"), do: true
   defp truthy?(1), do: true
   defp truthy?(_other), do: false
+
+  defp prop(props, key, default), do: Map.get(props, key) || default
 end

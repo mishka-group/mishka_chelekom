@@ -615,14 +615,13 @@ defmodule MishkaMob.Showcase.Components.Calendar do
       for col <- 0..6 do
         index = row * 7 + col + 1 - lead
 
-        cond do
-          index < 1 -> cell(Date.add(first, index - 1), :outside, today, selected, prefix)
-          index > days -> cell(Date.add(first, index - 1), :outside, today, selected, prefix)
-          true -> cell(Date.add(first, index - 1), :default, today, selected, prefix)
-        end
+        cell(Date.add(first, index - 1), tone(index, days), today, selected, prefix)
       end
     end
   end
+
+  defp tone(index, days) when index < 1 or index > days, do: :outside
+  defp tone(_index, _days), do: :default
 
   defp cell(date, tone, today, selected, prefix) do
     state = state(date, tone, today, selected)

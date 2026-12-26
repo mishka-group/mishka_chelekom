@@ -12,7 +12,7 @@ defmodule MishkaChelekom.Kit.Verifiers.Catalog do
   use Spark.Dsl.Verifier
 
   alias MishkaChelekom.Kit.Catalog
-  alias MishkaChelekom.Kit.Entities.{Rule, Customize}
+  alias MishkaChelekom.Kit.Entities.{Customize, Rule}
   alias Spark.Dsl.Verifier
 
   @impl true

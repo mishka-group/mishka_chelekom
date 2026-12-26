@@ -8,7 +8,7 @@ defmodule MishkaChelekom.Kit.Transformers.Generate do
   use Spark.Dsl.Transformer
 
   alias MishkaChelekom.Kit.Catalog
-  alias MishkaChelekom.Kit.Entities.{Rule, Customize}
+  alias MishkaChelekom.Kit.Entities.{Customize, Rule}
   alias Spark.Dsl.Transformer
 
   @impl true

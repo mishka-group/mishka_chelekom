@@ -26,7 +26,7 @@ defmodule MishkaChelekom.CmsBundle.ShippedKitsTest do
          |> String.downcase()
          |> String.replace(~r/[^a-z0-9]+/, "-")
          |> String.split("-", trim: true)
-         |> Enum.map_join("", &String.capitalize/1))
+         |> Enum.map_join(&String.capitalize/1))
     end)
   end
 

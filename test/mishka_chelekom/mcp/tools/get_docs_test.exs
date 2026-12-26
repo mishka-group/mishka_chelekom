@@ -1,8 +1,8 @@
 defmodule MishkaChelekom.MCP.Tools.GetDocsTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Tools.GetDocs
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.Tools.GetDocs
 
   describe "component metadata" do
     test "input_schema/0 returns a valid JSON schema" do

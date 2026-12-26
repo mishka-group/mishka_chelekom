@@ -1,10 +1,14 @@
 defmodule Mix.Tasks.Mishka.Ui.Uninstall do
   use Igniter.Mix.Task
-  alias IgniterJs.Parsers.Javascript.Parser, as: JsParser
+  alias Igniter.Code.Common
+  alias Igniter.Code.Function, as: CodeFunction
+  alias Igniter.Libs.Phoenix, as: IgniterPhoenix
+  alias Igniter.Project.Module, as: IgniterModule
   alias IgniterJs.Parsers.Javascript.Formatter, as: JsFormatter
+  alias IgniterJs.Parsers.Javascript.Parser, as: JsParser
+  alias MishkaChelekom.Config
   alias MishkaChelekom.Generators.Assets
   alias MishkaChelekom.Generators.Core
-  alias MishkaChelekom.Config
   alias MishkaChelekom.Generators.Mob.Locations, as: MobLocations
   alias MishkaChelekom.Generators.Mob.Registry, as: MobRegistry
 
@@ -173,7 +177,7 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
   end
 
   defp list_installed_components(igniter, kind) do
-    web_module = Igniter.Libs.Phoenix.web_module(igniter)
+    web_module = IgniterPhoenix.web_module(igniter)
     module_prefix = igniter.assigns.user_config[:module_prefix]
     known = get_known_component_names(kind)
     components_dir = get_components_dir(igniter, web_module, kind)
@@ -361,7 +365,7 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
 
   defp build_removal_plan(igniter) do
     %{components: requested, user_config: user_config} = igniter.assigns
-    web_module = Igniter.Libs.Phoenix.web_module(igniter)
+    web_module = IgniterPhoenix.web_module(igniter)
     module_prefix = user_config[:module_prefix]
 
     {igniter, resolved} = resolve_component_files(igniter, requested, web_module, module_prefix)
@@ -466,7 +470,7 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
     base =
       [web_module, "Components", "Placeholder"]
       |> Module.concat()
-      |> then(&Igniter.Project.Module.proper_location(igniter, &1))
+      |> then(&IgniterModule.proper_location(igniter, &1))
       |> Path.dirname()
 
     case kind do
@@ -518,12 +522,12 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
     Enum.reduce(components, {igniter, []}, fn {name, kind} = component, {ig, files} ->
       module = build_module_name(ig, web_module, name, module_prefix, kind)
 
-      case Igniter.Project.Module.find_module(ig, module) do
+      case IgniterModule.find_module(ig, module) do
         {:ok, {ig, source, _}} ->
           {ig, [{label(component), Rewrite.Source.get(source, :path), true, module} | files]}
 
         {:error, ig} ->
-          path = Igniter.Project.Module.proper_location(ig, module)
+          path = IgniterModule.proper_location(ig, module)
           {ig, [{label(component), path, false, module} | files]}
       end
     end)
@@ -863,9 +867,9 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
 
   defp update_layer_import_macro(igniter, layer) do
     %{plan: plan, user_config: user_config} = igniter.assigns
-    web_module = Igniter.Libs.Phoenix.web_module(igniter)
+    web_module = IgniterPhoenix.web_module(igniter)
     macro_module = import_macro_module(web_module, layer)
-    path = Igniter.Project.Module.proper_location(igniter, macro_module)
+    path = IgniterModule.proper_location(igniter, macro_module)
     removed = for {name, ^layer} <- plan.components, do: name
     remaining? = Enum.any?(plan.remaining, fn {_n, kind} -> kind == layer end)
 
@@ -882,7 +886,7 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
             &build_module_name(igniter, web_module, &1, user_config[:module_prefix], layer)
           )
 
-        Igniter.Project.Module.find_and_update_module!(igniter, macro_module, fn zipper ->
+        IgniterModule.find_and_update_module!(igniter, macro_module, fn zipper ->
           remove_imports_from_using(zipper, modules_to_remove)
         end)
 
@@ -904,7 +908,7 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
   # The styled `use` is restored to `import CoreComponents` by `maybe_cleanup_global_import`; the
   # headless one was only ever appended, so it is simply dropped.
   defp drop_headless_use(igniter, web_module, macro_module, :headless) do
-    case Igniter.Project.Module.find_and_update_module(igniter, web_module, fn zipper ->
+    case IgniterModule.find_and_update_module(igniter, web_module, fn zipper ->
            drop_use_from_html_helpers(zipper, macro_module)
          end) do
       {:ok, ig} -> ig
@@ -915,8 +919,8 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
   defp drop_headless_use(igniter, _web_module, _macro_module, _layer), do: igniter
 
   defp drop_use_from_html_helpers(zipper, macro_module) do
-    with {:ok, helpers} <- Igniter.Code.Function.move_to_defp(zipper, :html_helpers, 0),
-         {:ok, body} <- Igniter.Code.Common.move_to_do_block(helpers),
+    with {:ok, helpers} <- CodeFunction.move_to_defp(zipper, :html_helpers, 0),
+         {:ok, body} <- Common.move_to_do_block(helpers),
          {:ok, use_call} <- Igniter.Code.Module.move_to_use(body, macro_module) do
       {:ok, Sourceror.Zipper.remove(use_call)}
     else
@@ -938,7 +942,7 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
   end
 
   defp remove_import_entries(zipper, modules_to_remove) do
-    with {:ok, body} <- Igniter.Code.Function.move_to_defp(zipper, :imports, 0),
+    with {:ok, body} <- CodeFunction.move_to_defp(zipper, :imports, 0),
          {:ok, body} <-
            Igniter.Code.List.remove_from_list(
              body,
@@ -984,7 +988,7 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
         new_node =
           {:quote, quote_meta, [[{block_key, {:__block__, block_meta, filtered_statements}}]]}
 
-        Igniter.Code.Common.replace_code(zipper, new_node)
+        Common.replace_code(zipper, new_node)
 
       _ ->
         zipper
@@ -1013,12 +1017,12 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
   end
 
   defp do_cleanup_global_import(igniter) do
-    web_module = Igniter.Libs.Phoenix.web_module(igniter)
+    web_module = IgniterPhoenix.web_module(igniter)
 
     core_components_module =
       (Module.split(web_module) |> Enum.map(&String.to_atom/1)) ++ [:CoreComponents]
 
-    case Igniter.Project.Module.find_and_update_module(
+    case IgniterModule.find_and_update_module(
            igniter,
            web_module,
            fn zipper ->
@@ -1031,14 +1035,14 @@ defmodule Mix.Tasks.Mishka.Ui.Uninstall do
   end
 
   defp cleanup_html_helpers(zipper, core_components_module) do
-    case Igniter.Code.Function.move_to_defp(zipper, :html_helpers, 0) do
+    case CodeFunction.move_to_defp(zipper, :html_helpers, 0) do
       {:ok, zipper} ->
         has_core_import? = has_core_components_import?(zipper, core_components_module)
 
         new_node =
           drop_mishka_components_use(zipper.node, core_components_module, has_core_import?)
 
-        {:ok, Igniter.Code.Common.replace_code(zipper, new_node)}
+        {:ok, Common.replace_code(zipper, new_node)}
 
       :error ->
         {:ok, zipper}

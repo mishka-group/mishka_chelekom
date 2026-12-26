@@ -126,7 +126,7 @@ defmodule MishkaChelekom.TailwindV4ClassesTest do
   end
 
   defp class_list?(words) do
-    length(words) >= 2 and Enum.count(words, &utility_like?/1) / length(words) >= 0.6
+    Enum.count_until(words, 2) >= 2 and Enum.count(words, &utility_like?/1) / length(words) >= 0.6
   end
 
   # What is wrong with one class, as `"class: write this"`.

@@ -106,10 +106,9 @@ defmodule MishkaChelekom.CmsBundle.AttrValues do
   def put(opts, nil), do: opts
 
   def put(opts, {key, list}) do
-    case Map.has_key?(opts, "values") or Map.has_key?(opts, "examples") do
-      true -> opts
-      false -> Map.put(opts, Atom.to_string(key), list)
-    end
+    if Map.has_key?(opts, "values") or Map.has_key?(opts, "examples"),
+      do: opts,
+      else: Map.put(opts, Atom.to_string(key), list)
   end
 
   # An attribute named for an axis takes it; one that is not takes the single axis its helper
@@ -159,12 +158,10 @@ defmodule MishkaChelekom.CmsBundle.AttrValues do
   end
 
   defp position_of({:helper, helper, arity, index, call}, clauses, seen) do
-    case MapSet.member?(seen, {helper, arity, index}) do
-      true ->
-        :harmless
-
-      false ->
-        position(clauses, helper, arity, index, call, MapSet.put(seen, {helper, arity, index}))
+    if MapSet.member?(seen, {helper, arity, index}) do
+      :harmless
+    else
+      position(clauses, helper, arity, index, call, MapSet.put(seen, {helper, arity, index}))
     end
   end
 
@@ -319,8 +316,10 @@ defmodule MishkaChelekom.CmsBundle.AttrValues do
     end
   end
 
+  defp literals(literal, _guard) when is_boolean(literal) or is_nil(literal), do: []
+
   defp literals(literal, _guard) when is_binary(literal) or is_atom(literal),
-    do: if(is_boolean(literal) or is_nil(literal), do: [], else: [to_string(literal)])
+    do: [to_string(literal)]
 
   defp literals({var, _, ctx}, guard) when is_atom(var) and is_atom(ctx),
     do: guarded_in(guard, var)
@@ -388,7 +387,7 @@ defmodule MishkaChelekom.CmsBundle.AttrValues do
     spread =
       for {:spread, callee, set} <- source.found, name not in set, do: {:pass, callee, name}
 
-    written = Enum.sum(Enum.map(source.texts, &count_refs(&1, name)))
+    written = Enum.sum_by(source.texts, &count_refs(&1, name))
     missed = List.duplicate(:unknown, max(written - length(direct), 0))
 
     Enum.flat_map(direct ++ spread, &follow(&1, callees, seen)) ++ missed
@@ -557,7 +556,7 @@ defmodule MishkaChelekom.CmsBundle.AttrValues do
     acc = if is_tuple(head), do: walk(head, {node, :head}, helpers, acc), else: acc
 
     args
-    |> Enum.with_index()
+    |> Stream.with_index()
     |> Enum.reduce(acc, fn {arg, index}, acc -> walk(arg, {node, index}, helpers, acc) end)
   end
 

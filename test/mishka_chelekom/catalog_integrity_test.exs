@@ -208,7 +208,7 @@ defmodule MishkaChelekom.CatalogIntegrityTest do
           |> Enum.map(& &1.module)
           |> Enum.uniq()
 
-        assert length(modules) <= 1,
+        assert Enum.count_until(modules, 2) <= 1,
                "#{name}: libs declare hook modules #{inspect(modules)}. Every engine must register " <>
                  "the same hook name, or the template would have to branch per library."
       end
@@ -221,7 +221,7 @@ defmodule MishkaChelekom.CatalogIntegrityTest do
           |> Enum.filter(fn {_lib, opts} -> Keyword.get(opts, :default, false) end)
           |> Enum.map(&elem(&1, 0))
 
-        assert length(defaults) == 1,
+        assert Enum.count_until(defaults, 2) == 1,
                "#{name}: expected exactly one default lib, got #{inspect(defaults)}"
       end
     end

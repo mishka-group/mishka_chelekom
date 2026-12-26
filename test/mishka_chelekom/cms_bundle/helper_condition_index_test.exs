@@ -44,10 +44,8 @@ defmodule MishkaChelekom.CmsBundle.Discriminators.IndexTest do
 
     idx = Index.build_index(eex)
     conds = idx[{"cv", "\"default\", \"primary\""}]
-    assert length(conds) == 2
-
     # Outer (variant) comes first, inner (color) second.
-    [outer, inner] = conds
+    assert [outer, inner] = conds
     assert match?({:in, _, ["default", {:@, _, [{:variant, _, _}]}]}, outer)
     assert match?({:in, _, ["primary", {:@, _, [{:color, _, _}]}]}, inner)
   end

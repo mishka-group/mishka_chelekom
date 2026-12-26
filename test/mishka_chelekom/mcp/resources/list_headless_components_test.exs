@@ -1,9 +1,9 @@
 defmodule MishkaChelekom.MCP.Resources.ListHeadlessComponentsTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Resources.ListHeadlessComponents
-  alias MishkaChelekom.Generators.Core
   alias Anubis.Server.Frame
+  alias MishkaChelekom.Generators.Core
+  alias MishkaChelekom.MCP.Resources.ListHeadlessComponents
 
   # The real set of headless components the library ships, read straight from disk.
   defp headless_names do

@@ -44,7 +44,7 @@ defmodule MishkaMob.MixProject do
       # any you don't need (and drop it from config :mob, :plugins in mob.exs);
       # the native build shrinks accordingly. Browse more at
       # https://hexdocs.pm/mob/packages.html.
-      {:mob_camera, "~> 0.1.15"},
+      {:mob_camera, "~> 0.2.0"},
       {:mob_location, "~> 0.2"},
       {:mob_biometric, "~> 0.2"},
       {:mob_themes, "~> 0.1"},
@@ -60,7 +60,7 @@ defmodule MishkaMob.MixProject do
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev], runtime: false},
       {:mishka_chelekom, path: "../..", only: [:dev], runtime: false},
-      {:igniter, "~> 0.8.6", only: [:dev], runtime: false}
+      {:igniter, "~> 0.9", only: [:dev], runtime: false}
     ]
   end
 

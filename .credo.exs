@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Mishka Group contributors <https://github.com/mishka-group/mishka_chelekom/graphs/contributors>
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # This file contains the configuration for Credo and you are probably reading
 # this after creating it with `mix credo.gen.config`.
 #
@@ -29,19 +33,21 @@
           "apps/*/lib/",
           "apps/*/src/",
           "apps/*/test/",
-          "apps/*/web/"
+          "apps/*/web/",
+          "mix.exs",
+          ".formatter.exs"
         ],
         excluded: [~r"/_build/", ~r"/deps/", ~r"/node_modules/"]
       },
       #
       # Load and configure plugins here:
       #
-      plugins: [],
+      plugins: [{ExSlop, []}],
       #
       # If you create your own checks, you must specify the source files for
       # them here, so they can be loaded by Credo before running the analysis.
       #
-      requires: [],
+      requires: ["test/credo/*.ex"],
       #
       # If you want to enforce a style guide and need a more traditional linting
       # experience, you can change `strict` to `true` below:
@@ -83,11 +89,26 @@
             # You can customize the priority of any check
             # Priority values are: `low, normal, high, higher`
             #
+            # Tests name Ash errors and resources in full where they assert on them; lib aliases a
+            # module called more than twice.
+            {Credo.Check.Design.AliasUsage,
+             [
+               priority: :low,
+               if_nested_deeper_than: 2,
+               if_called_more_often_than: 2,
+               files: %{excluded: ["test/"]}
+             ]},
             {Credo.Check.Design.TagFIXME, []},
+            # You can also customize the exit_status of each check.
+            # If you don't want TODO comments to cause `mix credo` to fail, just
+            # set this value to 0 (zero).
+            #
+            {Credo.Check.Design.TagTODO, [exit_status: 0]},
 
             #
             ## Readability Checks
             #
+            {Credo.Check.Readability.AliasOrder, []},
             {Credo.Check.Readability.FunctionNames, []},
             {Credo.Check.Readability.LargeNumbers, []},
             {Credo.Check.Readability.MaxLineLength, [priority: :low, max_length: 120]},
@@ -135,10 +156,10 @@
             {Credo.Check.Warning.ApplicationConfigInModuleAttribute, []},
             {Credo.Check.Warning.BoolOperationOnSameValues, []},
             {Credo.Check.Warning.Dbg, []},
-            {Credo.Check.Warning.MissedMetadataKeyInLoggerConfig, []},
             {Credo.Check.Warning.ExpensiveEmptyEnumCheck, []},
             {Credo.Check.Warning.IExPry, []},
             {Credo.Check.Warning.IoInspect, []},
+            {Credo.Check.Warning.MissedMetadataKeyInLoggerConfig, []},
             {Credo.Check.Warning.OperationOnSameValues, []},
             {Credo.Check.Warning.OperationWithConstantResult, []},
             {Credo.Check.Warning.RaiseInsideRescue, []},
@@ -157,60 +178,59 @@
             {Credo.Check.Warning.WrongTestFilename, []},
 
             #
-            # Jump.CredoChecks (every check except UseObanProWorker: this project has no Oban)
+            ## The code design skill
             #
-            {Jump.CredoChecks.AssertElementSelectorCanNeverFail, []},
-            {Jump.CredoChecks.AssertReceiveTimeout, []},
-            {Jump.CredoChecks.AvoidFunctionLevelElse, []},
-            {Jump.CredoChecks.AvoidLoggerConfigureInTest, []},
-            {Jump.CredoChecks.AvoidModifyingStructBeforeChangeset, []},
-            {Jump.CredoChecks.AvoidSocketAssignsInTest, []},
-            {Jump.CredoChecks.ConditionalAssertion, []},
-            {Jump.CredoChecks.DoctestIExExamples,
-             derive_test_path: fn filename ->
-               filename
-               |> String.replace_leading("lib/", "test/")
-               |> String.replace_trailing(".ex", "_test.exs")
-             end},
-            {Jump.CredoChecks.ForbiddenFunction,
-             functions: [
-               {:erlang, :binary_to_term,
-                "Use Plug.Crypto.non_executable_binary_to_term/2 with :safe instead."}
-             ]},
-            {Jump.CredoChecks.LiveViewFormCanBeRehydrated, []},
-            {Jump.CredoChecks.LiveViewPubSubRequiresConnected, []},
-            {Jump.CredoChecks.NoManualContentDisposition, []},
-            {Jump.CredoChecks.NoWordSigilInterpolation, []},
-            {Jump.CredoChecks.PreferChangeOverUpDownMigrations, start_after: "0"},
-            {Jump.CredoChecks.PreferTextColumns, start_after: "0"},
-            {Jump.CredoChecks.SafeBinaryToTerm, []},
-            {Jump.CredoChecks.TestHasNoAssertions, []},
-            {Jump.CredoChecks.TooManyAssertions, []},
-            {Jump.CredoChecks.TopLevelAliasImportRequire, []},
-            {Jump.CredoChecks.UndeclaredExternalResource, []},
-            {Jump.CredoChecks.UnusedLiveViewAssign, []},
-            {Jump.CredoChecks.VacuousTest, []},
-            {Jump.CredoChecks.WeakAssertion, []}
+            {MishkaChelekom.Credo.BooleanCase, []},
+            {MishkaChelekom.Credo.CommentInList,
+             [files: %{excluded: [~r"/\.(credo|dialyzer_ignore)\.exs$"]}]},
+            {MishkaChelekom.Credo.PipeInTuple, []}
           ] ++
-            Enum.map(
-              List.delete(ExSlop.recommended_checks(), ExSlop.Check.Refactor.LengthComparison),
-              &{&1, []}
-            ) ++
+            Enum.map(ExSlop.recommended_checks(), fn
+              # Lists in tests hold a few items, so comparing `length/1` costs nothing there.
+              ExSlop.Check.Refactor.LengthComparison ->
+                {ExSlop.Check.Refactor.LengthComparison, [files: %{excluded: ["test/"]}]}
+
+              check ->
+                {check, []}
+            end) ++
             [
-              # A test states the count it expects with `length/1`, and its failure shows both.
-              {ExSlop.Check.Refactor.LengthComparison, files: %{excluded: [~r"/test/"]}}
+              {Jump.CredoChecks.AssertElementSelectorCanNeverFail, []},
+              {Jump.CredoChecks.AssertReceiveTimeout, []},
+              {Jump.CredoChecks.AvoidFunctionLevelElse, []},
+              {Jump.CredoChecks.AvoidLoggerConfigureInTest, []},
+              {Jump.CredoChecks.AvoidModifyingStructBeforeChangeset, []},
+              {Jump.CredoChecks.AvoidSocketAssignsInTest, []},
+              {Jump.CredoChecks.ConditionalAssertion, []},
+              {Jump.CredoChecks.DoctestIExExamples,
+               [
+                 derive_test_path: fn filename ->
+                   filename
+                   |> String.replace_leading("lib/", "test/")
+                   |> String.replace_trailing(".ex", "_test.exs")
+                 end
+               ]},
+              {Jump.CredoChecks.ForbiddenFunction,
+               [
+                 functions: [
+                   {:erlang, :binary_to_term,
+                    "Use Plug.Crypto.non_executable_binary_to_term/2 with :safe instead."}
+                 ]
+               ]},
+              {Jump.CredoChecks.LiveViewFormCanBeRehydrated, []},
+              {Jump.CredoChecks.LiveViewPubSubRequiresConnected, []},
+              {Jump.CredoChecks.NoManualContentDisposition, []},
+              {Jump.CredoChecks.PreferChangeOverUpDownMigrations, [start_after: "0"]},
+              {Jump.CredoChecks.PreferTextColumns, [start_after: "0"]},
+              {Jump.CredoChecks.SafeBinaryToTerm, []},
+              {Jump.CredoChecks.TestHasNoAssertions, []},
+              {Jump.CredoChecks.TooManyAssertions, []},
+              {Jump.CredoChecks.TopLevelAliasImportRequire, []},
+              {Jump.CredoChecks.UndeclaredExternalResource, []},
+              {Jump.CredoChecks.UnusedLiveViewAssign, []},
+              {Jump.CredoChecks.VacuousTest, []},
+              {Jump.CredoChecks.WeakAssertion, []}
             ],
         disabled: [
-          # Switched off because the project's own convention differs, one reason each.
-          #
-          # Modules are written out in full or aliased as the reader needs; about 1,100 aliases for no
-          # change in behaviour.
-          {Credo.Check.Design.AliasUsage, []},
-          # Aliases are grouped by what they belong to, not sorted.
-          {Credo.Check.Readability.AliasOrder, []},
-          # TODOs are tracked in the issue tracker, not by the build.
-          {Credo.Check.Design.TagTODO, []},
-
           #
           # Checks scheduled for next check update (opt-in for now)
           {Credo.Check.Refactor.UtcNowTruncate, []},

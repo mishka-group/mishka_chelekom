@@ -11787,22 +11787,19 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Solo
+        ></span> Solo
       </:option>
       <:option value="team">
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Team
+        ></span> Team
       </:option>
       <:option value="enterprise">
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Enterprise
+        ></span> Enterprise
       </:option>
     </.radio_group>
     """
@@ -11822,22 +11819,19 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Solo
+        ></span> Solo
       </:option>
       <:option value="team">
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Team
+        ></span> Team
       </:option>
       <:option value="enterprise">
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Enterprise
+        ></span> Enterprise
       </:option>
     </.radio_group>
     """
@@ -11865,8 +11859,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
               @radio_steps[size]
             ]}
             aria-hidden="true"
-          ></span>
-          Solo
+          ></span> Solo
         </:option>
         <:option value="team">
           <span
@@ -11915,8 +11908,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
               "d-radio-#{color}"
             ]}
             aria-hidden="true"
-          ></span>
-          off
+          ></span> off
         </:option>
       </.radio_group>
     </div>
@@ -11938,15 +11930,13 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Solo
+          ></span> Solo
         </:option>
         <:option value="team">
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Team
+          ></span> Team
         </:option>
       </.radio_group>
 
@@ -11961,22 +11951,19 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Solo
+          ></span> Solo
         </:option>
         <:option value="team" disabled>
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Team (sold out)
+          ></span> Team (sold out)
         </:option>
         <:option value="enterprise">
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Enterprise
+          ></span> Enterprise
         </:option>
       </.radio_group>
     </div>
@@ -11997,22 +11984,19 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Solo
+        ></span> Solo
       </:option>
       <:option value="team">
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Team
+        ></span> Team
       </:option>
       <:option value="enterprise">
         <span
           class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
           aria-hidden="true"
-        ></span>
-        Enterprise
+        ></span> Enterprise
       </:option>
     </.radio_group>
     """
@@ -12037,22 +12021,19 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Solo
+          ></span> Solo
         </:option>
         <:option value="team">
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Team
+          ></span> Team
         </:option>
         <:option value="enterprise">
           <span
             class="d-radio group-data-checked:border-current group-data-checked:bg-base-100 group-data-checked:before:bg-current group-focus-visible:outline-2 group-focus-visible:outline-current group-focus-visible:outline-offset-2"
             aria-hidden="true"
-          ></span>
-          Enterprise
+          ></span> Enterprise
         </:option>
       </.radio_group>
       <button type="submit" class="d-btn d-btn-primary d-btn-sm">Save</button>
@@ -13831,8 +13812,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessDaisyUIExamples do
     >
       <:figure><.card_image class="sm:w-32" /></:figure>
       <:title>Responsive</:title>
-      Vertical below <code>sm</code>, horizontal from <code>sm</code>
-      up. Resize the window.
+      Vertical below <code>sm</code>, horizontal from <code>sm</code> up. Resize the window.
     </.card>
     """
   end

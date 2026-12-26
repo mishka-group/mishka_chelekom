@@ -29,11 +29,23 @@ defmodule MishkaChelekom.CmsBundleExporter do
       8. `slug_names/2`             give every emitted row the name a CMS
                                     stores it under (`CmsBundle.Name`)
       9. `emit_components/3`        one component-params per public def
+
+  ## Fields of an emitted component
+
+    * `required` and `precompile`: the consuming CMS reads both. `required` locks the component in its installer,
+      `precompile` makes it a root of the CSS reachability walk. A component drawn through helper code rather than
+      named in markup is invisible to that walk, which is why it has to be said out loud.
+    * `stateful`: makes the consumer compile the row as a `Phoenix.LiveComponent` instead of a function component: it
+      gets an id, its own assigns, and `handle_event/3` aimed at it rather than at the page. Only the `.exs` can say
+      so, see `check_live_component_shape/2`.
+    * `extra.doc_url` and `extra.doc_examples`: the component's own identity. `category` already ships as the
+      top-level `type`; the docs URL had nowhere to go at all, so a consumer's palette could not link to the page that
+      explains the component it is offering.
   """
 
   require Logger
 
-  alias MishkaChelekom.CmsBundle.{AttrValues, Name}
+  alias MishkaChelekom.CmsBundle.{AttrValues, Discriminators, Heex, Name}
 
   @type component_params :: map()
   @type js_hook :: %{required(String.t()) => term()}
@@ -120,10 +132,24 @@ defmodule MishkaChelekom.CmsBundleExporter do
       them (e.g. `tabs.eex` calling `<.scroll_area/>`) get rewritten to
       the runtime-helper form just like same-file siblings. Default
       empty MapSet.
+
+  ## Telemetry
+
+  `[:mishka_chelekom, :export, :component]` is a `:telemetry.span/3` around one call. Its
+  metadata names the `:kit` and `:version`, and `:stop` adds the `:outcome` (`:ok` or `:error`).
   """
   @spec convert(String.t(), String.t(), String.t(), String.t(), keyword()) ::
           {:ok, %{components: [component_params()], scripts: [map()]}} | {:error, term()}
   def convert(exs_source, eex_source, kit_name, kit_version, opts \\ []) do
+    metadata = %{kit: kit_name, version: kit_version}
+
+    :telemetry.span([:mishka_chelekom, :export, :component], metadata, fn ->
+      result = convert_component(exs_source, eex_source, kit_name, kit_version, opts)
+      {result, Map.put(metadata, :outcome, elem(result, 0))}
+    end)
+  end
+
+  defp convert_component(exs_source, eex_source, kit_name, kit_version, opts) do
     base64? = Keyword.get(opts, :base64, false)
     extra_siblings = Keyword.get(opts, :extra_siblings, MapSet.new())
 
@@ -137,7 +163,7 @@ defmodule MishkaChelekom.CmsBundleExporter do
       # Used by `attach_helper_discriminators/2` to add an axis-filter
       # list to each helper so the MishkaCMS installer can narrow
       # safely (e.g. base-only).
-      condition_index = MishkaChelekom.CmsBundle.Discriminators.build_index(eex_source)
+      condition_index = Discriminators.build_index(eex_source)
       sibling_names = sibling_names(walked, extra_siblings)
       axes = AttrValues.axes(config[:args], Enum.map(walked.public_defs, & &1.name))
 
@@ -175,10 +201,9 @@ defmodule MishkaChelekom.CmsBundleExporter do
   # refused here rather than shipped — MishkaCMS refuses all three at its own action boundary, so a
   # bundle carrying one installs nothing and says so far from the source that caused it.
   defp check_live_component_shape(walked, config) do
-    case walked.live_component? or config[:stateful] == true do
-      false -> :ok
-      true -> live_component_shape(walked, config)
-    end
+    if walked.live_component? or config[:stateful] == true,
+      do: live_component_shape(walked, config),
+      else: :ok
   end
 
   defp live_component_shape(walked, config) do
@@ -195,17 +220,15 @@ defmodule MishkaChelekom.CmsBundleExporter do
   # quietly gone. Said out loud, because the alternative is a component that renders and does
   # nothing.
   defp warn_stateful_mismatch(%{live_component?: true}, config) do
-    case config[:stateful] == true do
-      true ->
-        :ok
-
-      false ->
-        IO.warn(
-          "#{config[:name]}: the source says `use Phoenix.LiveComponent` but its .exs does not " <>
-            "say `stateful: true`. The .exs is what the bundle carries, so this exports as a " <>
-            "function component and keeps no state.",
-          []
-        )
+    if config[:stateful] == true do
+      :ok
+    else
+      IO.warn(
+        "#{config[:name]}: the source says `use Phoenix.LiveComponent` but its .exs does not " <>
+          "say `stateful: true`. The .exs is what the bundle carries, so this exports as a " <>
+          "function component and keeps no state.",
+        []
+      )
     end
   end
 
@@ -259,11 +282,11 @@ defmodule MishkaChelekom.CmsBundleExporter do
       Enum.map(component.__private_helpers__, fn helper ->
         signature = {
           to_string(helper.name),
-          MishkaChelekom.CmsBundle.Discriminators.normalize_args(helper.args || "")
+          Discriminators.normalize_args(helper.args || "")
         }
 
         conditions = Map.get(condition_index, signature, [])
-        discriminators = MishkaChelekom.CmsBundle.Discriminators.from_conditions(conditions)
+        discriminators = Discriminators.from_conditions(conditions)
 
         Map.put(helper, :discriminators, discriminators)
       end)
@@ -395,7 +418,7 @@ defmodule MishkaChelekom.CmsBundleExporter do
     referenced =
       ~r/@([a-z_][a-zA-Z0-9_]*)/
       |> Regex.scan(eex_source, capture: :all_but_first)
-      |> Enum.flat_map(& &1)
+      |> Enum.concat()
       |> Enum.uniq()
       |> Enum.map(&String.to_atom/1)
       |> Map.new(&{&1, nil})
@@ -437,7 +460,7 @@ defmodule MishkaChelekom.CmsBundleExporter do
     %{
       walked
       | public_defs: rows,
-        private_helpers: Enum.reverse(walked.private_helpers) ++ orphans,
+        private_helpers: Enum.reverse(walked.private_helpers, orphans),
         module_attrs: Enum.reverse(walked.module_attrs),
         prelude_lines: Enum.reverse(walked.prelude_lines)
     }
@@ -619,26 +642,24 @@ defmodule MishkaChelekom.CmsBundleExporter do
   # self-call removed: the body's value IS the normalised assigns, and re-dispatching them is the
   # consumer's job. Anything else — a genuine public helper like `rating_select/2` — is unchanged.
   defp accumulate_bodiless_def(acc, head, body, fn_name, args_ast, guard) do
-    case delegating_clause?(args_ast, body, fn_name) do
-      true ->
-        clause = %{
-          name: to_string(fn_name),
-          match: match_string(args_ast),
-          guard: stringify_guard(guard),
-          body: maybe_to_string(without_self_call(body, fn_name)),
-          template: nil,
-          delegates: true,
-          attrs: [],
-          slots: [],
-          doc_examples: [],
-          __helper__: head_to_helper_entry(head, body, :public, [], [])
-        }
+    if delegating_clause?(args_ast, body, fn_name) do
+      clause = %{
+        name: to_string(fn_name),
+        match: match_string(args_ast),
+        guard: stringify_guard(guard),
+        body: maybe_to_string(without_self_call(body, fn_name)),
+        template: nil,
+        delegates: true,
+        attrs: [],
+        slots: [],
+        doc_examples: [],
+        __helper__: head_to_helper_entry(head, body, :public, [], [])
+      }
 
-        %{acc | public_defs: [clause | acc.public_defs]}
-
-      false ->
-        helper = head_to_helper_entry(head, body, :public, [], [])
-        %{acc | private_helpers: [helper | acc.private_helpers]}
+      %{acc | public_defs: [clause | acc.public_defs]}
+    else
+      helper = head_to_helper_entry(head, body, :public, [], [])
+      %{acc | private_helpers: [helper | acc.private_helpers]}
     end
   end
 
@@ -1098,10 +1119,12 @@ defmodule MishkaChelekom.CmsBundleExporter do
         {:orphans, Enum.map(clauses, & &1.__helper__)}
 
       primary ->
-        {:ok,
-         primary
-         |> Map.put(:__extra_clauses__, List.delete(clauses, primary))
-         |> Map.put(:__primary_index__, Enum.find_index(clauses, &(&1 == primary)))}
+        row =
+          primary
+          |> Map.put(:__extra_clauses__, List.delete(clauses, primary))
+          |> Map.put(:__primary_index__, Enum.find_index(clauses, &(&1 == primary)))
+
+        {:ok, row}
     end
   end
 
@@ -1174,18 +1197,18 @@ defmodule MishkaChelekom.CmsBundleExporter do
       # itself rewrites cleanly. Helpers' `code` fields can also contain
       # HEEx (~H sigil bodies in `defp`s); rewrite those too.
       template =
-        MishkaChelekom.CmsBundle.Heex.rewrite(component.template, sibling_names, kit_name)
+        Heex.rewrite(component.template, sibling_names, kit_name)
 
       body = rewrite_body(component.body, sibling_names, kit_name)
 
       helpers =
         Enum.map(component.__private_helpers__, fn h ->
-          %{h | code: MishkaChelekom.CmsBundle.Heex.rewrite(h.code, sibling_names, kit_name)}
+          %{h | code: Heex.rewrite(h.code, sibling_names, kit_name)}
         end)
 
       extra_clauses =
         Enum.map(component.__extra_clauses__, fn c ->
-          tpl = MishkaChelekom.CmsBundle.Heex.rewrite(c.template, sibling_names, kit_name)
+          tpl = Heex.rewrite(c.template, sibling_names, kit_name)
           %{c | template: tpl, body: rewrite_body(c.body, sibling_names, kit_name)}
         end)
 
@@ -1201,7 +1224,7 @@ defmodule MishkaChelekom.CmsBundleExporter do
 
   # A body is HEEx text to rewrite, or `nil` for a component with none.
   defp rewrite_body(body, sibling_names, kit_name) when is_binary(body),
-    do: MishkaChelekom.CmsBundle.Heex.rewrite(body, sibling_names, kit_name)
+    do: Heex.rewrite(body, sibling_names, kit_name)
 
   defp rewrite_body(body, _sibling_names, _kit_name), do: body
 
@@ -1475,14 +1498,8 @@ defmodule MishkaChelekom.CmsBundleExporter do
       "permissions" => [],
       "type" => to_string(c.__category__ || ""),
       "dependencies" => build_dependencies(c.__necessary__, c.__scripts__, c.__kit_name__),
-      # The consuming CMS reads both: `required` locks the component in its installer, `precompile`
-      # makes it a root of the CSS reachability walk. A component drawn through helper code rather
-      # than named in markup is invisible to that walk, which is why it has to be said out loud.
       "required" => c.__required__,
       "precompile" => c.__precompile__,
-      # `stateful` makes the consumer compile the row as a `Phoenix.LiveComponent` instead of a
-      # function component: it gets an id, its own assigns, and `handle_event/3` aimed at it rather
-      # than at the page. Only the `.exs` can say so — see `check_live_component_shape/2`.
       "stateful" => c.__stateful__,
       "examples" => [],
       "template" => c.template,
@@ -1498,9 +1515,6 @@ defmodule MishkaChelekom.CmsBundleExporter do
         "prelude" => c.__prelude__,
         "module_attributes" => module_attributes,
         "clauses" => clauses_field,
-        # The component's own identity. `category` already ships as the top-level `type`; the docs
-        # URL had nowhere to go at all, so a consumer's palette could not link to the page that
-        # explains the component it is offering.
         "doc_url" => c.__doc_url__,
         "doc_examples" => Map.get(c, :doc_examples, [])
       }

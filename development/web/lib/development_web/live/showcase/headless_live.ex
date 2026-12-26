@@ -218,8 +218,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessLive do
                 <code>&lt;.my_{@component.name}&gt;</code>
                 as a thin wrapper that delegates to the real component (untouched) and applies your
                 per-part classes as <code>[&amp;_[data-part=…]]:</code>
-                variants. Feed <code>MyAppWeb.Kit.safelist()</code>
-                to Tailwind so they survive purge.
+                variants. Feed <code>MyAppWeb.Kit.safelist()</code> to Tailwind so they survive purge.
               </.tip>
             </.section>
           </div>
@@ -247,8 +246,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessLive do
             <div class="bg-[var(--c-base-300)]/70 rounded-lg p-4 text-xs text-[var(--c-base-content)]/70">
               Ships <strong>no colors or spacing</strong>. The classes here are showcase-only — in
               your app you style the <code>chelekom-{@component.name}*</code>
-              hooks and <code>data-*</code>
-              state.
+              hooks and <code>data-*</code> state.
             </div>
           </aside>
         </div>

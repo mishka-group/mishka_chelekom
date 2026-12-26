@@ -36,24 +36,14 @@ defmodule Mix.Tasks.Mishka.Ui.Gen.Components do
 
   def info(_argv, _composing_task) do
     %Igniter.Mix.Task.Info{
-      # dependencies to add
       adds_deps: [],
-      # dependencies to add and call their associated installers, if they exist
       installs: [],
-      # An example invocation
       example: @example,
-      # Accept additional arguments that are not in your schema
-      # Does not guarantee that, when composed, the only options you get are the ones you define
       extra_args?: false,
-      # A list of environments that this should be installed in, only relevant if this is an installer.
       only: nil,
-      # a list of positional arguments, i.e `[:file]`
       positional: [{:components, optional: true}],
       group: :mishka_chelekom,
-      # Other tasks your task composes using `Igniter.compose_task`, passing in the CLI argv
-      # This ensures your option schema includes options from nested tasks
       composes: ["mishka.ui.gen.component"],
-      # `OptionParser` schema
       schema: [
         import: :boolean,
         helpers: :boolean,
@@ -66,7 +56,6 @@ defmodule Mix.Tasks.Mishka.Ui.Gen.Components do
         with_npm: :boolean,
         sub: :boolean
       ],
-      # CLI aliases
       aliases: [i: :import, g: :global, e: :exclude]
     }
   end

@@ -224,8 +224,10 @@ defmodule MishkaChelekom.DemoAssignsExtractor do
   defp serializable?(v) when is_list(v), do: Enum.all?(v, &serializable?/1)
 
   defp serializable?(%_struct{} = s),
-    do: s |> Map.from_struct() |> Map.values() |> Enum.all?(&serializable?/1)
+    do: s |> Map.from_struct() |> Enum.all?(fn {_key, value} -> serializable?(value) end)
 
-  defp serializable?(v) when is_map(v), do: Enum.all?(Map.values(v), &serializable?/1)
+  defp serializable?(v) when is_map(v),
+    do: Enum.all?(v, fn {_key, value} -> serializable?(value) end)
+
   defp serializable?(_v), do: true
 end

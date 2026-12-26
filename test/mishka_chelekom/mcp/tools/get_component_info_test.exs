@@ -1,9 +1,9 @@
 defmodule MishkaChelekom.MCP.Tools.GetComponentInfoTest do
   use ExUnit.Case, async: true
 
+  alias Anubis.Server.Frame
   alias MishkaChelekom.MCP.ComponentConfig
   alias MishkaChelekom.MCP.Tools.GetComponentInfo
-  alias Anubis.Server.Frame
 
   describe "component metadata" do
     test "input_schema/0 returns a valid JSON schema" do

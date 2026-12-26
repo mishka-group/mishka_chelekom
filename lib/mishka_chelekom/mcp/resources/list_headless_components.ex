@@ -18,7 +18,8 @@ defmodule MishkaChelekom.MCP.Resources.ListHeadlessComponents do
 
   @impl true
   def read(_params, frame) do
-    {:reply, Response.resource() |> Response.text(summary()), frame}
+    response = Response.resource() |> Response.text(summary())
+    {:reply, response, frame}
   end
 
   @doc false

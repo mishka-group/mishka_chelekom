@@ -13,6 +13,8 @@ defmodule MishkaChelekom.Generators.Npm do
   same `Igniter.t()` (one reviewable diff) with no spinner, flag-namespace or task-queue coupling.
   """
 
+  alias Igniter.Project.Config, as: IgniterConfig
+
   @package_json "assets/package.json"
 
   # Preference order when several are installed. Bun first, deliberately: it is what this library
@@ -258,14 +260,14 @@ defmodule MishkaChelekom.Generators.Npm do
         _ ->
           Igniter.Project.Deps.add_dep(igniter, {:bun, "~> 1.0", dep_ast})
       end
-      |> Igniter.Project.Config.configure_new("config.exs", :bun, [:version], "1.2.14")
-      |> Igniter.Project.Config.configure_new(
+      |> IgniterConfig.configure_new("config.exs", :bun, [:version], "1.2.14")
+      |> IgniterConfig.configure_new(
         "config.exs",
         :bun,
         [:install],
         {:code, install_config_ast}
       )
-      |> Igniter.Project.Config.configure_new(
+      |> IgniterConfig.configure_new(
         "config.exs",
         :bun,
         [:uninstall],

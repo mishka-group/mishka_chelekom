@@ -1403,8 +1403,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         <:legend>Billing address — disabled</:legend>
         <p class="mb-3 text-xs text-[var(--c-base-content)]/50">
           Native <code>&lt;fieldset disabled&gt;</code>
-          disables every control inside (no JS); <code>data-disabled</code>
-          dims the group.
+          disables every control inside (no JS); <code>data-disabled</code> dims the group.
         </p>
         <div class="space-y-3">
           <label class="block text-sm">
@@ -2166,8 +2165,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
       <div class="space-y-1.5">
         <p class="text-[0.7rem] uppercase tracking-wide text-[var(--c-base-content)]/40">
           Cascading checkboxes · a half-checked parent reports <code>aria-checked="mixed"</code>
-          · <code>name</code>
-          posts the leaves natively
+          · <code>name</code> posts the leaves natively
         </p>
         <.tree
           id={"#{@id}-checks"}
@@ -2760,8 +2758,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         <summary class="cursor-pointer select-none font-medium">Filled indicator</summary>
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           A colored circular background behind the icon (Mantine's <code>filled</code>/<code>light</code>
-          variants) — pure CSS on the <code>indicator</code>
-          part.
+          variants) — pure CSS on the <code>indicator</code> part.
         </p>
         <div class="mt-4">
           <.empty_state
@@ -2834,8 +2831,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         <summary class="cursor-pointer select-none font-medium">Announced dynamically</summary>
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           When the empty state appears after a user action, pass <code>role="status"</code>
-          through <code>rest</code>
-          so assistive tech announces it politely.
+          through <code>rest</code> so assistive tech announces it politely.
         </p>
         <div class="mt-4">
           <.empty_state
@@ -2981,8 +2977,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         </summary>
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           The picker mirrors the hex into a hidden input and dispatches <code>input</code>, so
-          <code>&lt;.form phx-change&gt;</code>
-          fires on drag, hue, or typing; Save stores it.
+          <code>&lt;.form phx-change&gt;</code> fires on drag, hue, or typing; Save stores it.
         </p>
         <div class="mt-4">
           <.live_component module={DevelopmentWeb.Showcase.ColorInputFormDemo} id={"#{@id}-form"} />
@@ -3019,8 +3014,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         </summary>
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           Clicking a target moves the indicator on the client and pushes the value via
-          <code>on_change</code>
-          so the server tracks the active section.
+          <code>on_change</code> so the server tracks the active section.
         </p>
         <div class="mt-4">
           <.live_component module={DevelopmentWeb.Showcase.FloatingIndicatorDemo} id={"#{@id}-demo"} />
@@ -3039,8 +3033,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         </summary>
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           A <code>ResizeObserver</code>
-          re-lays out on resize; <code>on_change</code>
-          pushes the hidden
+          re-lays out on resize; <code>on_change</code> pushes the hidden
           count so the server can react.
         </p>
         <div class="mt-4">
@@ -3238,8 +3231,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           and dispatches <code>input</code>, so <code>phx-change</code>
           fires as you type (debounced in the engine, since <code>phx-debounce="blur"</code>
           is a no-op on a hidden input) and Save submits it as <code>post[body]</code>.
-          Storage is <code>json</code>
-          — the ProseMirror document, which is never rendered as
+          Storage is <code>json</code> — the ProseMirror document, which is never rendered as
           markup, so it cannot become an XSS vector.
         </p>
         <div class="mt-4">
@@ -3416,8 +3408,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           each pill's slot carries a hidden <code>pill_demo[labels][]</code>
           input and the whole selection posts on submit. The ✕ pushes <code>remove</code>
           with the tag via <code>JS.push(value:)</code>
-          — the remove button forwards <code>on_remove</code>
-          only, so the caller names the payload.
+          — the remove button forwards <code>on_remove</code> only, so the caller names the payload.
         </p>
         <div class="mt-4 max-w-md">
           <.live_component module={DevelopmentWeb.Showcase.PillDemo} id={"#{@id}-form"} />
@@ -3698,8 +3689,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           A boolean checkbox submitted with <code>&lt;.form&gt;</code>
           and validated by <code>validate_acceptance</code>. A hidden <code>false</code>
           input supplies the unchecked value (the same trick
-          <code>&lt;.input type="checkbox"&gt;</code>
-          uses).
+          <code>&lt;.input type="checkbox"&gt;</code> uses).
         </p>
         <div class="mt-4 max-w-sm">
           <.live_component module={DevelopmentWeb.Showcase.CheckboxFormDemo} id={"#{@id}-form"} />
@@ -3756,8 +3746,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         </summary>
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           The raw number submits via the hidden <code>type="number"</code>
-          input and is validated with <code>validate_number</code>
-          (1–10) on submit.
+          input and is validated with <code>validate_number</code> (1–10) on submit.
         </p>
         <div class="mt-4 max-w-sm">
           <.live_component module={DevelopmentWeb.Showcase.NumberFieldFormDemo} id={"#{@id}-form"} />
@@ -3816,8 +3805,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
         <p class="mt-1 text-sm text-[var(--c-base-content)]/60">
           A native radio group (shared <code>name</code>) submitted with <code>&lt;.form&gt;</code>
           and validated <code>required</code>. The <code>Radio</code>
-          hook keeps <code>data-checked</code>
-          live on each radio as the selection moves.
+          hook keeps <code>data-checked</code> live on each radio as the selection moves.
         </p>
         <div class="mt-4 max-w-sm">
           <.live_component module={DevelopmentWeb.Showcase.RadioFormDemo} id={"#{@id}-form"} />
@@ -3839,8 +3827,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           <code>RadioGroup</code>
           hook keeps it (and <code>data-checked</code>) in sync as you arrow/click, so it submits with
           <code>&lt;.form&gt;</code>
-          and is validated <code>required</code>
-          on submit.
+          and is validated <code>required</code> on submit.
         </p>
         <div class="mt-4 max-w-sm">
           <.live_component module={DevelopmentWeb.Showcase.RadioGroupFormDemo} id={"#{@id}-form"} />
@@ -3861,8 +3848,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           The listbox's hidden input carries the selection (<code>name</code>); the
           <code>Select</code>
           hook keeps it in sync as you pick, so it submits with <code>&lt;.form&gt;</code>
-          and is validated <code>required</code>
-          on submit.
+          and is validated <code>required</code> on submit.
         </p>
         <div class="mt-4 max-w-sm">
           <.live_component module={DevelopmentWeb.Showcase.SelectFormDemo} id={"#{@id}-form"} />
@@ -3885,8 +3871,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           <code>&lt;.form&gt;</code>
           and is validated with <code>validate_number</code>
           (10–80) on submit. On success the handler assigns a fresh changeset, so the slider
-          <strong>resets back to the default (40)</strong>
-          — the usual "form clears after save".
+          <strong>resets back to the default (40)</strong> — the usual "form clears after save".
         </p>
         <div class="mt-4 max-w-sm">
           <.live_component module={DevelopmentWeb.Showcase.SliderFormDemo} id={"#{@id}-form"} />
@@ -3901,8 +3886,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           A two-thumb range submits both values as an array (<code>name[]</code>); pass the field's
           list straight through with <code>values={"{f[:price].value}"}</code>
           — no conversion. On submit the form re-renders with the saved values and the hook
-          repositions both thumbs; <strong>Reset</strong>
-          assigns a fresh changeset to snap it back.
+          repositions both thumbs; <strong>Reset</strong> assigns a fresh changeset to snap it back.
         </p>
         <div class="mt-4 max-w-sm">
           <.live_component
@@ -4056,8 +4040,7 @@ defmodule DevelopmentWeb.Showcase.HeadlessPreview do
           <strong>Delete</strong>
           button has <code>data-close</code>
           (closes) plus <code>phx-click</code>
-          (deletes server-side), and <code>on_open_change</code>
-          reports each open/close.
+          (deletes server-side), and <code>on_open_change</code> reports each open/close.
         </p>
         <div class="mt-4">
           <.live_component module={DevelopmentWeb.Showcase.AlertDialogDemo} id={"#{@id}-demo"} />
