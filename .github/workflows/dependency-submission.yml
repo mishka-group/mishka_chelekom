@@ -1,8 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Mishka Group contributors <https://github.com/mishka-group/mishka_chelekom/graphs/contributors>
+#
+# SPDX-License-Identifier: Apache-2.0
+
 name: Mix Dependency Submission
 
+# Sends the Mix dependency graph (mix.lock) to GitHub's dependency graph on every push to master, so
+# Dependabot alerts cover Hex packages. It can be started by hand from the Actions tab as well.
 on:
   push:
     branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,10 +22,10 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Set up Elixir
-        uses: erlef/setup-beam@v1.24.1
+        uses: erlef/setup-beam@v1
         with:
-          elixir-version: "1.20.5-otp-29"
-          otp-version: "29.1.2"
+          version-file: .tool-versions
+          version-type: strict
 
       - name: Submit Mix dependencies
         uses: erlef/mix-dependency-submission@v1.3.5

@@ -68,8 +68,10 @@ defmodule MishkaChelekom.CmsBundle.HeadlessDropTest do
     failed =
       for component <- components,
           get_in(component, ["extra", "furnishing"]),
-          {:error, reason} <- [DemoHarness.render(drop(component))],
-          do: {component["name"], reason |> String.split("\n") |> hd()}
+          {:error, reason} <- [DemoHarness.render(drop(component))] do
+        first_line = reason |> String.split("\n") |> hd()
+        {component["name"], first_line}
+      end
 
     assert failed == []
   end

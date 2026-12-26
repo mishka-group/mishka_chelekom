@@ -94,16 +94,16 @@ defmodule Mix.Tasks.Mishka.Ui.UninstallTest do
              "package.json must never be touched without --include-npm"
     end
 
+    # `"@tiptap/core" => "3.32.3"`: ours, untouched since we wrote it -> removable.
+    # `"@tiptap/starter-kit" => "9.9.9"`: the project pinned its own version -> must survive.
     test "--include-npm removes only packages still pinned at the version we declared" do
       manifest =
         Jason.encode!(
           %{
             "name" => "test",
             "dependencies" => %{
-              # ours, untouched since we wrote it -> removable
               "@tiptap/core" => "3.32.3",
               "@tiptap/pm" => "3.32.3",
-              # the project pinned its own version -> must survive
               "@tiptap/starter-kit" => "9.9.9"
             }
           },
@@ -1409,7 +1409,7 @@ defmodule Mix.Tasks.Mishka.Ui.UninstallTest do
       assert content =~ "import TestWeb.CoreComponents"
       # Count occurrences of CoreComponents - should be exactly 1
       matches = Regex.scan(~r/import TestWeb\.CoreComponents/, content)
-      assert length(matches) == 1
+      assert Enum.count_until(matches, 2) == 1
     end
 
     test "restores CoreComponents import with proper positioning after other imports" do

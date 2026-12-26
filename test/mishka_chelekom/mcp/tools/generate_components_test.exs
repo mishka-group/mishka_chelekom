@@ -1,9 +1,9 @@
 defmodule MishkaChelekom.MCP.Tools.GenerateComponentsTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Tools.GenerateComponents
-  alias MishkaChelekom.MCP.ComponentConfig
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.ComponentConfig
+  alias MishkaChelekom.MCP.Tools.GenerateComponents
 
   # Names of every real component the library ships — the tool is expected to stay in
   # lock-step with this list, so we derive expectations from it rather than hardcoding.

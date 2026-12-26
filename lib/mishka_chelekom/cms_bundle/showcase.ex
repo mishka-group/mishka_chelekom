@@ -95,10 +95,9 @@ defmodule MishkaChelekom.CmsBundle.Showcase do
   """
   @spec overlay([map()], Path.t()) :: [map()]
   def overlay(components, dir) do
-    case File.dir?(dir) do
-      false -> components
-      true -> components |> apply_index(index(dir)) |> with_samples(dir)
-    end
+    if File.dir?(dir),
+      do: components |> apply_index(index(dir)) |> with_samples(dir),
+      else: components
   end
 
   defp apply_index(components, index) when map_size(index) == 0, do: components
@@ -247,10 +246,7 @@ defmodule MishkaChelekom.CmsBundle.Showcase do
   # is the author's business and no schema can check it.
   defp validate(%{"name" => name, "examples" => examples})
        when is_binary(name) and is_list(examples) and examples != [] do
-    case Enum.all?(examples, &example?/1) do
-      true -> :ok
-      false -> {:error, :malformed_example}
-    end
+    if Enum.all?(examples, &example?/1), do: :ok, else: {:error, :malformed_example}
   end
 
   defp validate(_json), do: {:error, :missing_name_or_examples}
@@ -376,10 +372,7 @@ defmodule MishkaChelekom.CmsBundle.Showcase do
   defp kind(".svg", _tag), do: :mark
 
   defp kind(extension, tag) when is_map_key(@pictures, extension) do
-    case String.contains?(tag, ["rounded-full", "avatar"]) do
-      true -> :person
-      false -> :scene
-    end
+    if String.contains?(tag, ["rounded-full", "avatar"]), do: :person, else: :scene
   end
 
   defp kind(_extension, _tag), do: nil

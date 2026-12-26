@@ -207,13 +207,18 @@ defmodule MishkaChelekom.CmsBundle.Sanitize do
   defp take_balanced(<<char::utf8, rest::binary>>, depth, acc),
     do: take_balanced(rest, depth, [<<char::utf8>> | acc])
 
-  defp take_until_unescaped("", _delim, acc), do: {Enum.reverse(acc) |> IO.iodata_to_binary(), ""}
+  defp take_until_unescaped("", _delim, acc) do
+    taken = acc |> Enum.reverse() |> IO.iodata_to_binary()
+    {taken, ""}
+  end
 
   defp take_until_unescaped("\\" <> <<char::utf8, rest::binary>>, delim, acc),
     do: take_until_unescaped(rest, delim, [<<char::utf8>>, "\\" | acc])
 
-  defp take_until_unescaped(<<delim::utf8, rest::binary>>, <<delim::utf8>>, acc),
-    do: {Enum.reverse(acc) |> IO.iodata_to_binary(), rest}
+  defp take_until_unescaped(<<delim::utf8, rest::binary>>, <<delim::utf8>>, acc) do
+    taken = acc |> Enum.reverse() |> IO.iodata_to_binary()
+    {taken, rest}
+  end
 
   defp take_until_unescaped(<<char::utf8, rest::binary>>, delim, acc),
     do: take_until_unescaped(rest, delim, [<<char::utf8>> | acc])

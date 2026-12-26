@@ -6,7 +6,7 @@ Each was tried on 2026-12-25; the versions are in the text.
 | The problem | Take | In the project |
 |---|---|---|
 | something is slow, hangs or restarts, and you can make it happen again | insider: [insider.md](insider.md) | nothing |
-| which process, how much memory, which calls arrive | recon: [recon.md](recon.md) | for the hunt only |
+| which process, how much memory, which calls arrive | recon: [recon.md](recon.md) | a dependency of dev and test |
 | "I clicked and it broke": what the page got, in what order | PhoenixReplay, below | for the hunt only |
 | a person wants to see a page's assigns change as they click | LiveDebugger, below | for the hunt only |
 | you wrote a process, a supervisor or an ETS table: can it deadlock or race | Argus, below | nothing |

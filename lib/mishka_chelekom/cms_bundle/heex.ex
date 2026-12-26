@@ -48,6 +48,8 @@ defmodule MishkaChelekom.CmsBundle.Heex do
   `tokenize/2` directly to surface errors at author time.
   """
 
+  alias Phoenix.LiveView.TagEngine.Tokenizer
+
   @type token :: tuple()
   @type extraction :: %{component: String.t(), source: String.t(), line: pos_integer()}
   @type sibling_set :: MapSet.t(String.t())
@@ -70,15 +72,15 @@ defmodule MishkaChelekom.CmsBundle.Heex do
         # `Phoenix.LiveView.TagEngine.Tokenizer.finalize/5` already reverses the
         # prepend-accumulator into source order — return as-is.
         {:ok,
-         Phoenix.LiveView.TagEngine.Tokenizer.finalize(
+         Tokenizer.finalize(
            tokens,
            file,
            cont,
            source,
-           &Phoenix.LiveView.TagEngine.Tokenizer.trim_leading/1
+           &Tokenizer.trim_leading/1
          )}
       rescue
-        e in Phoenix.LiveView.TagEngine.Tokenizer.ParseError -> {:error, Exception.message(e)}
+        e in Tokenizer.ParseError -> {:error, Exception.message(e)}
         e -> {:error, Exception.message(e)}
       catch
         kind, reason -> {:error, "#{inspect(kind)}: #{inspect(reason)}"}
@@ -103,9 +105,9 @@ defmodule MishkaChelekom.CmsBundle.Heex do
     pos = [line: meta.line, column: meta.column]
 
     state =
-      Phoenix.LiveView.TagEngine.Tokenizer.init(0, file, source, Phoenix.LiveView.HTMLEngine)
+      Tokenizer.init(0, file, source, Phoenix.LiveView.HTMLEngine)
 
-    Phoenix.LiveView.TagEngine.Tokenizer.tokenize(text, pos, tokens, cont, state)
+    Tokenizer.tokenize(text, pos, tokens, cont, state)
   end
 
   defp reduce_eex_node({:comment, chars, meta}, {tokens, cont}, _source, _file) do
@@ -286,10 +288,10 @@ defmodule MishkaChelekom.CmsBundle.Heex do
         snippet
 
       _ ->
-        opens = Enum.map_join(pairs, "", fn {open, _close} -> open end)
+        opens = Enum.map_join(pairs, fn {open, _close} -> open end)
 
         closes =
-          pairs |> Enum.reverse() |> Enum.map_join("", fn {_open, close} -> close end)
+          pairs |> Enum.reverse() |> Enum.map_join(fn {_open, close} -> close end)
 
         opens <> snippet <> closes
     end

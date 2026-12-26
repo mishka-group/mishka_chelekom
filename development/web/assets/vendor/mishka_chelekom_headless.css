@@ -132,11 +132,11 @@
   bottom: 0;
   width: 100%;
   transform: translatey(
-      calc(
-          var(--drawer-snap-point-offset, 0px) +
-          var(--drawer-swipe-movement-y, 0px)
-        )
-    );
+    calc(
+      var(--drawer-snap-point-offset, 0px) +
+      var(--drawer-swipe-movement-y, 0px)
+    )
+  );
 }
 .chelekom-drawer__popup[data-side="bottom"][data-closed],
 .chelekom-drawer__popup[data-side="bottom"][data-starting-style],
@@ -166,8 +166,9 @@
  * drawer under the same [data-drawer-provider] is open; the scale/radius stay consumer-owned. */
 [data-drawer-content] {
   transform-origin: center top;
-  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1) , border-radius
-    0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  transition:
+    transform 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 0.25s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* OTP boxes lay out in a row by default. */
@@ -430,7 +431,9 @@
   width: var(--popup-width, auto);
   height: var(--popup-height, auto);
   overflow: hidden;
-  transition: width 0.2s ease , height 0.2s ease;
+  transition:
+    width 0.2s ease,
+    height 0.2s ease;
 }
 .chelekom-navigation_menu__positioner[data-instant]
   .chelekom-navigation_menu__popup {

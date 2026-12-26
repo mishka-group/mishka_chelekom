@@ -24,7 +24,7 @@ defmodule MishkaChelekom.Kit.Dsl do
   structs in `MishkaChelekom.Kit.Entities.*`, code-gen in `MishkaChelekom.Kit.Transformers.Generate`,
   compile-time checks in `MishkaChelekom.Kit.Verifiers.*`.
   """
-  alias MishkaChelekom.Kit.Entities.{Rule, Part, Customize}
+  alias MishkaChelekom.Kit.Entities.{Customize, Part, Rule}
 
   @dimensions [:color, :variant, :size, :padding, :rounded, :kind, :space, :border, :width]
 

@@ -1,8 +1,8 @@
 defmodule MishkaChelekom.MCP.Tools.GetMixTaskInfoTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Tools.GetMixTaskInfo
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.Tools.GetMixTaskInfo
 
   defp run(params) do
     {:reply, response, _frame} = GetMixTaskInfo.execute(params, %Frame{})

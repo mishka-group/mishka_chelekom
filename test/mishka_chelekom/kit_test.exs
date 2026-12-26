@@ -1,8 +1,8 @@
 defmodule MishkaChelekom.KitTest do
   use ExUnit.Case, async: true
 
+  alias MishkaChelekom.Kit.Entities.{Customize, Part, Rule}
   alias MishkaChelekom.Kit.Info
-  alias MishkaChelekom.Kit.Entities.{Rule, Part, Customize}
 
   # ── stub "real" components (stand in for the user's generated Mishka components) ──────────
 

@@ -3,8 +3,8 @@ defmodule Mix.Tasks.Mishka.Mcp.ServerTest do
 
   @moduletag :mcp_server
 
-  alias Mix.Tasks.Mishka.Mcp.Server, as: ServerTask
   alias MishkaChelekom.MCP.Supervisor, as: MCPSupervisor
+  alias Mix.Tasks.Mishka.Mcp.Server, as: ServerTask
 
   describe "MCP Server" do
     setup do

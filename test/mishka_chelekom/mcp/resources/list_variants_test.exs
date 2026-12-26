@@ -1,9 +1,9 @@
 defmodule MishkaChelekom.MCP.Resources.ListVariantsTest do
   use ExUnit.Case, async: true
 
+  alias Anubis.Server.Frame
   alias MishkaChelekom.MCP.ComponentConfig
   alias MishkaChelekom.MCP.Resources.ListVariants
-  alias Anubis.Server.Frame
 
   describe "component metadata" do
     test "name/0 returns the resource name" do

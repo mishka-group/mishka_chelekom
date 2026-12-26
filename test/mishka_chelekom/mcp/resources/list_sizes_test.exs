@@ -1,9 +1,9 @@
 defmodule MishkaChelekom.MCP.Resources.ListSizesTest do
   use ExUnit.Case, async: true
 
+  alias Anubis.Server.Frame
   alias MishkaChelekom.MCP.ComponentConfig
   alias MishkaChelekom.MCP.Resources.ListSizes
-  alias Anubis.Server.Frame
 
   describe "component metadata" do
     test "name/0 returns the resource name" do

@@ -20,7 +20,9 @@
       checks: %{
         disabled: [
           # Pipes with a single function call are fine in this codebase.
-          {Credo.Check.Readability.SinglePipe, []}
+          {Credo.Check.Readability.SinglePipe, []},
+          # The parent config, which Credo merges in, turns this on for the library; this app names modules in full.
+          {Credo.Check.Design.AliasUsage, []}
         ]
       }
     }

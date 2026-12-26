@@ -148,10 +148,17 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
 
   Say it in the `.exs`. `use Phoenix.LiveComponent` in the `.eex` on its own is a warning and not a
   declaration: the bundle carries what the config says.
+
+  ## What a component's config carries
+
+  `npm` and `license` are written with the rest: without them the export then `mix mishka.ui.add` round trip drops them
+  silently, producing a component that installs its JS engine with no package and fails at runtime on an unresolved
+  bare import.
   """
 
   use Igniter.Mix.Task
 
+  alias MishkaChelekom.CmsBundle.Name
   alias MishkaChelekom.Generators.Core
 
   # Base example plus one per distinct option value; deep enough that a
@@ -196,21 +203,12 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
   @impl Igniter.Mix.Task
   def info(_argv, _composing_task) do
     %Igniter.Mix.Task.Info{
-      # Groups allow for overlapping arguments for tasks by the same author
-      # See the generators guide for more.
       group: :mishka_chelekom,
-      # dependencies to add
       adds_deps: [],
-      # dependencies to add and call their associated installers, if they exist
       installs: [],
-      # An example invocation
       example: @example,
-      # a list of positional arguments, i.e `[:file]`
       positional: [:dir],
-      # Other tasks your task composes using `Igniter.compose_task`, passing in the CLI argv
-      # This ensures your option schema includes options from nested tasks
       composes: [],
-      # `OptionParser` schema
       schema: [
         base64: :boolean,
         template: :boolean,
@@ -222,11 +220,8 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
         bundle_version: :string,
         output: :string
       ],
-      # Default values for the options in the `schema`
       defaults: [],
-      # CLI aliases
       aliases: [b: :base64, t: :template, n: :name, o: :org],
-      # A list of options in the schema that are required
       required: []
     }
   end
@@ -498,7 +493,7 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
       # row it is renaming rather than leaving both — and removes exactly that one, named by the
       # bundle, rather than every hook that happens to share the word.
       bare_name = pascal_to_kebab(pascal_name)
-      hook_name = MishkaChelekom.CmsBundle.Name.stored(kit_prefix(kit_name) <> bare_name)
+      hook_name = Name.stored(kit_prefix(kit_name) <> bare_name)
       file_name = stringify_script_field(s, :file)
       raw_content = find_js_content(dir, file_name) || ""
 
@@ -733,8 +728,10 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
     end
   end
 
-  defp take_expression(<<"}", rest::binary>>, 1, acc),
-    do: {:ok, acc |> Enum.reverse() |> IO.iodata_to_binary(), rest}
+  defp take_expression(<<"}", rest::binary>>, 1, acc) do
+    expression = acc |> Enum.reverse() |> IO.iodata_to_binary()
+    {:ok, expression, rest}
+  end
 
   defp take_expression(<<"}", rest::binary>>, depth, acc),
     do: take_expression(rest, depth - 1, ["}" | acc])
@@ -758,9 +755,9 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
   defp live_hook_key(name) when is_binary(name) do
     "Global" <>
       (name
-       |> MishkaChelekom.CmsBundle.Name.stored()
+       |> Name.stored()
        |> String.split("-")
-       |> Enum.map_join("", &String.capitalize/1))
+       |> Enum.map_join(&String.capitalize/1))
   end
 
   # Read Chelekom's two-file theme (CSS variables on :root + the @theme
@@ -807,7 +804,7 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
 
         [
           %{
-            "name" => MishkaChelekom.CmsBundle.Name.component(kit_name, "theme"),
+            "name" => Name.component(kit_name, "theme"),
             "site_id" => nil,
             "format" => "css",
             "kind" => "theme",
@@ -912,14 +909,11 @@ defmodule Mix.Tasks.Mishka.Ui.Export do
       name: config[:name],
       content: content,
       args:
-        Enum.into(config[:args] || [], %{})
-        |> Map.merge(%{helpers: Enum.into(config[:args][:helpers] || [], %{})}),
+        Map.new(config[:args] || [])
+        |> Map.merge(%{helpers: Map.new(config[:args][:helpers] || [])}),
       optional: config[:optional] || [],
       necessary: config[:necessary] || [],
       scripts: config[:scripts] || [],
-      # Without these the export -> add round trip drops them silently, producing a
-      # component that installs its JS engine with no package and fails at runtime on
-      # an unresolved bare import.
       npm: config[:npm] || [],
       license: config[:license] || []
     }

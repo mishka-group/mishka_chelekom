@@ -76,5 +76,5 @@ mix format
 ## Usage rules of a library
 
 Before using a library, read its rules, in `deps/<package>/usage-rules.md` and its `usage-rules/` folder when it ships them.
-`dependency-rules.md` will link them all once the project has `usage_rules` (`TODO.md`); the list stays on that page, never in
+`dependency-rules.md` links them all, written by `mix usage_rules.sync --yes`; the list stays on that page, never in
 `AGENTS.md`, which every session loads.

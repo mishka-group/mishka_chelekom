@@ -148,7 +148,7 @@ defmodule MishkaChelekom.MCP.ComponentConfig do
       fn {_name, config} -> Keyword.get(config, :category, "general") end,
       fn {name, _config} -> to_string(name) end
     )
-    |> Enum.into(%{})
+    |> Map.new()
   end
 
   @doc """
@@ -247,7 +247,7 @@ defmodule MishkaChelekom.MCP.ComponentConfig do
       {to_string(name), scripts}
     end)
     |> Enum.filter(fn {_name, scripts} -> scripts != [] end)
-    |> Enum.into(%{})
+    |> Map.new()
   end
 
   @doc """
@@ -281,7 +281,7 @@ defmodule MishkaChelekom.MCP.ComponentConfig do
     |> Enum.filter(fn {_name, deps} ->
       deps.necessary != [] or deps.optional != []
     end)
-    |> Enum.into(%{})
+    |> Map.new()
   end
 
   @doc """
@@ -332,13 +332,12 @@ defmodule MishkaChelekom.MCP.ComponentConfig do
   """
   def count_actual_components do
     load_all()
-    |> Enum.map(fn {_name, config} ->
+    |> Enum.sum_by(fn {_name, config} ->
       config
       |> Keyword.get(:args, [])
       |> Keyword.get(:only, [])
       |> length()
     end)
-    |> Enum.sum()
   end
 
   @doc """
