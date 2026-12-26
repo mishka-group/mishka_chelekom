@@ -68,7 +68,10 @@ defmodule MishkaChelekom.Generators.Mob do
     dir
     |> Path.join("mishka_*.ex")
     |> Path.wildcard()
-    |> Enum.map(&{Path.basename(&1, ".ex") |> String.replace_prefix("mishka_", ""), &1})
+    |> Enum.map(fn path ->
+      name = path |> Path.basename(".ex") |> String.replace_prefix("mishka_", "")
+      {name, path}
+    end)
     |> Enum.reject(fn {name, path} -> nested_module?(name, path) end)
     |> Enum.sort()
   end

@@ -34,7 +34,7 @@ put right. A decision here that names the owner and a date stands over the skill
 | write a test | `docs/agents/testing.md` |
 | change something other code or another repo leans on | `.claude/skills/blast-radius/SKILL.md` |
 | see a change working in a project that uses it | `.claude/skills/verify/SKILL.md` |
-| use a library | its usage rules, in `deps/<package>/`; `dependency-rules.md` has no links yet |
+| use a library | its usage rules, linked from `dependency-rules.md` |
 | commit, open an issue or a PR, hand over | `docs/contracts.md` |
 | review a change | `docs/REVIEW.md` |
 | read, make or label an issue | `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` |

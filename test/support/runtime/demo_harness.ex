@@ -485,34 +485,48 @@ defmodule MishkaChelekom.Test.Runtime.DemoHarness do
   # The set of skip patterns is deliberately small — we want most
   # failures to surface. Add new patterns here only with a comment
   # explaining why the case is structurally untestable in isolation.
+  #
+  # `["undefined variable"]`:
+  #   Snippet references a variable bound by a parent comprehension.
+  #
+  # `["key :form not found"]`:
+  #   Form-input components need a `<.form>` parent + FormField struct.
+  #
+  # `["is undefined (module", "is not available"]`:
+  #   Chelekom helper module functions (e.g. `Drawer.show_drawer/2`)
+  #   aren't shipped in the runtime CMS — the runtime only ships the
+  #   functional component modules, not the kit's static source.
+  #
+  # `["Enumerable not implemented", "value:"]`:
+  #   Demos that reference runtime list/map assigns we don't supply
+  #   (e.g. `@items` populated only via `handle_event/3`). The body's
+  #   `Enum.<foo>(@items, …)` raises when `@items` is `nil`. This is
+  #   structural — the harness renders single invocations in isolation
+  #   and can't simulate the demo's host LiveView event flow.
+  #
+  # `["no function clause matching", "nil"]` and `["key :", "not found in:", "nil"]`:
+  #   Map/list access on a value that's nil because the demo expected
+  #   a fixture from `mount/3` we couldn't extract (computed values).
+  #
+  # `["argument error", "nil"]`:
+  #   `:erlang.++(nil, …)` and similar arithmetic-on-nil errors —
+  #   a kit helper expected an attr we couldn't supply with a
+  #   meaningful default (e.g. `assigns.rest` being a list when the
+  #   demo passed only literals). Mark as structural skip.
+  #
+  # `["is undefined (there is no such import)"]`:
+  #   Non-chelekom helpers referenced from inside extracted blocks
+  #   that aren't stubbed (e.g. `<.custom_component_list>` from
+  #   mishka.tools' docs site). We stub the common ones in
+  #   `DocsStubs`; the rest are best-effort skips.
   @skip_patterns [
-    # Snippet references a variable bound by a parent comprehension.
     ["undefined variable"],
-    # Form-input components need a `<.form>` parent + FormField struct.
     ["key :form not found"],
-    # Chelekom helper module functions (e.g. `Drawer.show_drawer/2`)
-    # aren't shipped in the runtime CMS — the runtime only ships the
-    # functional component modules, not the kit's static source.
     ["is undefined (module", "is not available"],
-    # Demos that reference runtime list/map assigns we don't supply
-    # (e.g. `@items` populated only via `handle_event/3`). The body's
-    # `Enum.<foo>(@items, …)` raises when `@items` is `nil`. This is
-    # structural — the harness renders single invocations in isolation
-    # and can't simulate the demo's host LiveView event flow.
     ["Enumerable not implemented", "value:"],
-    # Map/list access on a value that's nil because the demo expected
-    # a fixture from `mount/3` we couldn't extract (computed values).
     ["no function clause matching", "nil"],
     ["key :", "not found in:", "nil"],
-    # `:erlang.++(nil, …)` and similar arithmetic-on-nil errors —
-    # a kit helper expected an attr we couldn't supply with a
-    # meaningful default (e.g. `assigns.rest` being a list when the
-    # demo passed only literals). Mark as structural skip.
     ["argument error", "nil"],
-    # Non-chelekom helpers referenced from inside extracted blocks
-    # that aren't stubbed (e.g. `<.custom_component_list>` from
-    # mishka.tools' docs site). We stub the common ones in
-    # `DocsStubs`; the rest are best-effort skips.
     ["is undefined (there is no such import)"]
   ]
 
@@ -551,6 +565,11 @@ defmodule MishkaChelekom.Test.Runtime.DemoHarness do
   # `form` is a real `Phoenix.HTML.FormField` parent so the form-input
   # components (`<.text_field field={@form[:x]}/>` etc.) compile and
   # render. Form components are otherwise the largest skip category.
+  #
+  # `s`, `i`, `c`, `item`, `items`, `shape`, `color`, `variant`: common
+  # comprehension variables used by demos with `:for={X <- …}` on a parent the
+  # extractor's window doesn't capture. The values are arbitrary literals — the
+  # demo only cares that they're bound.
   @default_assigns %{
     csp_nonce: nil,
     flash: %{},
@@ -564,9 +583,6 @@ defmodule MishkaChelekom.Test.Runtime.DemoHarness do
     star: 0,
     banner_pos: nil,
     seo_tags: [],
-    # Common comprehension variables used by demos with `:for={X <- …}`
-    # on a parent the extractor's window doesn't capture. The values
-    # are arbitrary literals — the demo only cares that they're bound.
     s: "circle",
     i: 1,
     c: "primary",
@@ -575,7 +591,6 @@ defmodule MishkaChelekom.Test.Runtime.DemoHarness do
     shape: "circle",
     color: "primary",
     variant: "default",
-    # Real form fixture for form-input components.
     form:
       Phoenix.Component.to_form(
         %{"name" => "", "email" => "", "age" => 18, "agreed" => false},
@@ -633,7 +648,8 @@ defmodule MishkaChelekom.Test.Runtime.DemoHarness do
           ]
 
           {rendered, _} = Code.eval_quoted(compiled, bindings, __ENV__)
-          {:ok, rendered |> Phoenix.HTML.Safe.to_iodata() |> IO.iodata_to_binary()}
+          html = rendered |> Phoenix.HTML.Safe.to_iodata() |> IO.iodata_to_binary()
+          {:ok, html}
         rescue
           e -> {:error, format_error(e, __STACKTRACE__)}
         catch

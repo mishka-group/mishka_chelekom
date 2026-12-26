@@ -11,16 +11,18 @@ One-time per clone: `git config core.hooksPath .githooks`.
 |---|---|---|
 | Dangerous git | `.claude/hooks/block-dangerous-git.sh` | push, hard reset, clean, forced branch delete by an agent. It matches text: the rule is what holds |
 | Not to be undone | `permissions` in `.claude/settings.json` | a forced push, a lost stash, a Hex release, a read of a `.env` file; a PR merge asks |
-| Commit hook | `.githooks/pre-commit` | format and `credo --strict` on staged files, those of `development/` left to its apps |
+| Commit hook | `.githooks/pre-commit` | format and `credo --strict` on staged files, those of `development/` left to its apps; `mix erlfmt --check` on staged Erlang files, which `mix ci` does not run |
 | Push hook | `.githooks/pre-push` | says how far the branch is behind `master`, and that code changed with no test; it never stops a push |
 | Audit | `mix hex.audit`, `mix deps.audit`; in CI also `mix deps.unlock --check-unused` | retired or vulnerable packages, unused locks |
 | Audit, daily | `.github/workflows/hex-audit.yml` | an advisory published after the package was locked |
 | Compile | `mix compile --warnings-as-errors` | every warning |
 | Format | `mix format --check-formatted` | style drift, in the `.exs` of the styled components too |
 | Lint | `mix credo --strict` (with `ex_slop` and `jump_credo_checks`, `.credo.exs`) | bugs, smells, patterns written by habit |
+| Patterns | `mix mishka_chelekom.credence` (`test/support/mix/tasks/`); CI too | code that works but is written the slow or roundabout way |
 | Security | `mix sobelow --config` (`.sobelow-conf`); CI: `.github/workflows/semgrep.yml` | unsafe code and config |
 | Types | `mix dialyzer` (exceptions in `.dialyzer_ignore.exs`) | wrong shapes |
 | Copies | `mix ex_dna --max-clones 0` | copied code |
+| Licenses | `reuse lint` (`.github/workflows/reuse.yml`, by hand) | a file with no SPDX header or entry |
 | Tests | `mix test`; in CI with `--warnings-as-errors` | behaviour |
 | JavaScript | `cd priv/assets/js && node --test`; CI | a hook or an engine that broke |
 | npm audit | CI, `retire` on `priv/assets/js` | a vulnerable script we ship |

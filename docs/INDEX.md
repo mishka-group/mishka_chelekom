@@ -48,4 +48,5 @@ errors, processes, telemetry, testing and performance.
 
 - [adr/README.md](adr/README.md): the decisions; the template is [adr/adr-template.md](adr/adr-template.md).
 - [artifacts/README.md](artifacts/README.md): illustrated guides; none yet.
-- [handoffs/README.md](handoffs/README.md): how a handoff is written; none yet.
+- [handoffs/README.md](handoffs/README.md): how a handoff is written. Newest:
+  [handoffs/2026-12-26-ai-tools-and-lint.md](handoffs/2026-12-26-ai-tools-and-lint.md).

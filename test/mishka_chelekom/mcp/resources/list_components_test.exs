@@ -1,8 +1,8 @@
 defmodule MishkaChelekom.MCP.Resources.ListComponentsTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Resources.ListComponents
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.Resources.ListComponents
 
   describe "component metadata" do
     test "name/0 returns the resource name" do

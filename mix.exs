@@ -1,4 +1,34 @@
 defmodule MishkaChelekom.MixProject do
+  @moduledoc """
+  The build of the library.
+
+  ## Dependencies
+
+    * `spark` is the declarative config DSL (guarded_struct brings it too).
+    * `mix_audit` checks the lockfile against the Elixir security advisories. It is never forced on a consumer.
+    * `credence`, `recon` and `erlfmt` are tools of development. `mix erlfmt` is an alias, since the package
+      brings no task, and `.githooks/pre-commit` runs it.
+    * `usage_rules` writes the dependencies' rules into `dependency-rules.md` with `mix usage_rules.sync --yes`.
+    * `heroicons` is for the export alone (`only: :dev`). The components name heroicon classes and leave the
+      pictures to the host's Tailwind plugin, which a CMS installing a bundle does not have, so
+      `mix mishka.ui.export --cms` writes them into the bundle's `icons` block (`MishkaChelekom.CmsBundle.Icons`).
+    * `phoenix_live_view` is optional: a host app brings its own. Optional, not dev and test alone, keeps the
+      edge in the graph, so the host's LiveView is compiled first and `Phoenix.Component` is there for the macro
+      renderers and `mix mishka.ui.verify --cms`.
+
+  ## The gate
+
+  `hex.audit` is the first step of `mix ci`: after `compile`, Mix prunes the code path and the task of the Hex
+  archive is no longer found. Dialyzer adds `:mix`, `:ex_unit` and `:credence` to the PLT, which `lib/mix/` and
+  `test/support` call; `.dialyzer_ignore.exs` lists what it reports that is no defect, each with the reason.
+
+  ## Paths and the package
+
+  `priv/demos/` holds showcase files that name modules of a host app, so they are read as text and never
+  compiled. `priv` is listed path by path in the package, so the large generated `priv/components/chelekom.json`
+  is not shipped to Hex: it is an export, not read at run time.
+  """
+
   use Mix.Project
 
   @version "0.0.11-alpha.4"
@@ -12,7 +42,10 @@ defmodule MishkaChelekom.MixProject do
       elixir: "~> 1.18",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
-      test_ignore_filters: [&String.starts_with?(&1, "test/fixtures/")],
+      test_ignore_filters: [
+        &String.starts_with?(&1, ["test/fixtures/", "test/support/", "test/credo/"])
+      ],
+      usage_rules: usage_rules(),
       deps: deps(),
       aliases: aliases(),
       description: description(),
@@ -25,14 +58,14 @@ defmodule MishkaChelekom.MixProject do
         extras: ["README.md", "MCP.md", "CHANGELOG.md"],
         source_url: @source_url
       ],
-      # `lib/mix/` calls `Mix`, and `test/support` (compiled in :test, where `mix ci` runs dialyzer)
-      # calls ExUnit; neither is in the default PLT. `.dialyzer_ignore.exs` lists what dialyzer
-      # reports that is not a defect, each with the reason.
-      dialyzer: [plt_add_apps: [:mix, :ex_unit], ignore_warnings: ".dialyzer_ignore.exs"]
+      dialyzer: [
+        plt_add_apps: [:mix, :ex_unit, :credence],
+        ignore_warnings: ".dialyzer_ignore.exs"
+      ]
     ]
   end
 
-  def cli, do: [preferred_envs: [ci: :test]]
+  def cli, do: [preferred_envs: [ci: :test, "mishka_chelekom.credence": :test]]
 
   def application do
     [
@@ -41,11 +74,6 @@ defmodule MishkaChelekom.MixProject do
     ]
   end
 
-  # `priv/demos/` holds vendored `<comp>_live.{ex,html.heex}` showcase
-  # files used by `mix mishka.ui.export --cms` and `mix mishka.ui.verify`.
-  # The companion `_live.ex` files reference host-app modules
-  # (MishkaWeb, etc.) that aren't loaded in chelekom — read them as
-  # source text, never auto-compile.
   defp elixirc_paths(:test), do: ["lib", "priv/components", "test/support"]
   defp elixirc_paths(_mode), do: ["lib", "priv/components"]
 
@@ -54,14 +82,16 @@ defmodule MishkaChelekom.MixProject do
       "mcp.server": ["mishka.mcp.server"],
       "mcp.setup": ["mishka.mcp.setup"],
       "cms.kits": "mishka.ui.cms_kits",
+      erlfmt: &erlfmt/1,
       ci: [
-        # First: after `compile`, Mix prunes the code path and the Hex archive's task can no longer be found.
         "hex.audit",
         "compile --warnings-as-errors",
         "format --check-formatted",
         "credo --strict",
+        "mishka_chelekom.credence",
         "sobelow --config",
         "deps.audit",
+        "deps.unlock --check-unused",
         "dialyzer",
         "ex_dna --max-clones 0",
         "test"
@@ -69,32 +99,35 @@ defmodule MishkaChelekom.MixProject do
     ]
   end
 
+  defp erlfmt(["--" <> mode | files]) when mode in ["check", "write"] and files != [] do
+    Mix.Task.run("loadpaths")
+    options = [String.to_existing_atom(mode), files: Enum.map(files, &String.to_charlist/1)]
+    :erlfmt_cli.do(~c"erlfmt", options)
+  end
+
+  defp usage_rules do
+    [file: "dependency-rules.md", usage_rules: [{~r/.*/, link: :markdown}]]
+  end
+
   defp deps do
     [
       {:igniter, "~> 0.9"},
       {:guarded_struct, "~> 0.1.12"},
-      # Layer 3 declarative config DSL (already present transitively via guarded_struct).
       {:spark, "~> 2.7"},
       {:igniter_js, "~> 0.5.3"},
       {:igniter_css, "~> 1.1"},
       {:owl, "~> 0.13"},
       {:ex_doc, "~> 0.40", only: :dev, runtime: false},
-      # Checks the lockfile against the Elixir security advisories. The harness apps have
-      # carried it for a while; this project did not, which is how a HIGH-severity bandit
-      # advisory sat in all three lockfiles unnoticed. Not forced on consumers.
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:sobelow, "~> 0.18", only: [:dev, :test], runtime: false},
-      {:jump_credo_checks, "~> 0.7", only: [:dev, :test], runtime: false},
-      {:ex_slop, "~> 0.4", only: [:dev, :test], runtime: false},
-      {:ex_dna, "~> 1.5", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.20.0", only: [:dev, :test], runtime: false},
+      {:jump_credo_checks, "~> 0.7.1", only: [:dev, :test], runtime: false},
+      {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false},
+      {:ex_dna, "~> 1.6", only: [:dev, :test], runtime: false},
+      {:credence, "~> 0.8.1", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
-      # EXPORT-TIME ONLY, and never forced on a consumer. This kit's components name heroicon
-      # CLASSES (`hero-bell`) and leave the pictures to the host's Tailwind plugin — which is right
-      # for a Phoenix app and impossible for a CMS installing the bundle, because it has neither the
-      # plugin nor the SVGs. `mix mishka.ui.export --cms` reads them once and writes them into the
-      # bundle's `icons` block, so a consumer gets an icon picker out of the one file it downloaded.
-      # See `MishkaChelekom.CmsBundle.Icons`. `only: :dev` because the export runs nowhere else.
+      {:recon, "~> 2.5", only: [:dev, :test], runtime: false},
+      {:erlfmt, "~> 1.8", only: :dev, runtime: false},
       {:heroicons,
        github: "tailwindlabs/heroicons",
        tag: "v2.2.0",
@@ -104,30 +137,21 @@ defmodule MishkaChelekom.MixProject do
        depth: 1,
        only: :dev},
       {:plug, "~> 1.21"},
-      {:usage_rules, "~> 1.2", only: :test},
+      {:usage_rules, "~> 1.3", only: :dev},
       {:anubis_mcp, "~> 2.0"},
       {:bandit, "~> 1.12", optional: true},
       {:jason, "~> 1.4"},
-      # Optional (not forced on consumers): host Phoenix apps always provide their own
-      # phoenix_live_view. Declaring it `optional` (rather than dev/test-only) keeps the
-      # dependency edge in the graph, so when mishka_chelekom compiles as a dependency the
-      # host's LiveView is compiled first and `Phoenix.Component` is available to the
-      # `MishkaChelekom.Component` macro renderers and the `mix mishka.ui.verify --cms` harness.
-      # Production-installed users are unaffected — `optional` is never auto-installed.
       {:phoenix_live_view, "~> 1.2", optional: true}
     ]
   end
 
-  defp description() do
+  defp description do
     "Mishka Chelekom is a fully featured components and UI kit library for Phoenix & Phoenix LiveView"
   end
 
-  defp package() do
+  defp package do
     [
       extra: %{igniter_only: ["dev"]},
-      # `priv` is listed explicitly (rather than as a whole) so the large generated
-      # `priv/components/chelekom.json` bundle is NOT shipped to Hex — it is a build export
-      # (cms_bundle_exporter), not read at runtime. Everything else under priv is included.
       files: ~w(lib .formatter.exs mix.exs LICENSE README* MCP.md usage-rules.md usage-rules
            priv/assets priv/demos priv/headless
            priv/components/*.exs priv/components/*.eex),

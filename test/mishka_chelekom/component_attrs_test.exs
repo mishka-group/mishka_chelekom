@@ -38,8 +38,10 @@ defmodule MishkaChelekom.ComponentAttrsTest do
   defp attrs(text) do
     for chunk <- String.split(text, ~r/\n(?=  (?:attr|slot|def|defp|@doc|@spec) )/),
         [_, name] <- [Regex.run(~r/\A  attr :(\w+),/, chunk)],
-        do: {name, chunk |> String.split("\n\n") |> hd()}
+        do: {name, first_paragraph(chunk)}
   end
+
+  defp first_paragraph(chunk), do: chunk |> String.split("\n\n") |> hd()
 
   # `{variants, utility, step}` of a class on a v4 scale, or nil.
   defp scale(class) do
@@ -59,7 +61,7 @@ defmodule MishkaChelekom.ComponentAttrsTest do
     {_depth, cut} =
       class
       |> String.to_charlist()
-      |> Enum.with_index(1)
+      |> Stream.with_index(1)
       |> Enum.reduce({0, 0}, fn
         {?[, _index}, {depth, cut} -> {depth + 1, cut}
         {?], _index}, {depth, cut} -> {depth - 1, cut}
@@ -104,8 +106,10 @@ defmodule MishkaChelekom.ComponentAttrsTest do
 
     classes = strings |> Enum.flat_map(&String.split/1) |> Enum.map(&scale/1)
 
-    {name, Enum.map(args || [], &if(is_binary(&1), do: &1, else: :_)),
-     MapSet.new(classes) |> MapSet.delete(nil)}
+    arguments = Enum.map(args || [], &if(is_binary(&1), do: &1, else: :_))
+    scales = classes |> MapSet.new() |> MapSet.delete(nil)
+
+    {name, arguments, scales}
   end
 
   # `{name, arity}` of every public function the generated module defines, one per arity a default

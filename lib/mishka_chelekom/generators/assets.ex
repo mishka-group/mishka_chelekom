@@ -6,12 +6,12 @@ defmodule MishkaChelekom.Generators.Assets do
   """
 
   alias Igniter.Project.Application, as: IAPP
-  alias IgniterJs.Parsers.Javascript.Parser, as: JsParser
-  alias IgniterJs.Parsers.Javascript.Formatter, as: JsFormatter
   alias IgniterJs.Parsers.CSS.Formatter, as: CssFormatter
+  alias IgniterJs.Parsers.Javascript.Formatter, as: JsFormatter
+  alias IgniterJs.Parsers.Javascript.Parser, as: JsParser
+  alias MishkaChelekom.Config
   alias MishkaChelekom.Generators.Core
   alias MishkaChelekom.Generators.Npm
-  alias MishkaChelekom.Config
 
   @doc """
   Copies a component's JS engine files into `assets/vendor/`, wires their imports/hooks into

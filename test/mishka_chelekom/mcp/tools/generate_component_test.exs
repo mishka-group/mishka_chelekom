@@ -1,8 +1,8 @@
 defmodule MishkaChelekom.MCP.Tools.GenerateComponentTest do
   use ExUnit.Case, async: true
 
-  alias MishkaChelekom.MCP.Tools.GenerateComponent
   alias Anubis.Server.Frame
+  alias MishkaChelekom.MCP.Tools.GenerateComponent
 
   describe "component metadata" do
     test "input_schema/0 returns a valid JSON schema" do

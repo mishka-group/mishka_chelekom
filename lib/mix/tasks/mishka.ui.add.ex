@@ -154,25 +154,14 @@ defmodule Mix.Tasks.Mishka.Ui.Add do
 
   def info(_argv, _composing_task) do
     %Igniter.Mix.Task.Info{
-      # dependencies to add
       adds_deps: [],
-      # dependencies to add and call their associated installers, if they exist
       installs: [],
-      # An example invocation
       example: @example,
-      # Accept additional arguments that are not in your schema
-      # Does not guarantee that, when composed, the only options you get are the ones you define
       extra_args?: false,
-      # A list of environments that this should be installed in, only relevant if this is an installer.
       only: nil,
-      # a list of positional arguments, i.e `[:file]`
       positional: [:repo],
-      # Other tasks your task composes using `Igniter.compose_task`, passing in the CLI argv
-      # This ensures your option schema includes options from nested tasks
       composes: [],
-      # `OptionParser` schema
       schema: [no_github: :boolean, headers: :keep],
-      # CLI aliases
       aliases: []
     }
   end
@@ -267,7 +256,7 @@ defmodule Mix.Tasks.Mishka.Ui.Add do
   def supports_umbrella?, do: false
 
   def uniq_components?(name, value) do
-    names = Enum.map(value, & &1[:name]) |> Enum.uniq() |> length()
+    names = value |> MapSet.new(& &1[:name]) |> MapSet.size()
 
     if names == length(value) do
       {:ok, name, value}

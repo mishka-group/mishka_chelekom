@@ -11,3 +11,6 @@ the last column with what catches it now, one of:
 
 | Date | What was missing or guessed | Where | How it is caught now |
 |---|---|---|---|
+| 2026-12-26 | A regenerated file that changed after a dependency bump was reverted as noise; CI then failed on `master`. | `development/web/assets/vendor/mishka_chelekom_headless.css` | check:CI `extra-checks` (`idempotency_check.exs`); run it before handing over a dependency bump |
+| 2026-12-26 | A branch made with `git worktree add -b <name> <path> origin/master` tracks `master`, so a plain push or a sync from it went to `master`. | git, a new branch | skill rule: `mishka-code-design`, "Git, commits and PRs" (`--no-track`) |
+| 2026-12-26 | The MCP server test drew a random port from 5000 to 5999 and hit a local Postgres on 5432. | `test/mix/tasks/mishka.mcp.server_test.exs` | check:test (it takes a free port) |

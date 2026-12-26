@@ -1,8 +1,8 @@
 defmodule Mix.Tasks.Mishka.Ui.Gen.MobTest do
   use ExUnit.Case
   import MishkaChelekom.ComponentTestHelper
-  alias Mix.Tasks.Mishka.Ui.Gen.Mob
   alias MishkaChelekom.Generators.Core
+  alias Mix.Tasks.Mishka.Ui.Gen.Mob
   @moduletag :igniter
 
   setup do

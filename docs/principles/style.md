@@ -53,5 +53,5 @@ any public Mishka repo, bring it here in its own commit, with no private reposit
 ## Erlang
 
 Write Elixir. An `.erl` file in `src/` is for what only Erlang can do, and its moduledoc says what that is. Format it with
-`erlfmt`, which this project does not have. The one
+`mix erlfmt --write <file>.erl`; the commit hook checks a staged file. The one
 file here, `development/mob/src/mishka_mob.erl`, came with the Mob app and starts it on the device.

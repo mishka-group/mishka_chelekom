@@ -292,6 +292,7 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
       assert eex_content =~ "community_alert_001"
     end
 
+    # `"--test"`: this flag ensures the test adapter is used.
     test "download from actual GitHub raw URL" do
       # Mock the HTTP request to avoid network dependency
       Req.Test.stub(Req, fn conn ->
@@ -314,7 +315,6 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
           test_project_with_formatter()
           |> Igniter.compose_task("mishka.ui.add", [
             "https://raw.githubusercontent.com/mishka-group/mishka_chelekom_community/refs/heads/master/components/component_alert_001.json",
-            # This flag ensures the test adapter is used
             "--test"
           ])
 
@@ -406,10 +406,10 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
       assert file.type == "template"
     end
 
+    # `"type" => "invalid_type"`: should be component, preset, template, or javascript.
     test "rejects invalid type" do
       invalid_json = %{
         "name" => "test_component",
-        # Should be component, preset, template, or javascript
         "type" => "invalid_type",
         "files" => []
       }
@@ -417,9 +417,9 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
       assert {:error, [%{field: :type, action: :enum}]} = Add.builder(invalid_json)
     end
 
+    # `"type" => "component"`: missing name field.
     test "rejects missing required name field" do
       incomplete_json = %{
-        # Missing name field
         "type" => "component",
         "files" => []
       }
@@ -427,16 +427,17 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
       assert {:error, [%{field: :name, action: :required_fields}]} = Add.builder(incomplete_json)
     end
 
+    # `"files" => []`: missing type field.
     test "rejects missing required type field" do
       incomplete_json = %{
         "name" => "test_component",
-        # Missing type field
         "files" => []
       }
 
       assert {:error, [%{field: :type, action: :required_fields}]} = Add.builder(incomplete_json)
     end
 
+    # `"type" => "invalid_file_type"`: should be component, preset, template, or javascript.
     test "rejects invalid file structure" do
       invalid_file_json = %{
         "name" => "test_component",
@@ -444,7 +445,6 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
         "files" => [
           %{
             "name" => "test_file",
-            # Should be component, preset, template, or javascript
             "type" => "invalid_file_type",
             "content" => "content"
           }
@@ -456,6 +456,7 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
                Add.builder(invalid_file_json)
     end
 
+    # In the file entry: missing content field.
     test "rejects files with missing content" do
       no_content_json = %{
         "name" => "test_component",
@@ -464,7 +465,6 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
           %{
             "name" => "test_file",
             "type" => "component"
-            # Missing content field
           }
         ]
       }
@@ -674,13 +674,13 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
       assert file.necessary == ["color"]
     end
 
+    # `"name" => "Invalid-Name!"`: should only contain lowercase letters, numbers, and underscores.
     test "validates file name regex requirements" do
       invalid_name_json = %{
         "name" => "test_component",
         "type" => "component",
         "files" => [
           %{
-            # Should only contain lowercase letters, numbers, and underscores
             "name" => "Invalid-Name!",
             "type" => "component",
             "content" => "content"
@@ -692,9 +692,9 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
                Add.builder(invalid_name_json)
     end
 
+    # `"name" => String.duplicate("a", 100)`: exceeds max length of 80.
     test "validates string length constraints" do
       long_name_json = %{
-        # Exceeds max length of 80
         "name" => String.duplicate("a", 100),
         "type" => "component",
         "files" => []
@@ -703,9 +703,9 @@ defmodule Mix.Tasks.Mishka.Ui.AddTest do
       assert {:error, [%{field: :name, action: :max_len}]} = Add.builder(long_name_json)
     end
 
+    # `"name" => "ab"`: below minimum length of 3.
     test "validates minimum string length" do
       short_name_json = %{
-        # Below minimum length of 3
         "name" => "ab",
         "type" => "component",
         "files" => []

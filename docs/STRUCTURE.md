@@ -62,7 +62,7 @@ mishka_chelekom/
 ├── MCP.md                       the MCP server: how an agent is connected to it
 ├── usage-rules.md, usage-rules/ for who builds on this package: components/, headless/, mob/, js/, docs/, mix-tasks.md; ships with it
 ├── documentation/dsls/          the page of the Kit DSL, written by a task
-├── dependency-rules.md          for links to the rules of the dependencies; none yet
+├── dependency-rules.md          links to the rules of the dependencies
 ├── mix.exs                      plain Hex requirements; the `ci` and `cms.kits` aliases
 │
 ├── lib/

@@ -3,10 +3,10 @@
 [
   # MapSet and :sets are opaque types: dialyzer reports a `MapSet` carried through a recursion or a
   # reduce as a call that reads one through its struct, though the code only calls `MapSet`.
-  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_with_opaque, 244},
-  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_with_opaque, 408},
-  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_without_opaque, 162},
-  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_without_opaque, 406},
+  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_with_opaque, 241},
+  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_with_opaque, 407},
+  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_without_opaque, 161},
+  {"lib/mishka_chelekom/cms_bundle/attr_values.ex", :call_without_opaque, 405},
   {"test/support/runtime/demo_harness.ex", :call_without_opaque, 196},
 
   # Logger documents `:none` for `Logger.configure(level: ...)`, but its `configure_opts` type lists
