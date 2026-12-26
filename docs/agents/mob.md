@@ -20,10 +20,8 @@ Its own pages, which hold there:
 [CLAUDE.md](../../development/mob/CLAUDE.md) (its rules and its gate),
 [README.md](../../development/mob/README.md) (what to install, the loop),
 [test/device/README.md](../../development/mob/test/device/README.md) (how a device test is written),
-[TAG_WHITELIST.md](../../development/mob/TAG_WHITELIST.md) (why a new tag must be named to `~MOB`),
-[IOS_TODO.md](../../development/mob/IOS_TODO.md) (what Mob's iOS side draws wrong, which cannot be fixed here) and
-[MISHKA_MOB_INTEGRATION.md](../../development/mob/MISHKA_MOB_INTEGRATION.md) (the first plan, at Mob 0.6.18: history, and
-what it says Mob cannot do is old).
+[TAG_WHITELIST.md](../../development/mob/TAG_WHITELIST.md) (why a new tag must be named to `~MOB`) and
+[IOS_TODO.md](../../development/mob/IOS_TODO.md) (what Mob's iOS side draws wrong, which cannot be fixed here).
 
 ### Work on it
 

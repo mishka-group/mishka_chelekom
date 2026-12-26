@@ -2,8 +2,7 @@
 
 The native (BEAM-on-device) Mob showcase for Mishka Chelekom components. UI is
 rendered natively (SwiftUI / Jetpack Compose) from Elixir node maps — there is
-**no HTML, HEEx, CSS, JS, or Phoenix** here. See `MISHKA_MOB_INTEGRATION.md` for
-the port design.
+**no HTML, HEEx, CSS, JS, or Phoenix** here.
 
 ## Before finishing any task
 

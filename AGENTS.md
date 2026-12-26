@@ -109,13 +109,13 @@ are of the CMS's extensions alone.
 14. **Read the newest docs first**, of the version in `mix.lock`. Never write an API from memory
     (`docs/principles/libraries.md`).
 15. **Spark DSLs are kept current before every commit.** A changed DSL of ours comes with its formatter entry, cheat
-    sheet and doc links (`docs/agents/generators.md`). Ours is `MishkaChelekom.Kit.Dsl`; `mix ci` does not check it yet.
+    sheet and doc links (`docs/agents/generators.md`). Ours is `MishkaChelekom.Kit.Dsl`; `mix ci` checks the formatter entry and the cheat sheet.
 16. **Every macro is a Spark DSL, an Ash extension when it can be** (owner, 2026-12-21). Plain `defmacro` stays only
     where Spark has no place (`docs/agents/generators.md`).
 <!-- REUSE-IgnoreStart -->
 17. **Apache-2.0 and REUSE**: every new source file starts with the SPDX header that
-    `test/mishka_chelekom/agent_files_test.exs` has. `reuse lint` names the files that are older than that rule
-    (`TODO.md`), and no new one (`docs/contracts.md`).
+    `test/mishka_chelekom/agent_files_test.exs` has. Older files are covered by
+    `REUSE.toml`, which `reuse lint` therefore passes (`docs/contracts.md`).
 <!-- REUSE-IgnoreEnd -->
 18. **Every word a person reads goes through gettext, the CMS's way**: a text of ours can be translated by the project
     that uses us, and is never an `inspect/1` or an exception's text. A web component calls the gettext of the project

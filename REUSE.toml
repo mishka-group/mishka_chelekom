@@ -23,6 +23,15 @@ path = [
   "**/*.svg",
   "**/*.ico",
   "**/*.webp",
+  # Source written before each new file started with its own header. A header in a file wins.
+  ".dialyzer_ignore.exs",
+  ".formatter.exs",
+  ".tool-versions",
+  ".github/scripts/**",
+  "mix.exs",
+  "lib/**",
+  "test/**",
+  "development/**",
 ]
 SPDX-FileCopyrightText = "2024-2026 Mishka Group contributors <https://github.com/mishka-group/mishka_chelekom/graphs/contributors>"
 SPDX-License-Identifier = "Apache-2.0"
@@ -65,4 +74,27 @@ SPDX-License-Identifier = "MIT"
 path = [".claude/skills/elixir/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Jidoka Labs"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Vendored into the two apps as their authors wrote them.
+[[annotations]]
+path = ["development/web/assets/vendor/daisyui.js", "development/web/assets/vendor/daisyui-theme.js"]
+precedence = "override"
+SPDX-FileCopyrightText = "Pouya Saadeghi"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["development/web/assets/vendor/topbar.js"]
+precedence = "override"
+SPDX-FileCopyrightText = "2024 Buu Nguyen"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+  "development/mob/android/gradlew",
+  "development/mob/android/gradlew.bat",
+  "development/mob/android/gradle/wrapper/gradle-wrapper.jar",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2015-2021 the original authors of Gradle"
 SPDX-License-Identifier = "Apache-2.0"

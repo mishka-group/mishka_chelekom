@@ -74,9 +74,8 @@ every push an agent makes: hand a refused command to the owner, never try anothe
   here. In code it is still only an optional dependency.
 <!-- REUSE-IgnoreStart -->
 - **Apache-2.0 and REUSE**: every new source file starts with the SPDX header that
-  `test/mishka_chelekom/agent_files_test.exs` has (the older files, `mix.exs` too, have none yet: `TODO.md`); a file that cannot carry one is
-  listed in `REUSE.toml`. `reuse lint` names those older files and
-  must name no new one. Every change a
+  `test/mishka_chelekom/agent_files_test.exs` has; the older files, and a file that cannot carry one, are
+  listed in `REUSE.toml`. `reuse lint` passes. Every change a
   user sees gets a line in `CHANGELOG.md`.
 <!-- REUSE-IgnoreEnd -->
 

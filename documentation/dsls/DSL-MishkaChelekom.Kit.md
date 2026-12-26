@@ -23,6 +23,10 @@ The macro decides styled vs headless from the **rules you write** (`color`/`vari
 so a name that exists in both worlds is never ambiguous. Each `customize` generates a thin wrapper
 that delegates to the real component — its file is never touched.
 
+This module only assembles the DSL; supporting modules live alongside it:
+structs in `MishkaChelekom.Kit.Entities.*`, code-gen in `MishkaChelekom.Kit.Transformers.Generate`,
+compile-time checks in `MishkaChelekom.Kit.Verifiers.*`.
+
 
 ## ui
 Customize existing styled or headless components.
@@ -85,7 +89,7 @@ customize name
 
 | Name | Type | Default | Docs |
 |------|------|---------|------|
-| [`from`](#ui-customize-from){: #ui-customize-from } | `atom` |  | the component to reuse (defaults to `name`) |
+| [`from`](#ui-customize-from){: #ui-customize-from } | `atom \| {atom, atom}` |  | the component to reuse: an atom resolves by convention (`<Web>.Components.<Name>.<name>`), or a `{Module, :function}` tuple points at an exact module/function (no convention) |
 | [`base`](#ui-customize-base){: #ui-customize-base } | `String.t` | `"base"` | the neutral value a new color/variant falls back to |
 | [`default`](#ui-customize-default){: #ui-customize-default } | `keyword` | `[]` | default props for the generated component |
 
@@ -108,7 +112,12 @@ color value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-color-value){: #ui-customize-color-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-color-classes){: #ui-customize-color-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-color-color){: #ui-customize-color-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-color-variant){: #ui-customize-color-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -116,7 +125,7 @@ color value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.variant
 ```elixir
@@ -136,7 +145,12 @@ variant value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-variant-value){: #ui-customize-variant-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-variant-classes){: #ui-customize-variant-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-variant-color){: #ui-customize-variant-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-variant-variant){: #ui-customize-variant-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -144,7 +158,7 @@ variant value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.size
 ```elixir
@@ -164,7 +178,12 @@ size value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-size-value){: #ui-customize-size-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-size-classes){: #ui-customize-size-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-size-color){: #ui-customize-size-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-size-variant){: #ui-customize-size-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -172,7 +191,7 @@ size value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.padding
 ```elixir
@@ -192,7 +211,12 @@ padding value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-padding-value){: #ui-customize-padding-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-padding-classes){: #ui-customize-padding-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-padding-color){: #ui-customize-padding-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-padding-variant){: #ui-customize-padding-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -200,7 +224,7 @@ padding value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.rounded
 ```elixir
@@ -220,7 +244,12 @@ rounded value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-rounded-value){: #ui-customize-rounded-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-rounded-classes){: #ui-customize-rounded-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-rounded-color){: #ui-customize-rounded-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-rounded-variant){: #ui-customize-rounded-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -228,7 +257,7 @@ rounded value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.kind
 ```elixir
@@ -248,7 +277,12 @@ kind value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-kind-value){: #ui-customize-kind-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-kind-classes){: #ui-customize-kind-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-kind-color){: #ui-customize-kind-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-kind-variant){: #ui-customize-kind-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -256,7 +290,7 @@ kind value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.space
 ```elixir
@@ -276,7 +310,12 @@ space value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-space-value){: #ui-customize-space-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-space-classes){: #ui-customize-space-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-space-color){: #ui-customize-space-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-space-variant){: #ui-customize-space-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -284,7 +323,7 @@ space value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.border
 ```elixir
@@ -304,7 +343,12 @@ border value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-border-value){: #ui-customize-border-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-border-classes){: #ui-customize-border-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-border-color){: #ui-customize-border-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-border-variant){: #ui-customize-border-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -312,7 +356,7 @@ border value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.width
 ```elixir
@@ -332,7 +376,12 @@ width value, classes
 |------|------|---------|------|
 | [`value`](#ui-customize-width-value){: #ui-customize-width-value .spark-required} | `atom \| String.t` |  |  |
 | [`classes`](#ui-customize-width-classes){: #ui-customize-width-classes .spark-required} | `String.t` |  |  |
+### Options
 
+| Name | Type | Default | Docs |
+|------|------|---------|------|
+| [`color`](#ui-customize-width-color){: #ui-customize-width-color } | `atom \| String.t` |  | pair this rule with a specific color — matches only that variant×color combo |
+| [`variant`](#ui-customize-width-variant){: #ui-customize-width-variant } | `atom \| String.t` |  | pair this rule with a specific variant — matches only that variant×color combo |
 
 
 
@@ -340,7 +389,7 @@ width value, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Rule`
+Target: `MishkaChelekom.Kit.Entities.Rule`
 
 ### ui.customize.part
 ```elixir
@@ -368,14 +417,14 @@ part name, classes
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Part`
+Target: `MishkaChelekom.Kit.Entities.Part`
 
 
 
 
 ### Introspection
 
-Target: `MishkaChelekom.Kit.Customize`
+Target: `MishkaChelekom.Kit.Entities.Customize`
 
 
 

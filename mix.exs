@@ -87,6 +87,8 @@ defmodule MishkaChelekom.MixProject do
         "hex.audit",
         "compile --warnings-as-errors",
         "format --check-formatted",
+        "spark.formatter --check --extensions MishkaChelekom.Kit.Dsl",
+        "spark.cheat_sheets --check --extensions MishkaChelekom.Kit.Dsl",
         "credo --strict",
         "mishka_chelekom.credence",
         "sobelow --config",
@@ -139,6 +141,7 @@ defmodule MishkaChelekom.MixProject do
       {:plug, "~> 1.21"},
       {:usage_rules, "~> 1.3", only: :dev},
       {:anubis_mcp, "~> 2.0"},
+      {:telemetry, "~> 1.4"},
       {:bandit, "~> 1.12", optional: true},
       {:jason, "~> 1.4"},
       {:phoenix_live_view, "~> 1.2", optional: true}

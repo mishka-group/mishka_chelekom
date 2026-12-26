@@ -132,10 +132,24 @@ defmodule MishkaChelekom.CmsBundleExporter do
       them (e.g. `tabs.eex` calling `<.scroll_area/>`) get rewritten to
       the runtime-helper form just like same-file siblings. Default
       empty MapSet.
+
+  ## Telemetry
+
+  `[:mishka_chelekom, :export, :component]` is a `:telemetry.span/3` around one call. Its
+  metadata names the `:kit` and `:version`, and `:stop` adds the `:outcome` (`:ok` or `:error`).
   """
   @spec convert(String.t(), String.t(), String.t(), String.t(), keyword()) ::
           {:ok, %{components: [component_params()], scripts: [map()]}} | {:error, term()}
   def convert(exs_source, eex_source, kit_name, kit_version, opts \\ []) do
+    metadata = %{kit: kit_name, version: kit_version}
+
+    :telemetry.span([:mishka_chelekom, :export, :component], metadata, fn ->
+      result = convert_component(exs_source, eex_source, kit_name, kit_version, opts)
+      {result, Map.put(metadata, :outcome, elem(result, 0))}
+    end)
+  end
+
+  defp convert_component(exs_source, eex_source, kit_name, kit_version, opts) do
     base64? = Keyword.get(opts, :base64, false)
     extra_siblings = Keyword.get(opts, :extra_siblings, MapSet.new())
 

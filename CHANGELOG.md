@@ -1,6 +1,8 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Bug fixes:
+- The Kit's formatter rules take `color` and `variant` without parentheses with one argument too,
+  and its cheat sheet lists the options it had been missing
 - The Hex package ships `priv/mob`, so `mix mishka.ui.gen.mob` finds its templates
 - **Breaking**: the library requires `igniter` 0.9, `guarded_struct` 0.1.12 and `igniter_js` 0.5.3
   or newer. A project held on an older `igniter` updates it together with Mishka Chelekom
@@ -17,6 +19,8 @@
   truncated with half the row empty. A non-positive gap now leaves no node.
 
 ### Features:
+- A CMS export emits the `[:mishka_chelekom, :export, :component]` telemetry span, and the library
+  requires `telemetry` 1.4
 - **Mob**: `MishkaBarChart` joins the component set: rows on one scale from zero, as a horizontal
   ranking or as columns. `color_scale` colours a bar by where it falls (`:steps` or `:fade`),
   `colors` or `segments` split one bar into bands, taps and long presses carry the row, `selected`

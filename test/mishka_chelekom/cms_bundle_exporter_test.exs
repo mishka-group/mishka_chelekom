@@ -97,6 +97,23 @@ defmodule MishkaChelekom.CmsBundleExporterTest do
     end
   end
 
+  describe "convert/5 — telemetry" do
+    test "one span names the kit, the version and the outcome", %{button_exs: e, button_eex: t} do
+      stop = [:mishka_chelekom, :export, :component, :stop]
+      ref = :telemetry_test.attach_event_handlers(self(), [stop])
+
+      {:ok, _} = CmsBundleExporter.convert(e, t, "telemetry_ok", "1.0")
+      {:error, _} = CmsBundleExporter.convert("nonsense(", t, "telemetry_error", "1.0")
+
+      assert_received {^stop, ^ref, %{duration: _},
+                       %{kit: "telemetry_ok", version: "1.0", outcome: :ok}}
+
+      assert_received {^stop, ^ref, %{duration: _}, %{kit: "telemetry_error", outcome: :error}}
+
+      :telemetry.detach(ref)
+    end
+  end
+
   ## ─── Top-level shape ────────────────────────────────────────────────
 
   describe "convert/5 — top-level shape" do

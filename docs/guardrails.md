@@ -17,6 +17,7 @@ One-time per clone: `git config core.hooksPath .githooks`.
 | Audit, daily | `.github/workflows/hex-audit.yml` | an advisory published after the package was locked |
 | Compile | `mix compile --warnings-as-errors` | every warning |
 | Format | `mix format --check-formatted` | style drift, in the `.exs` of the styled components too |
+| Spark DSL | `mix spark.formatter --check` and `mix spark.cheat_sheets --check` for `MishkaChelekom.Kit.Dsl` | a formatter entry or cheat sheet left behind |
 | Lint | `mix credo --strict` (with `ex_slop` and `jump_credo_checks`, `.credo.exs`) | bugs, smells, patterns written by habit |
 | Patterns | `mix mishka_chelekom.credence` (`test/support/mix/tasks/`); CI too | code that works but is written the slow or roundabout way |
 | Security | `mix sobelow --config` (`.sobelow-conf`); CI: `.github/workflows/semgrep.yml` | unsafe code and config |
