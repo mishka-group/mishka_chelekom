@@ -1,6 +1,10 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Bug fixes:
+- Dependencies and security: the library requires `plug` 1.21, which fixes advisory
+  EEF-CVE-2026-155471, and every Hex dependency of the library, `development/web` and
+  `development/mob` moves to the newest release it can, among them `igniter_css` 1.2.0, `mob` 0.9.45
+  and `mob_camera` 0.2.0. `image` stays on 0.75: `mob_dev` does not allow 1.x yet
 - **Mob**: `MishkaListRow` no longer draws a spacer for a zero gap. `<Spacer size={0} />` is not
   inert: the renderer gives a sizeless spacer `weight: 1`, so a row called with `trailing_gap: 0`
   put a phantom weighted sibling beside the text column and split the free space in half — a title

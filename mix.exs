@@ -103,7 +103,7 @@ defmodule MishkaChelekom.MixProject do
        compile: false,
        depth: 1,
        only: :dev},
-      {:plug, "~> 1.18"},
+      {:plug, "~> 1.21"},
       {:usage_rules, "~> 1.2", only: :test},
       {:anubis_mcp, "~> 2.0"},
       {:bandit, "~> 1.12", optional: true},
