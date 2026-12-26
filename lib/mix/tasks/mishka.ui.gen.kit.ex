@@ -32,7 +32,7 @@ defmodule Mix.Tasks.Mishka.Ui.Gen.Kit do
   After this the task has already added `spark`; the only manual edit is flipping `mishka_chelekom`
   to a dev-only generator, leaving `mix.exs` like:
 
-      {:mishka_chelekom, "~> 0.0.9", only: :dev, runtime: false},   # you flip this to dev-only
+      {:mishka_chelekom, "~> 0.0.11", only: :dev, runtime: false},   # you flip this to dev-only
       {:spark, "~> 2.7"}                                            # added for you by this task
 
   and write your customizations against the vendored engine:
@@ -267,7 +267,7 @@ defmodule Mix.Tasks.Mishka.Ui.Gen.Kit do
       #{deps_line}
       2. Write your customizations in `#{base}.Customizations` (`use #{base}`)
       3. You can now keep the generator dev-only:
-         {:mishka_chelekom, "~> 0.0.9", only: :dev, runtime: false}
+         {:mishka_chelekom, "~> 0.0.11", only: :dev, runtime: false}
     """
   end
 end

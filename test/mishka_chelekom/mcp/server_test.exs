@@ -8,7 +8,7 @@ defmodule MishkaChelekom.MCP.ServerTest do
       info = Server.server_info()
 
       assert info["name"] == "Mishka Chelekom"
-      assert info["version"] == "0.0.9"
+      assert info["version"] == Mix.Project.config()[:version]
     end
 
     test "server_capabilities/0 includes tools and resources" do

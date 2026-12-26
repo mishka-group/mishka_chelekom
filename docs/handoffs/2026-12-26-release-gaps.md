@@ -18,7 +18,7 @@
 ## Left
 
 - `development/mob/IOS_TODO.md`: Mob's own iOS side.
-- The version is still `0.0.11-alpha.4`, and the CMS bundles are not re-exported.
+- The version is `0.0.11` and the CMS bundles are re-exported; the release itself is the owner's.
 
 ## Files for agents
 

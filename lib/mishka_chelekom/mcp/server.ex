@@ -34,7 +34,7 @@ defmodule MishkaChelekom.MCP.Server do
 
   use Anubis.Server,
     name: "Mishka Chelekom",
-    version: "0.0.9",
+    version: "0.0.11",
     capabilities: [:tools, :resources]
 
   # Resources - Data AI can read

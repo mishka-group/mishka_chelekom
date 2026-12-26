@@ -1,6 +1,7 @@
 # Changelog for MishkaChelekom 0.0.11
 
 ### Bug fixes:
+- The MCP server, its docs tool and the generated Kit say `0.0.11`, not `0.0.9`
 - The Kit's formatter rules take `color` and `variant` without parentheses with one argument too,
   and its cheat sheet lists the options it had been missing
 - The Hex package ships `priv/mob`, so `mix mishka.ui.gen.mob` finds its templates

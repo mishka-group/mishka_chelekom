@@ -31,7 +31,7 @@ defmodule MishkaChelekom.MixProject do
 
   use Mix.Project
 
-  @version "0.0.11-alpha.4"
+  @version "0.0.11"
   @source_url "https://github.com/mishka-group/mishka_chelekom"
 
   def project do
