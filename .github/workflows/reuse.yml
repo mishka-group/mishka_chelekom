@@ -9,6 +9,9 @@ name: REUSE
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   reuse:
     runs-on: ubuntu-latest
