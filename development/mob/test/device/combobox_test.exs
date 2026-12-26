@@ -19,7 +19,7 @@ defmodule MishkaMob.Device.ComboboxTest do
   """
   use MishkaMob.DeviceCase, page: :combobox
 
-  @countries ~w(ir uk de jp br se tr)
+  @countries ~w(iq uk de jp br se tr)
 
   # cb-one's own empty text, which nothing else on the page renders. The empty
   # state used to be checked with "No matches", which is the fourth example's
