@@ -606,6 +606,10 @@ object MobBridge {
             (outgoingPages.get() > 0 || imeAnimations.get() > 0 || keyboardPending.get()) &&
                 SystemClock.uptimeMillis() < deadline
         )
+        // The system can refuse to show the keyboard (another window holds the focus, a
+        // "not responding" dialog among them). No animation starts then, so nothing else
+        // clears this, and every later barrier would wait its whole timeout again.
+        if (SystemClock.uptimeMillis() >= deadline) keyboardPending.set(false)
     }
 
     // How many soft-keyboard animations are running. Counted from the window's insets
