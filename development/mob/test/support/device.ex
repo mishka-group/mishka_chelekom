@@ -85,6 +85,10 @@ defmodule MishkaMob.Device do
   @hold_ms 650
   @poll_ms 10
   @eventually_ms 3_000
+  # The bridge gives up on a busy main thread after a few seconds, so that a slow frame
+  # never stops the BEAM, and answers with a width of zero. The native barrier takes that
+  # as "not yet" and asks again for this long before the app counts as dead.
+  @barrier_ms 15_000
   # A drag ends in a fling, and a touch that lands on a fling stops it instead of
   # reaching what it was aimed at. Idle is this many reads in a row (one per drawn
   # frame) that agree, within a time bound for a page that never stops animating.
@@ -302,10 +306,13 @@ defmodule MishkaMob.Device do
   def barrier, do: native_barrier(device!())
 
   defp native_barrier(node) do
-    case Mob.Test.screen_info(node) do
-      %{width: width} when width > 0 -> :ok
-      other -> raise "the native barrier did not answer: #{inspect(other)}"
-    end
+    assert_eventually(
+      fn -> match?(%{width: width} when width > 0, Mob.Test.screen_info(node)) end,
+      timeout: @barrier_ms,
+      message: "the native barrier did not answer"
+    )
+
+    :ok
   end
 
   @doc """
