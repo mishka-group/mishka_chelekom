@@ -47,6 +47,9 @@ put right. A decision here that names the owner and a date stands over the skill
 Every change is a commit on a branch with a pull request to `master`; **the owner merges**. The git hook refuses `git push` from an
 agent's shell: leave the branch committed and say so. Never try another spelling.
 
+**A change in another repo follows that repo's own setup**, also when it sits inside this one or beside it: its `AGENTS.md`, contracts,
+`FRICTION.md`, handoffs, issues and PRs. The steps: `docs/agents/working.md`, "A change in another repo".
+
 Put each fix in the repo that owns the behaviour; when it needs another package's new release, that one is released first:
 
 | The fix is in | Repo |

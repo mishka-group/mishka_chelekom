@@ -29,7 +29,7 @@ One-time per clone: `git config core.hooksPath .githooks`.
 | npm audit | CI, `retire` on `priv/assets/js` | a vulnerable script we ship |
 | The web app | `.github/scripts/web_harness.sh`; CI | a generated component that does not compile or render |
 | The native app | `mix precommit` in `development/mob`; CI | the same for the native ones, with no device |
-| A device | `mix e2e` in `development/mob`; CI only for a release | what only a screen shows |
+| A device | `mix e2e` in `development/mob`; CI only for a release (a PR shows the job green with every step skipped) | what only a screen shows |
 
 **What the first two rows do not hold.** Both match the text of a command, not what it does: a script, an
 alias or `git -C <dir> push --force` passes, and an `Edit`

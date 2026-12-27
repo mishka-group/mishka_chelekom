@@ -26,6 +26,6 @@ Hex workload identity and staged publishing can't be read from here; they are ma
 | guarded_struct | 0.1.7 | yes | yes | none | nothing |
 | mishka_installer | 0.1.16 | yes | yes | none | nothing |
 | mishka_developer_tools | 0.1.10 | yes | yes | none | nothing |
-| mishka_chelekom | 0.0.11-alpha.4 | yes | yes | protected + ruleset `main` (review required); it matters only for the Release button (its version commit), not for a tag push | nothing |
+| mishka_chelekom | 0.0.11 (2026-12-27) | yes, `v*` tags only | yes | protected + ruleset `main` (review required); it matters only for the Release button (its version commit), not for a tag push | nothing |
 | kati | not on Hex | yes | after its first publish | none | the owner's first `mix hex.publish` by hand (Hex can't create a package from CI); then ready |
 | mishka_cms (host) | not a Hex package | — | n/a | none | its `v*` tag builds the demo image `ghcr.io/mishka-group/mishka_cms-demo`; no Hex steps |
