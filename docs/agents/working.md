@@ -13,6 +13,23 @@ Put each fix in the repo that owns the behaviour (the table of `AGENTS.md`). Not
 committed and say so, and the owner (or a session the owner allows) pushes it and opens the PR.
 When a fix needs another package's new release, that package is released first.
 
+## A change in another repo
+
+You work in repo A, and the task changes repo B: a folder in `__extensions/`, a sibling or a clone. B's own rules hold for everything that
+lands in B.
+
+1. **Before the first edit in B**, read B's `AGENTS.md` and the page its table names for the task. The session loaded the rules, hooks
+   and skills of the folder it started in, so B's are not in front of you until you open them.
+2. **B gets its own branch, commit and PR**, in the shapes of B's `docs/contracts.md`, with B's labels and milestones. The same holds for
+   an issue you open in B while you work in A.
+3. **B's records are written in B**: its `FRICTION.md`, `TODO.md`, `GLOSSARY.md`, ADRs, `CHANGELOG.md`, usage rules, guide and handoff say what
+   changed there. A's records say only what changed in A, with a link to B's PR.
+4. **B's gate runs in B**, and each repo's report names its own checks.
+5. **Where the two differ, B's rule wins for B's files.** When B is public, nothing private of A goes into its files, issues, commits or PRs.
+6. A repo B with no setup keeps its own `CONTRIBUTING` and the style of its code. Offer the setup; add it when the owner says so.
+
+Done when "Landing" of `docs/contracts.md` is gone through once for each repo you changed, and `git status` is clean in each.
+
 ## Skills
 
 `.claude/skills/` holds Mishka's skills (code design, CI, release, localize, verify), the Elixir skill and Matt

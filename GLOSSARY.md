@@ -16,3 +16,5 @@ One word for one thing.
 | Override | a project's module in the place of a component (`MishkaChelekom.Overrides`) |
 | CMS bundle | a whole set of components as one JSON file, which the CMS installs; also called a UI kit there |
 | Engine | a script in `priv/assets/js` that a hook drives |
+| Rehearsal | a run of `release.yml` with no version: every check of a release, and nothing published |
+| Native barrier | the wait of a device test until the app has drawn the newest screen |

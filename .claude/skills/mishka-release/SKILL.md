@@ -45,7 +45,23 @@ Walk the owner through these one at a time, one URL per step, waiting for "done"
 
 Org-wide pieces are done once (2026-11-14): GitHub App installed on all repos, org variable `MISHKA_CI_APP_CLIENT_ID`, org secret `MISHKA_CI_APP_PRIVATE_KEY` (public repos), no `HEX_API_KEY` anywhere. If a `HEX_API_KEY` secret ever appears, delete it — Hex would publish with the key instead of the identity.
 
-## 2. Release
+## 2. Rehearse the tag
+
+A green PR and a green `master` do not say the release passes. A custom job marked `release-only` in the repo's `release.yml` skips
+every step there and still ends green, within seconds. So before every tag:
+
+1. Run the release with no version, which publishes nothing: `gh workflow run release.yml --repo mishka-group/<repo> --ref master`.
+2. Open the log of each `release-only` job and find its test totals, or for a build job the file it built:
+   `gh api repos/mishka-group/<repo>/actions/jobs/<id>/logs | grep -iE 'result:|total|passed|failed'`. A job counts by what its log shows, never by its colour.
+3. When a job failed at random, find the cause, prove the fix on the branch, then get three rehearsals in a row with full totals
+   (`gh run rerun <run-id>`). One green run proves nothing about a random failure.
+
+Where the `release` environment takes only `v*` tags, the `publish` job of a rehearsal is refused with "not allowed to deploy to
+release" and the whole run ends red. That one is expected; every other job is green.
+
+Done when every job but `publish` is green on the exact commit the tag will name, with totals read from the logs.
+
+## 3. Release
 
 - **Version not in mix.exs yet:** Actions → Release → Run workflow → version (e.g. `0.0.5-alpha.19`). It bumps mix.exs and CHANGELOG, commits and pushes `v<version>`.
 - **mix.exs already holds the version:** the button works too; it tags master as it is. Pushing the tag by hand from an up-to-date master does the same:
@@ -56,7 +72,7 @@ Watch the run in the background (`gh run watch <id> --exit-status`), and tell th
 
 Done = Hex shows the version, the GitHub release has the ebin tarball, the hex `.tar` and `SHA256SUMS.txt`, and `notify` lists each dependent.
 
-## 3. After the release
+## 4. After the release
 
 `notify` sends `upstream-released` to every repo in `mishka-dependents.json`; each adds the bump to its one rolling PR `deps/mishka` ("deps: update Mishka packages", opened if none is open), so releases made one after the other are tested together. Check them with `gh pr list -R mishka-group/<dep> --head deps/mishka`. They never merge themselves; merge only on the owner's word, when green. Release tags stay the owner's.
 
@@ -72,3 +88,5 @@ When a release problem is solved, add one line here — symptom → cause → fi
 - The host's bump PR fails `record_labels_gettext_test` (`labels missing from …errors.pot`) → core's .pot already dropped labels that the Hex release of an extension still declares (core alpha.18 vs blog alpha.8) → release the extensions that core's change follows before bumping the host; the rolling `deps/mishka` PR now collects them on its own.
 - mishka_cms_core released twice in one cycle (0.0.5, then 0.0.6) → the host's `AsyncLocaleTest` found Phoenix's own `start_async` in core only after core was on Hex, and the host's master went red → rehearse on the host with every sibling on master before wave 1 (section 0, step 2).
 - A core PR went red four times, one lint step each (credence, ex_dna, dialyzer, gettext) → only tests had been run locally → run every lint step of `mix ci` before the push (section 0, step 3).
+- A release run failed on device tests that every PR had shown green → those jobs are `release-only` and had skipped every step → rehearse the tag and read the totals (section 2).
+- The same release was tagged four times, with a new device failure each time → a tag was pushed after one green run, or none, of a failure that comes at random → three rehearsals in a row before the tag (section 2).

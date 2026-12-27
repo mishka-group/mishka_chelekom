@@ -86,6 +86,27 @@ The files come with the dependency, once `mix deps.get` ran in the app; the same
 - A web page's hooks, CSS classes and `phx-` attributes do not exist in a native screen. (Mob can also show a LiveView in a
   `<WebView>`; our app does not.) What the two share is plain Elixir.
 
+## A device test that fails in CI
+
+An error CI shows and your own emulator shows once is the same error until the log says otherwise. "My computer is slow" is a guess: find
+what the app waited for.
+
+| What you see | Look at | What it was |
+|---|---|---|
+| tests that type time out | `adb shell dumpsys window \| grep mCurrentFocus`, and `ImeTracker` lines in logcat | another window has the focus, such as a "System UI isn't responding" dialog, so Android refuses the keyboard and what waits for it waits its whole timeout |
+| the app does not answer, in a different test each run | `Skipped N frames` in logcat (60 is a second) | a page held the main thread longer than one call waits; ask again within a bound |
+| a missing element, always the same one | the ids and data the page draws now | a renamed id that the test still names |
+
+- **Make your emulator like CI's** before you say it cannot be reproduced. One that reports a hardware keyboard raises no soft one:
+  `adb shell settings put secure show_ime_with_hard_keyboard 1`. CI hides system dialogs: `adb shell settings put global hide_error_dialogs 1`.
+- **Red first**: get the failure of CI, at the same line, on the code without the fix. Then the same steps with the fix.
+- Our own waits are `MobBridge.awaitNextFrame` (the app) and `sync/0` of `MishkaMob.Device` (the test). `mix e2e tooltip` after
+  `adb shell am force-stop com.example.mishka_mob` starts on a cold app.
+- **CI runs this suite only in a release.** On a PR the `android-e2e` jobs are green with every step skipped. After a change under
+  `development/mob`, `priv/mob` or `.github/scripts/android_e2e.sh`, rehearse on the branch:
+  [mishka-release](../../.claude/skills/mishka-release/SKILL.md), "Rehearse the tag".
+- When the cause is not clear, log what the wait is stuck on, for one run, and take the line out again.
+
 ## Prove it
 
 1. A unit test in `development/mob/test/mishka_mob/`: no device, for what a component or a screen answers (`Mob.ScreenCase` mounts a screen).
