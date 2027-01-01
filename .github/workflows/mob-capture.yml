@@ -1,0 +1,101 @@
+# MOB-CAPTURE BRANCH ONLY (never master): capture Mob showcase screenshots on
+# an emulator and push them to mob-capture-output-<shard>. This is the ONLY
+# thing this branch builds: no CMS bundles, no release APKs, no web/js, no
+# ebin/NIFs, no GitHub release, no Hex publish, no notify.
+#
+# Why not the Release workflow dry-run: its reusable CI declares
+# `permissions: contents: read`, so the custom android-e2e jobs could capture
+# but never push the output branch (run 53141253988: both shards failed in
+# the emulator step, no mob-capture-output branches). Here the job itself
+# holds contents: write, and the script pushes diagnostics even on failure.
+#
+# Push-triggered on this branch only, because a workflow_dispatch workflow
+# must live on the default branch to be dispatchable; a push to mob-capture
+# runs the file from the pushed commit. Output branches are named
+# mob-capture-output-*, so their pushes never retrigger this.
+name: Mob Capture
+
+on:
+  push:
+    branches: [mob-capture]
+  workflow_dispatch:
+
+concurrency:
+  group: mob-capture
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    name: android-e2e-${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Pin Elixir and OTP
+        run: |
+          touch .tool-versions
+          sed -i '/^erlang /d' .tool-versions; echo "erlang 29.1.2" >> .tool-versions
+          sed -i '/^elixir /d' .tool-versions; echo "elixir 1.20.5-otp-29" >> .tool-versions
+
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          version-file: .tool-versions
+          version-type: strict
+
+      # Root deps.get also restores the executable bit snapshot pushes drop
+      # from .github/scripts/*.sh (see mix.exs capture_deps_get).
+      - run: mix deps.get
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: current
+
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: 0.17.0
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - run: sdkmanager --install "ndk;27.2.12479018" "cmake;3.22.1"
+
+      # Only the Mob demo app: native build + debug APK + test compile.
+      - name: Build Mob demo app
+        run: bash .github/scripts/android_e2e_build.sh
+
+      - name: Free disk for the emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/.ghcup
+          df -h /
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 4096M
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash .github/scripts/android_e2e.sh ${{ matrix.shard }} 2
