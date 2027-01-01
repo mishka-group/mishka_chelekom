@@ -1,0 +1,38 @@
+Running ExUnit with seed: 904556, max_cases: 8
+Excluding tags: [:test]
+Including tags: [:device]
+
+capture close_button (action_icon) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture preview_card (preview_card) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture notification_preview (notification_preview) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture menubar (nav_link) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...capture tree (tree) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture pill (pill) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture slider (slider) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+capture sheet (sheet) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.......capture toolbar (toolbar) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+....capture number_formatter (json_input) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...capture page_header (page_header) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture marquee (theme_icon) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture theme_icon (theme_icon) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture meter (meter) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...capture segmented_control (segmented_control) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture toggle (toggle) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture scroller (preview_card) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture semi_circle_progress (semi_circle_progress) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture anchor (nav_link) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture switch (switch) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture spoiler (spoiler) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture otp_field (otp_field) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture tags_input (tags_input) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture fieldset (field) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture radio (radio) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture scroll_area (scroll_area) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+....capture rating (rating) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...
+Finished in 287.1 seconds (0.00s async, 287.1s sync)
+
+Result: 55 passed
+Wrote JUnit report to: /home/runner/work/mishka_chelekom/mishka_chelekom/capture-report/junit-1.xml
+
+device taps: 59 delivered, 1 dropped and repeated

@@ -1,0 +1,550 @@
+--------- beginning of main
+01-01 14:04:26.016  1538  6514 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+01-01 14:04:26.020  1538  1538 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:04:26.026  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:04:26.026  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:26.027  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+01-01 14:04:26.027  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:04:26.027  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+01-01 14:04:26.034  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:04:26.036  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+01-01 14:04:26.036  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+01-01 14:04:26.037  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:04:26.037  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:26.038  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:26.038  1538  1538 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+01-01 14:04:26.039  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:26.039  1538  1538 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:04:26.039  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:26.040  1538  1538 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:04:26.040  1538  1538 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+01-01 14:04:26.041  1538  1538 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+01-01 14:04:26.054  5650  5650 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:26.054  5650  5650 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:26.059  5650  5650 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+--------- beginning of system
+01-01 14:04:26.080   520   592 D CoreBackPreview: Window{3a842ea u0 com.example.mishka_mob/com.example.mishka_mob.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@57ab417, mPriority=0, mIsAnimationCallback=false}
+01-01 14:04:26.130  4991  4991 W FrameTracker: Missed App frame:UNKNOWN: 88, 28213, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.example.mishka_mob>
+01-01 14:04:26.130  4991  4991 W FrameTracker: Missed SF frame:UNKNOWN: 88, 28213, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@com.example.mishka_mob>
+01-01 14:04:26.131  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:26.146  1538  2053 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+01-01 14:04:26.151  5650  5650 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:26.151  5650  5650 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:26.153  5650  5650 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:26.156  4991  4991 D InsetsController: show(ime(), fromIme=true)
+01-01 14:04:26.188  4991  4991 I ImeTracker: com.example.mishka_mob:660da95c: onShown
+01-01 14:04:26.233  1538  1538 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:04:26.352   838   911 D EGL_emulation: app_time_stats: avg=2563.27ms min=2563.27ms max=2563.27ms count=1
+01-01 14:04:26.926   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:27.010  4991  5035 D EGL_emulation: app_time_stats: avg=165.51ms min=29.44ms max=500.64ms count=6
+01-01 14:04:27.357  7107  7107 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:27.358  7107  7107 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+--------- beginning of kernel
+01-01 14:04:27.565     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:27.369   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:27.369  7107  7108 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:27.610   520   592 I ImeTracker: com.example.mishka_mob:9250d3f6: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+01-01 14:04:27.645  4991  4991 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+01-01 14:04:27.666   520   592 I ImeTracker: com.example.mishka_mob:2e7122a1: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+01-01 14:04:27.699  4991  4991 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+01-01 14:04:27.717  4991  4991 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+01-01 14:04:27.752  4991  4991 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+01-01 14:04:27.766  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=1 initialSelEnd=1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=240]}, true)
+01-01 14:04:27.766  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:04:27.768  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:04:27.768  1538  1538 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+01-01 14:04:27.768  1538  1538 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812266014, IME_SESSION=1798812266013, INPUT_SESSION=1798812265984, INPUT_VIEW_SESSION=1798812265991}], ending it now.
+01-01 14:04:27.768  1538  1538 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812266014, IME_SESSION=1798812266013, INPUT_SESSION=1798812265984, INPUT_VIEW_SESSION=1798812265991}], ending it now.
+01-01 14:04:27.769  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=1 initialSelEnd=1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}]}, true)
+01-01 14:04:27.770  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:04:27.770  1538  1603 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.772  1538  1538 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+01-01 14:04:27.773  4991  4991 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+01-01 14:04:27.774  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+01-01 14:04:27.774  1538  1538 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:04:27.775  1538  1538 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:04:27.775  1538  1538 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+01-01 14:04:27.775  1538  1538 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+01-01 14:04:27.775  1538  1538 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+01-01 14:04:27.775  1538  1538 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=1 initialSelEnd=1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+01-01 14:04:27.778  1538  1603 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+01-01 14:04:27.778  1538  1603 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+01-01 14:04:27.779  1538  1538 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+01-01 14:04:27.779  1538  1538 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+01-01 14:04:27.779  1538  1538 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+01-01 14:04:27.780  1538  6514 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+01-01 14:04:27.780  1538  1538 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+01-01 14:04:27.780  1538  6514 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+01-01 14:04:27.784  4991  4991 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+01-01 14:04:27.785  1538  1538 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:04:27.786  4991  4991 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+01-01 14:04:27.788  4991  4991 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+01-01 14:04:27.790  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:04:27.791  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.791  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+01-01 14:04:27.791  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:04:27.791  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+01-01 14:04:27.791  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:04:27.791  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+01-01 14:04:27.791  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+01-01 14:04:27.792  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:04:27.792  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.793  4991  4991 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+01-01 14:04:27.794  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.794  1538  1538 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+01-01 14:04:27.794  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:27.794  1538  1538 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:04:27.795  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:27.796  1538  1538 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:04:27.796  1538  1538 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+01-01 14:04:27.798  1538  1538 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+01-01 14:04:27.803  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=240]}, true)
+01-01 14:04:27.803  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:04:27.804  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:04:27.804  1538  1538 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+01-01 14:04:27.804  1538  1538 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812267775, IME_SESSION=1798812267775, INPUT_SESSION=1798812267769, INPUT_VIEW_SESSION=1798812267769}], ending it now.
+01-01 14:04:27.804  1538  1538 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812267775, IME_SESSION=1798812267775, INPUT_SESSION=1798812267769, INPUT_VIEW_SESSION=1798812267769}], ending it now.
+01-01 14:04:27.805  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}]}, true)
+01-01 14:04:27.807  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:04:27.807  1538  1538 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+01-01 14:04:27.810  1538  1603 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.812  4991  4991 D InsetsController: show(ime(), fromIme=true)
+01-01 14:04:27.813  4991  4991 I ImeTracker: com.example.mishka_mob:9250d3f6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 14:04:27.818  5650  5650 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.818  5650  5650 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.819  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+01-01 14:04:27.820  1538  1538 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:04:27.820  1538  1538 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:04:27.820  1538  1538 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+01-01 14:04:27.821  1538  1538 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+01-01 14:04:27.821  1538  1538 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+01-01 14:04:27.821  1538  1538 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+01-01 14:04:27.822  1538  1538 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+01-01 14:04:27.822  1538  1538 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+01-01 14:04:27.822  1538  1538 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+01-01 14:04:27.822  1538  1538 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+01-01 14:04:27.824  5650  5650 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.826  1538  1538 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:04:27.826  1538  6514 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+01-01 14:04:27.826  1538  6514 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+01-01 14:04:27.829  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:04:27.829  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.830  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+01-01 14:04:27.830  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:04:27.830  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+01-01 14:04:27.830  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:04:27.830  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+01-01 14:04:27.830  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+01-01 14:04:27.831  1538  1538 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:04:27.832  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.832  1538  1538 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:04:27.832  1538  1538 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+01-01 14:04:27.833  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:27.833  1538  1538 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:04:27.833  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:27.841  1538  1538 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:04:27.841  1538  1538 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+01-01 14:04:27.842  1538  1538 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+01-01 14:04:27.859  5650  5650 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.859  5650  5650 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.860  5650  5650 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.862  1538  1538 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 28<32, inputStateId=19, lastInputStateId=22
+01-01 14:04:27.862  1538  1603 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+01-01 14:04:27.863  1538  1603 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+01-01 14:04:27.866  1538  1538 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 30<32, inputStateId=21, lastInputStateId=22
+01-01 14:04:27.866  1538  1538 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:04:27.868  1538  2053 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+01-01 14:04:27.907  4991  4991 D InsetsController: show(ime(), fromIme=true)
+01-01 14:04:27.908  4991  4991 I ImeTracker: com.example.mishka_mob:2e7122a1: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 14:04:27.920  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+01-01 14:04:27.920  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:04:27.938   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:27.938  1538  2053 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+01-01 14:04:27.940  5650  5650 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.940  5650  5650 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.942  5650  5650 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.948  5650  5650 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.948  5650  5650 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:27.950  5650  5650 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:04:28.026  1538  1538 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:04:28.227  4991  5035 D EGL_emulation: app_time_stats: avg=149.95ms min=28.69ms max=488.51ms count=8
+01-01 14:04:28.517  7111  7111 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:28.518  7111  7111 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:28.727     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:28.530   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:28.530  7111  7112 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:28.702  4991  4991 I ImeTracker: com.example.mishka_mob:45967f9f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 14:04:28.703  4991  4991 I ImeTracker: com.example.mishka_mob:ef5b82ec: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 14:04:28.707   520   592 W ProcessStats: Tracking association SourceState{663b8b7 com.google.android.googlequicksearchbox:search/10132 Service #13826} whose proc state 8 is better than process ProcessState{bf46c18 com.google.android.gms/10129 pkg=com.google.android.gms} proc state 14 (194 skipped)
+01-01 14:04:28.708  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241 
+01-01 14:04:28.709  1538  1538 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:04:28.711  1538  1538 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+01-01 14:04:28.712  1538  1538 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:04:28.712  1538  1538 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+01-01 14:04:28.712  1538  1538 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+01-01 14:04:28.714  1538  1603 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+01-01 14:04:28.739  4991  4991 I ImeTracker: com.example.mishka_mob:ef5b82ec: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 14:04:28.744  4991  4991 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@107823629 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@12ba593
+01-01 14:04:28.744   520   592 D CoreBackPreview: Window{3a842ea u0 com.example.mishka_mob/com.example.mishka_mob.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4b2d9ff, mPriority=0, mIsAnimationCallback=false}
+01-01 14:04:28.756  4991  4991 I ImeTracker: com.example.mishka_mob:e4395552: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 14:04:28.756   520   793 I ImeTracker: com.example.mishka_mob:e4395552: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 14:04:28.757  4991  4991 I ImeTracker: com.example.mishka_mob:45967f9f: onHidden
+01-01 14:04:28.835  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=240]}, true)
+01-01 14:04:28.835  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:04:28.836  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:04:28.836  1538  1538 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+01-01 14:04:28.854   838   911 D EGL_emulation: app_time_stats: avg=2501.99ms min=2501.99ms max=2501.99ms count=1
+01-01 14:04:28.976  4991  5001 I mple.mishka_mob: Background concurrent copying GC freed 459098(13MB) AllocSpace objects, 22(1064KB) LOS objects, 49% free, 15MB/30MB, paused 39us,190us total 142.067ms
+01-01 14:04:28.990  4991  5003 W System  : A resource failed to call release. 
+01-01 14:04:29.435  4991  5035 D EGL_emulation: app_time_stats: avg=200.37ms min=29.90ms max=532.94ms count=6
+01-01 14:04:29.753  7117  7117 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:29.753  7117  7117 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:29.764   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:29.764  7117  7118 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:29.961     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:30.001   520   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+01-01 14:04:30.002   520   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+01-01 14:04:30.002   520   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+01-01 14:04:30.002   520   539 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+01-01 14:04:30.478  4991  5035 D EGL_emulation: app_time_stats: avg=167.04ms min=22.32ms max=503.89ms count=6
+01-01 14:04:30.955   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:31.293  7122  7122 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:31.294  7122  7122 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:31.304   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:31.304  7122  7123 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:31.501     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:31.638  4991  5035 D EGL_emulation: app_time_stats: avg=386.79ms min=217.22ms max=487.67ms count=3
+01-01 14:04:32.515   520  2146 D OomAdjuster: Not killing cached processes
+01-01 14:04:32.539   520  2146 D ActivityManager: sync unfroze 1618 com.google.process.gservices for 7
+01-01 14:04:32.544   335   335 I netd    : tetherGetStats() -> {[]} <0.63ms>
+01-01 14:04:32.546   335   335 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
+01-01 14:04:32.547   335   335 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.43ms>
+01-01 14:04:32.547   335   335 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.30ms>
+01-01 14:04:32.614  7132  7132 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:32.614  7132  7132 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:32.628   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:32.628  7132  7133 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:32.825     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:32.825  4991  5035 D EGL_emulation: app_time_stats: avg=395.68ms min=280.86ms max=514.89ms count=3
+01-01 14:04:33.675  7136  7136 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:33.676  7136  7136 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:33.688   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:33.689  7136  7137 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:33.885     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:33.870  4991  5035 D EGL_emulation: app_time_stats: avg=348.15ms min=108.11ms max=499.91ms count=3
+01-01 14:04:33.961   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:34.735  7140  7140 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:34.735  7140  7140 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:34.948     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:34.750   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:34.750  7140  7141 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:34.920  4991  5035 D EGL_emulation: app_time_stats: avg=350.09ms min=45.00ms max=514.79ms count=3
+01-01 14:04:34.964   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:35.283  4991  4991 I ImeTracker: com.example.mishka_mob:47fc76ce: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 14:04:35.283  4991  4991 I ImeTracker: com.example.mishka_mob:47fc76ce: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 14:04:35.287  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=0 fieldName=null extras=null}, true)
+01-01 14:04:35.287  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:04:35.288  1538  1538 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:04:35.296  1538  1538 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+01-01 14:04:36.236  7144  7144 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:36.237  7144  7144 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:36.261   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:36.261  7144  7145 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:36.459     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:36.437  4991  4991 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.example.mishka_mob>
+01-01 14:04:36.455  4991  5035 D EGL_emulation: app_time_stats: avg=383.72ms min=39.98ms max=1138.26ms count=4
+01-01 14:04:37.306  7149  7149 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:37.307  7149  7149 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:37.319   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:37.319  7149  7150 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:37.514     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:37.506  4991  5035 D EGL_emulation: app_time_stats: avg=1050.72ms min=1050.72ms max=1050.72ms count=1
+01-01 14:04:38.359  7153  7153 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:38.360  7153  7153 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:38.572     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:38.374   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:38.374  7153  7154 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:38.572  4991  5035 D EGL_emulation: app_time_stats: avg=1065.70ms min=1065.70ms max=1065.70ms count=1
+01-01 14:04:38.727  1538  1603 I ProtoXDBBufferWrapper: ProtoXDBBufferWrapper.flushToStorage():153 Flushed 28 data item(s) to storage.
+01-01 14:04:39.108  4991  4991 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.example.mishka_mob>
+01-01 14:04:39.381  7157  7157 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:39.382  7157  7157 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:39.393   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:39.394  7157  7158 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:39.591     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:39.538   520  2147 D OomAdjuster: Not killing cached processes
+01-01 14:04:39.540   520  2147 W ProcessStats: Tracking association SourceState{663b8b7 com.google.android.googlequicksearchbox:search/10132 Service #13845} whose proc state 8 is better than process ProcessState{bf46c18 com.google.android.gms/10129 pkg=com.google.android.gms} proc state 14 (29 skipped)
+01-01 14:04:39.586  4991  5035 D EGL_emulation: app_time_stats: avg=1013.68ms min=1013.68ms max=1013.68ms count=1
+01-01 14:04:40.433  7161  7161 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:40.433  7161  7161 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:40.644     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:40.446   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:40.446  7161  7162 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:40.796  4991  5035 D EGL_emulation: app_time_stats: avg=1209.33ms min=1209.33ms max=1209.33ms count=1
+01-01 14:04:40.947   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:41.762  7165  7165 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:41.762  7165  7165 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:41.773   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:41.773  7165  7166 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:41.971     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:41.977   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:42.697  7169  7169 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:42.698  7169  7169 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:42.710   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:42.710  7169  7170 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:42.909     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:42.940  4991  5035 D EGL_emulation: app_time_stats: avg=714.67ms min=39.65ms max=2054.13ms count=3
+01-01 14:04:42.984   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:43.427  2862  2862 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+01-01 14:04:43.427  2862  2862 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+01-01 14:04:43.428  2862  2947 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=73212ac4-93cb-43c0-9f5a-06ca284ad283, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+01-01 14:04:43.441  2862  2972 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+01-01 14:04:43.441  2862  2972 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+01-01 14:04:43.844  7174  7174 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:43.845  7174  7174 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:43.857   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:43.858  7174  7175 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:44.054     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:43.936   335  7177 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10129 0}
+01-01 14:04:43.937   335  7178 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+01-01 14:04:43.937   335  7178 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e17da822a10
+01-01 14:04:43.938   335  7178 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+01-01 14:04:43.939   335  7179 I resolv  : res_nmkquery: (QUERY, IN, A)
+01-01 14:04:43.939   335  7179 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e181a814b10
+01-01 14:04:43.939   335  7179 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+01-01 14:04:43.985   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:44.102  4991  5035 D EGL_emulation: app_time_stats: avg=224.68ms min=21.60ms max=999.31ms count=5
+01-01 14:04:44.231  2862  2862 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+01-01 14:04:44.243  5592  5674 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 341 [CONTEXT service_id=218 ]
+01-01 14:04:44.244  5592  5674 V NFC     : this device does not have NFC support
+01-01 14:04:44.244  5592  5674 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+01-01 14:04:44.244  5592  5674 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.244  5592  5674 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 14:04:44.246  5592  6860 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 8 uptime_millis: 8 exec_start_elapsed_seconds: 341 [CONTEXT service_id=218 ]
+01-01 14:04:44.261  2862  2944 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=14648b75-837c-404b-bb53-6dc577599c4f, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+01-01 14:04:44.266  5592  5674 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 341 [CONTEXT service_id=218 ]
+01-01 14:04:44.271   520  2146 D ActivityManager: sync unfroze 3431 com.google.android.gms.unstable for 6
+01-01 14:04:44.290  3431  3431 W binder:3431_C: type=1400 audit(0.0:76): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+01-01 14:04:44.296  3431  7181 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-01 14:04:44.296  3431  7181 W libc    : Access denied finding property "service.adb.tls.port"
+01-01 14:04:44.294  3431  3431 W binder:3431_C: type=1400 audit(0.0:77): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+01-01 14:04:44.301   335  7183 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10129 0}
+01-01 14:04:44.302  3431  7181 D TrafficStats: tagSocket(113) with statsTag=0x1809, statsUid=-1
+01-01 14:04:44.311  5592  6017 W GmsUrlRequestImpl: Content-Type header is overwritten.
+01-01 14:04:44.312   335  7184 I resolv  : GetAddrInfoHandler::run: {101 786533 101 983141 10129 0}
+01-01 14:04:44.312   335  7186 I resolv  : res_nmkquery: (QUERY, IN, A)
+01-01 14:04:44.313   335  7185 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+01-01 14:04:44.313   335  7185 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7e17da8239d0
+01-01 14:04:44.313   335  7185 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+01-01 14:04:44.338   335  7186 I resolv  : res_nsend: used send_dg 168 terrno: 0
+01-01 14:04:44.338   335  7186 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+01-01 14:04:44.339  5592  5884 D TrafficStats: tagSocket(190) with statsTag=0x401, statsUid=10129
+01-01 14:04:44.389  5592  6017 W GLSUser : [AppCertManager] Exception while requesting key: 
+01-01 14:04:44.389  5592  6017 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+01-01 14:04:44.389  5592  6017 W GLSUser : Caused by: avvw: Parse Proto Exception.
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	... 6 more
+01-01 14:04:44.389  5592  6017 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+01-01 14:04:44.389  5592  6017 W GLSUser : 	... 9 more
+01-01 14:04:44.392  5592  5674 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 132 uptime_millis: 132 exec_start_elapsed_seconds: 341 [CONTEXT service_id=218 ]
+01-01 14:04:44.893   520   537 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+01-01 14:04:44.894   520  7187 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+01-01 14:04:45.032  7190  7190 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:45.032  7190  7190 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:45.236     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:45.041   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:45.042  7190  7191 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:45.270  4991  5035 D EGL_emulation: app_time_stats: avg=290.62ms min=22.00ms max=1052.00ms count=4
+01-01 14:04:45.986   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:46.186  7195  7195 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:46.186  7195  7195 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:46.200   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:46.200  7195  7196 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:46.397     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:46.504  4991  5035 D EGL_emulation: app_time_stats: avg=243.97ms min=28.46ms max=1091.95ms count=5
+01-01 14:04:46.989   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:47.481  7199  7199 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:47.481  7199  7199 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:47.495   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:47.495  7199  7200 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:47.693     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:47.992   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:48.410  7203  7203 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:48.410  7203  7203 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:48.422   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:48.618     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:48.423  7203  7204 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:48.605  4991  5035 D EGL_emulation: app_time_stats: avg=2100.96ms min=2100.96ms max=2100.96ms count=1
+01-01 14:04:48.713  1538  1603 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdownVoiceInternal():95 shutdownVoiceInternal()
+01-01 14:04:49.282   520   592 D OomAdjuster: Not killing cached processes
+01-01 14:04:49.438  7207  7207 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:49.439  7207  7207 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:49.448   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:49.448  7207  7208 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:49.645     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:49.632  4991  5035 D EGL_emulation: app_time_stats: avg=1026.94ms min=1026.94ms max=1026.94ms count=1
+01-01 14:04:50.500  7212  7212 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:50.500  7212  7212 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:50.513   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:50.513  7212  7213 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:50.710     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:50.897  4991  5035 D EGL_emulation: app_time_stats: avg=1264.62ms min=1264.62ms max=1264.62ms count=1
+01-01 14:04:50.958  2862  2862 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+01-01 14:04:50.982   838   911 D EGL_emulation: app_time_stats: avg=50940.84ms min=50940.84ms max=50940.84ms count=1
+01-01 14:04:50.983   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:50.995   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:51.868  7216  7216 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:51.868  7216  7216 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:51.881   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:51.881  7216  7217 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:52.079     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:51.986   520  2146 W ProcessStats: Tracking association SourceState{663b8b7 com.google.android.googlequicksearchbox:search/10132 Service #13883} whose proc state 8 is better than process ProcessState{bf46c18 com.google.android.gms/10129 pkg=com.google.android.gms} proc state 14 (89 skipped)
+01-01 14:04:51.999   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:52.084  4991  5035 D EGL_emulation: app_time_stats: avg=392.37ms min=23.71ms max=1121.22ms count=3
+01-01 14:04:53.002   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:53.113  4991  5035 D EGL_emulation: app_time_stats: avg=35.16ms min=20.16ms max=51.04ms count=26
+01-01 14:04:54.001   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:54.136  7220  7220 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:54.136  7220  7220 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:54.149   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:54.149  7220  7221 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:54.347     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:54.352  4991  5035 D EGL_emulation: app_time_stats: avg=1235.42ms min=1235.42ms max=1235.42ms count=1
+01-01 14:04:56.076  7224  7224 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:56.077  7224  7224 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:56.089   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:56.089  7224  7225 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:56.285     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:57.640  7228  7228 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:04:57.641  7228  7228 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:04:57.851     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:04:57.654   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:04:57.654  7228  7229 I Gralloc4: mapper 4.x is not supported
+01-01 14:04:57.853  4991  5035 D EGL_emulation: app_time_stats: avg=189.77ms min=19.82ms max=2817.35ms count=18
+01-01 14:04:57.919   520  2146 D WifiNl80211Manager: Scan result ready event
+01-01 14:04:57.919   520  2146 D WifiNative: Scan result ready event
+01-01 14:04:58.878  4991  5035 D EGL_emulation: app_time_stats: avg=33.84ms min=21.16ms max=53.07ms count=27
+01-01 14:04:59.040   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:04:59.325   520  2146 D OomAdjuster: Not killing cached processes
+01-01 14:04:59.350   520   612 D ActivityManager: freezing 3431 com.google.android.gms.unstable
+01-01 14:05:00.024  1616  1896 I AiAiEcho: Predicting[0]: 
+01-01 14:05:00.024  1616  1896 I AiAiEcho: EchoTargets: 
+01-01 14:05:00.024  1616  1896 I AiAiEcho: Filtered by AiAi flag check: 
+01-01 14:05:00.025  1616  1896 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+01-01 14:05:00.026   838   911 D EGL_emulation: app_time_stats: avg=9043.18ms min=9043.18ms max=9043.18ms count=1
+01-01 14:05:00.026  1616  1896 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+01-01 14:05:00.035   838   838 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-01 14:05:00.045   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:05:00.103  7232  7232 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:00.104  7232  7232 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:00.117   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:00.118  7232  7233 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:00.315     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:00.303  4991  5035 D EGL_emulation: app_time_stats: avg=232.88ms min=17.65ms max=1224.85ms count=6
+01-01 14:05:00.947   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:05:01.178  7236  7236 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:01.178  7236  7236 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:01.193   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:01.193  7236  7237 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:01.389     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:01.381  4991  5035 D EGL_emulation: app_time_stats: avg=1078.18ms min=1078.18ms max=1078.18ms count=1
+01-01 14:05:02.209  7240  7240 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:02.210  7240  7240 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:02.419     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:02.222   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:02.222  7240  7241 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:02.588  4991  5035 D EGL_emulation: app_time_stats: avg=1206.63ms min=1206.63ms max=1206.63ms count=1
+01-01 14:05:03.519  7244  7244 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:03.520  7244  7244 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:03.534   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:03.534  7244  7245 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:03.732     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:04.453  7248  7248 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:04.453  7248  7248 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:04.467   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:04.468  7248  7249 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:04.666     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:04.790  4991  5035 D EGL_emulation: app_time_stats: avg=731.18ms min=26.10ms max=2136.83ms count=3
+01-01 14:05:05.755  7252  7252 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:05.755  7252  7252 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:05.769   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:05.769  7252  7253 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:05.964     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:06.086  4991  5035 D EGL_emulation: app_time_stats: avg=1295.68ms min=1295.68ms max=1295.68ms count=1
+01-01 14:05:07.058  7256  7256 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:07.058  7256  7256 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:07.072   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:07.072  7256  7257 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:07.267     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:07.304  4991  5035 D EGL_emulation: app_time_stats: avg=1216.90ms min=1216.90ms max=1216.90ms count=1
+01-01 14:05:08.279  7261  7261 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:08.279  7261  7261 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:08.292   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:08.293  7261  7262 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:08.490     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:08.521  4991  5035 D EGL_emulation: app_time_stats: avg=201.78ms min=22.58ms max=1019.67ms count=6
+01-01 14:05:09.475  7266  7266 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:09.475  7266  7266 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:09.486   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:09.683     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:09.487  7266  7267 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:10.610  7270  7270 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:10.610  7270  7270 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:10.624   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:10.624  7270  7271 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:10.821     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:10.804  4991  5035 D EGL_emulation: app_time_stats: avg=375.77ms min=22.33ms max=2084.50ms count=6
+01-01 14:05:10.947   838   838 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:05:11.670  7274  7274 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:11.670  7274  7274 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:11.684   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:11.685  7274  7275 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:11.881     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:11.867  4991  5035 D EGL_emulation: app_time_stats: avg=1062.65ms min=1062.65ms max=1062.65ms count=1
+01-01 14:05:11.898   520  2147 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=369312 mSleepTimeMs=0 mIdleTimeMs=369270 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+01-01 14:05:11.899   520  2147 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+01-01 14:05:11.915   335   335 I netd    : tetherGetStats() -> {[]} <0.72ms>
+01-01 14:05:12.571     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+01-01 14:05:12.733  7278  7278 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:12.733  7278  7278 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:12.746   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:12.940     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:12.746  7278  7279 I Gralloc4: mapper 4.x is not supported

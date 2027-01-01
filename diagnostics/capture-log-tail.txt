@@ -1,0 +1,395 @@
+shard=2/2 MOB_CAPTURE_DIR=/home/runner/work/mishka_chelekom/mishka_chelekom/captures ANDROID_SERIAL=emulator-5554
+run=53145525357 sha=71600b36dc51b856e5bd1a104b75e9c064341c90 ref=refs/heads/mob-capture
+List of devices attached
+emulator-5554	device
+
+
+emulator-5554
+  native    installing the APK (the app is not installed)
+
+Fetching dependencies...
+Resolving Hex dependencies...
+Resolution completed in 0.1s
+Unchanged:
+  mint 1.12.1 VULNERABLE!
+    EEF-CVE-2026-155482 (MEDIUM)
+    aka: CVE-2026-155482, GHSA-342q-p7p7-qqcm
+    Unbounded content-length values cost CPU on every HTTP/1 body fragment and HTTP/2 response
+    https://osv.dev/vulnerability/EEF-CVE-2026-155482
+Found packages with security advisories, see above for details
+
+[36mDeploying to devices...[0m
+
+  ✓ runtime plugin manifest (3 screens, 0 lifecycle, 0 settings, 0 handlers)
+[33m  ⚠  plugin host requirements — manual steps the build can NOT do for you:
+      [mob_camera] Photo/video capture saves through a FileProvider: AndroidManifest.xml must declare <provider android:name="androidx.core.content.FileProvider" ...> with res/xml/file_provider_paths.xml (mob_new-generated apps include it; hand-rolled hosts must add it or capture returns cancelled).[0m
+  Building Android APK...
+  [33m⚠  android/app/src/main/java/com/example/mishka_mob/MainActivity.kt, android/app/src/main/jni/beam_jni.c: app-owned MainActivity.kt / beam_jni.c predate the Android lifecycle hooks, so Mob.Device :app events (did_become_active, did_enter_background, ...) never arrive and Mob.Device.foreground?/0 is always true.[0m
+     Port the hooks from a freshly generated app (mix mob.new, mob_new 0.6.2+):
+       1. android/app/src/main/jni/beam_jni.c — add, next to nativeNotifyOrientation:
+            JNIEXPORT void JNICALL
+            Java_<pkg>_MainActivity_nativeNotifyAppLifecycle(JNIEnv* env, jobject thiz, jstring event) {
+                if (!event) return;
+                const char* utf8 = (*env)->GetStringUTFChars(env, event, NULL);
+                if (utf8) {
+                    mob_send_app_lifecycle(utf8);
+                    (*env)->ReleaseStringUTFChars(env, event, utf8);
+                }
+            }
+       2. MainActivity.kt — add `external fun nativeNotifyAppLifecycle(event: String)`,
+          companion flags `private var backgrounded = false` and
+          `private var recreating = false`, a `notifyAppLifecycle(event)` wrapper that
+          catches Throwable, and:
+            onStart:   if (backgrounded) { backgrounded = false; notifyAppLifecycle("will_enter_foreground") }
+            onResume:  if (recreating) recreating = false else notifyAppLifecycle("did_become_active")
+            onPause:   if (isChangingConfigurations) recreating = true else notifyAppLifecycle("will_resign_active")
+            onStop:    if (!isChangingConfigurations) { backgrounded = true; notifyAppLifecycle("did_enter_background") }
+            onDestroy: if (isFinishing) notifyAppLifecycle("will_terminate")
+       3. mix mob.deploy --native
+     See mob's CHANGELOG (0.9.6, "Mob.Device :app lifecycle events on Android").
+  Compiling Android C objects via zig build (per-ABI)...
+  Running Gradle assembleDebug...
+  (first build may take a few minutes while CMake compiles native code)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+WARNING: We recommend using a newer Android Gradle plugin to use compileSdk = 35
+
+This Android Gradle plugin (8.2.0) was tested up to compileSdk = 34.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compileSdk = 35.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compileSdk = 35 is available.
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=35
+to this project's gradle.properties.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:dexBuilderDebug UP-TO-DATE
+> Task :app:mergeProjectDexDebug UP-TO-DATE
+
+> Task :app:configureCMakeDebug[arm64-v8a]
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"abis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"abis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"translatedAbis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"translatedAbis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+
+> Task :app:buildCMakeDebug[arm64-v8a]
+> Task :app:configureCMakeDebug[armeabi-v7a]
+> Task :app:buildCMakeDebug[armeabi-v7a]
+> Task :app:configureCMakeDebug[x86_64]
+> Task :app:buildCMakeDebug[x86_64]
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug UP-TO-DATE
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDebug UP-TO-DATE
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798811995481.json
+
+BUILD SUCCESSFUL in 15s
+40 actionable tasks: 7 executed, 33 up-to-date
+  Installing APK on emulator-5554...
+  Pushing OTP release to device(s)...
+  [32m✓ Android native build complete[0m
+  Pushing 557 BEAM file(s) to 1 device(s)...
+  sdk_gphone64_x86_64  →  pushing... [32m✓[0m
+
+[32mDeployed to 1 device(s)[0m
+Apps restarted. Run [36mmix mob.connect[0m to open IEx.
+  node      mishka_mob_android_emulator_5554@127.0.0.1
+  modules   0 of 192 loaded (the rest already match)
+
+running the suite
+Running ExUnit with seed: 904556, max_cases: 8
+Excluding tags: [:test]
+Including tags: [:device]
+
+capture close_button (action_icon) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture preview_card (preview_card) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture notification_preview (notification_preview) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture menubar (nav_link) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...capture tree (tree) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture pill (pill) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture slider (slider) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+capture sheet (sheet) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.......capture toolbar (toolbar) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+....capture number_formatter (json_input) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...capture page_header (page_header) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture marquee (theme_icon) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture theme_icon (theme_icon) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture meter (meter) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...capture segmented_control (segmented_control) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture toggle (toggle) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture scroller (preview_card) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture semi_circle_progress (semi_circle_progress) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture anchor (nav_link) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture switch (switch) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture spoiler (spoiler) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture otp_field (otp_field) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture tags_input (tags_input) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture fieldset (field) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+.capture radio (radio) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+..capture scroll_area (scroll_area) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+....capture rating (rating) -> /home/runner/work/mishka_chelekom/mishka_chelekom/captures
+...
+Finished in 287.1 seconds (0.00s async, 287.1s sync)
+
+Result: 55 passed
+Wrote JUnit report to: /home/runner/work/mishka_chelekom/mishka_chelekom/capture-report/junit-1.xml
+
+device taps: 59 delivered, 1 dropped and repeated
+
+──────────────────────── e2e summary ────────────────────────
+  emulator-5554    all   55 tests, 0 failures in 4m47s
+  total            55 tests, 0 failures, 4m48s wall
+captured 209 PNGs (mix e2e exit 0)
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/anchor/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/anchor/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/anchor/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/anchor/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/anchor/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/close_button/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/close_button/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/close_button/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/close_button/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/close_button/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/fieldset/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/fieldset/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/fieldset/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/fieldset/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/fieldset/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/marquee/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/marquee/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/marquee/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/marquee/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/marquee/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/menubar/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/menubar/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/menubar/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/menubar/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/menubar/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/meter/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/notification_preview/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/notification_preview/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/notification_preview/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/notification_preview/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/notification_preview/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/notification_preview/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/notification_preview/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/number_formatter/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/number_formatter/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/number_formatter/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/number_formatter/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/number_formatter/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/otp_field/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/page_header/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/page_header/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/page_header/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/page_header/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/page_header/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/page_header/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/page_header/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/pill/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/preview_card/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/radio/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/rating/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroll_area/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroll_area/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroll_area/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroll_area/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroll_area/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroll_area/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroll_area/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroller/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroller/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroller/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroller/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroller/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/scroller/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/segmented_control/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/semi_circle_progress/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/sheet/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/sheet/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/sheet/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/sheet/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/sheet/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/sheet/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/sheet/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/slider/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/spoiler/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/switch/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tags_input/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/theme_icon/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toggle/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/08-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/09-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/toolbar/91-scroll-bottom.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/01-open.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/02-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/03-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/04-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/05-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/06-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/07-step.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/90-scroll-1.png
+/home/runner/work/mishka_chelekom/mishka_chelekom/captures/tree/91-scroll-bottom.png
+--- captures/failures.log ---
+toolbar: tap: 
+
+tap tb-kinds-find reached no handler (touch result :ok). No receipt followed it, so the event never arrived: a stale handle, a touch that landed on nothing clickable, or a text field with no on_focus (focus/1 touches those). Last receipts: {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:tb_kinds_act, :bold}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#tb_italic@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:pill_pick, :swift}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:pill_pick, :elixir}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#token_reset@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:token_drop, :item_0}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:token_drop, :item_3}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:t4_arrived, "assets"}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:t4_fetch, "assets"}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:t3_range, "fen"}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:t3_pick, "ada"}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:t2_check, "lib"}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:t1_pick, "lib/mishka_mob/app.ex"}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:t1_open, "lib/mishka_mob"}@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#pc_dismiss@1>}; {:tap, #Mob.Event.Address<MishkaMob.Showcase.ComponentScreen→button#{:pc_follow, "pc-elixir"}@1>}
+
