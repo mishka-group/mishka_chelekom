@@ -1,32 +1,29 @@
 #!/usr/bin/env bash
-# One shard of the device suite (development/mob/test/device) on the booted emulator. `mix e2e`
-# installs the APK, attaches to the app over adb and runs `mix test --only device` for its
-# partition. On a failure the crash context from logcat is printed before the job fails.
-#
-# On a busy emulator System UI can stop responding, and the dialog that says so takes the focus
-# from the app: no keyboard rises while it is up. The system is told not to show such dialogs,
-# and the window in focus is printed on a failure.
+# MOB-CAPTURE BRANCH ONLY (never master): instead of the device suite, this
+# shard captures showcase screenshots for the component videos
+# (test/device/capture_test.exs via android_capture.sh) and pushes the PNGs
+# to the throwaway mob-capture-output-<shard> branch for plain git download.
+# It runs through the existing Release workflow dry-run (empty version) on
+# this branch, whose token may write contents; it publishes nothing.
 set -uo pipefail
 shard="${1:?usage: android_e2e.sh <shard> [shards]}"
 shards="${2:-2}"
-report="${GITHUB_WORKSPACE:-$PWD}/e2e-report"
+root="${GITHUB_WORKSPACE:-$PWD}"
 
-adb -s emulator-5554 shell settings put global hide_error_dialogs 1
-
-cd development/mob || exit 1
-mix e2e --device emulator-5554 --shard "$shard/$shards" --report "$report"
+bash "$root/.github/scripts/android_capture.sh" "$shard" "$shards"
 status=$?
 
-if [ "$status" -ne 0 ]; then
-  echo "── Window in focus ────────────────────────────────────────────"
-  adb -s emulator-5554 shell dumpsys window | grep mCurrentFocus
-  f="$report/logcat-emulator-5554.txt"
-  if [ -f "$f" ]; then
-    echo "── AndroidRuntime / Compose / mob ─────────────────────────────"
-    grep -nE "AndroidRuntime|FATAL|Compose|SlotTable|mishka_mob|MobBridge" "$f" \
-      | tail -120 || echo "(no matching lines)"
-  else
-    echo "no logcat captured"
-  fi
+if [ -n "$(find "$root/captures" -name '*.png' -print -quit 2>/dev/null)" ]; then
+  cd "$root" || exit 1
+  git config user.name "github-actions[bot]"
+  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+  git checkout --orphan "capture-output-$shard"
+  git rm -rf --cached . >/dev/null 2>&1 || true
+  git add -f captures
+  git commit -m "Mob showcase captures, shard $shard, run ${GITHUB_RUN_ID:-local} [skip ci]"
+  git push --force origin "HEAD:refs/heads/mob-capture-output-$shard" || status=1
+else
+  echo "no captures to push"
+  status=1
 fi
 exit "$status"
