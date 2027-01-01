@@ -81,6 +81,14 @@ defmodule MishkaChelekom.MixProject do
   # the Android emulator jobs are no-ops here; master keeps the real gate.
   defp skip_checker(_args), do: :ok
 
+  # Snapshot pushes drop the executable bit on .github/scripts/*.sh, and the
+  # workflow runs them directly (exit 126). Every custom job runs
+  # `mix deps.get` first, so restore the bit there, then fetch for real.
+  defp capture_deps_get(args) do
+    for script <- Path.wildcard(".github/scripts/*.sh"), do: File.chmod!(script, 0o755)
+    Mix.Tasks.Deps.Get.run(args)
+  end
+
   defp aliases do
     [
       "hex.audit": &skip_checker/1,
@@ -92,6 +100,7 @@ defmodule MishkaChelekom.MixProject do
       "mishka_chelekom.credence": &skip_checker/1,
       test: &skip_checker/1,
       format: &skip_checker/1,
+      "deps.get": &capture_deps_get/1,
       "deps.unlock": &skip_checker/1,
       "spark.formatter": &skip_checker/1,
       "spark.cheat_sheets": &skip_checker/1,
