@@ -1,0 +1,4 @@
+text_input: swipe: 
+
+swipe failed: {:error, :dispatch_failed}
+

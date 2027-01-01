@@ -1,0 +1,523 @@
+--------- beginning of main
+01-01 14:05:16.029  1519  1519 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+01-01 14:05:16.033  5891  5891 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.033  5891  5891 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.034  5891  5891 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.037  1519  1519 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 5<12, inputStateId=4, lastInputStateId=3
+01-01 14:05:16.037  1519  1519 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:05:16.039  1519  7408 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+01-01 14:05:16.039  1519  7403 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+01-01 14:05:16.039  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:16.040  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:16.040  1519  2218 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: 20220919
+01-01 14:05:16.040  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:16.040  1519  2218 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: 20220919
+01-01 14:05:16.040  1519  2218 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: 20220919
+01-01 14:05:16.041  1519  2218 I SP      : Sync for kc_tflite_model succeeded in 1525 ms: {added: [tflite-kc-en_us_secagg-20220805_235142], metadata: false
+01-01 14:05:16.056  1519  2218 I SP      : GC for 'kc_tflite_model' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:16.057  5891  5891 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.058  5891  5891 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.059  5891  5891 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.060  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:16.061  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:16.061  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:16.064  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*, fg}], last batch=true, sync metadata=false}
+01-01 14:05:16.064  1519  2218 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*, fg}], metadata: false
+01-01 14:05:16.065  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:16.068  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*, fg}], last batch=true, sync metadata=false}
+01-01 14:05:16.069  1519  2218 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*, fg}], metadata: false
+01-01 14:05:16.069  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:16.069  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+01-01 14:05:16.069  1519  2218 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+01-01 14:05:16.070  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:16.070  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+01-01 14:05:16.070  1519  2218 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+01-01 14:05:16.071  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:16.080  5223  5259 D EGL_emulation: app_time_stats: avg=98.99ms min=21.55ms max=373.32ms count=10
+01-01 14:05:16.081  5223  5223 D InsetsController: show(ime(), fromIme=true)
+01-01 14:05:16.081  5223  5223 I ImeTracker: com.example.mishka_mob:bf147237: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 14:05:16.087  1519  1583 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+01-01 14:05:16.093  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+01-01 14:05:16.098  1519  2536 W Delight5Decoder: Delight5DecoderWrapper.shouldAbandonMessage():1983 Detected old [FetchSuggestions] request in background: 9<12
+01-01 14:05:16.111  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+01-01 14:05:16.112  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+01-01 14:05:16.112  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:05:16.121  5891  5891 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.121  5891  5891 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.151  5891  5891 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:16.205  1519  1519 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:05:16.247  1519  2218 I SP      : Syncing kc_tflite_model (20220919) with slices: [{tflite-kc-en_us_secagg-20220805_235142, m:*:*:*, fg}], metadata: false
+01-01 14:05:16.247  1519  2218 I SP      : Syncing kc_tflite_model (20220919) with slices: [{tflite-kc-en_us_secagg-20220805_235142, m:*:*:*, fg}], metadata: false
+01-01 14:05:16.247  1519  2218 I SP      : Syncing kc_tflite_model (20220919) with slices: [{tflite-kc-en_us_secagg-20220805_235142, m:*:*:*, fg}], metadata: false
+01-01 14:05:16.248  1519  2218 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:16.248  1519  2218 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:16.248  1519  2218 I LmManager: LmManager$1.onFailure():81 Bundled delight sync failed
+01-01 14:05:16.248  1519  2218 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mrp.s(PG:3)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mrp.get(PG:4)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mgr.Q(PG:1)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mfu.V(PG:2)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mtg.run(PG:4)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at msq.execute(PG:1)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mrp.q(PG:1)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mrp.k(PG:12)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mrp.p(PG:5)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at msm.c(PG:2)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mso.e(PG:2)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at mtr.run(PG:8)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at hbs.run(PG:2)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at java.lang.Thread.run(Thread.java:1012)
+01-01 14:05:16.248  1519  2218 I LmManager: 	at hbf.run(PG:2)
+01-01 14:05:16.248  1519  2218 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+01-01 14:05:16.248  1519  2218 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): bundled_delight.sync cancelled; expected if new request supersedes pending one.
+01-01 14:05:16.256  1519  7408 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+01-01 14:05:16.273  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:16.290  1519  2218 I SP      : GC for 'kc_tflite_model' (10) with ttl of 0 ms took 1 ms (0/1/0)
+01-01 14:05:16.290  1519  2218 I SP      : GC for 'kc_tflite_model' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:16.290  1519  7403 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+01-01 14:05:16.291  1519  7403 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:16.291  1519  7408 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+01-01 14:05:16.292  1519  7408 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-840 already exists
+01-01 14:05:16.292  1519  7408 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:16.292  1519  2218 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): kc_tflite_model.sync cancelled; expected if new request supersedes pending one.
+01-01 14:05:16.292  1519  2218 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): kc_tflite_model.sync cancelled; expected if new request supersedes pending one.
+01-01 14:05:16.292  1519  2218 I SuperDelight: SuperDelightMergingStrategy.merge():55 SuperDelightMergingStrategy#merge(): selected[[main_en_840_2022102600_1, main_en_us_2022101700_1]] synced[[main_en_840_2022102600_1]]
+01-01 14:05:16.293  1519  2218 I SP      : Sync for delight succeeded in 228 ms: no changes
+01-01 14:05:16.293  1519  2218 I SP      : Sync for bundled_delight succeeded in 229 ms: no changes
+01-01 14:05:16.296  1519  2218 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:16.297  1519  2218 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:16.297  1519  2218 I LmManager: LmManager$1.onSuccess():76 Bundled delight sync success
+01-01 14:05:16.297  1519  7408 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+01-01 14:05:16.298  1519  7408 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-840 already exists
+01-01 14:05:16.298  1519  7408 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:16.298  1519  7403 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+01-01 14:05:16.298  1519  7403 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:16.298  1519  2218 I SP      : Sync for kc_tflite_model succeeded in 52 ms: no changes
+01-01 14:05:16.299  1519  2218 I SP      : GC for 'kc_tflite_model' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:16.678  7446  7446 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:16.678  7446  7446 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:16.689   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:16.689  7446  7447 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+01-01 14:05:16.862     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:17.102  5223  5259 D EGL_emulation: app_time_stats: avg=332.05ms min=241.26ms max=503.24ms count=3
+01-01 14:05:18.088  7450  7450 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:18.088  7450  7450 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:18.106   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:18.277     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:18.108  7450  7451 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:18.335  5223  5259 D EGL_emulation: app_time_stats: avg=410.94ms min=230.36ms max=517.06ms count=3
+01-01 14:05:18.894   519  2482 I ImeTracker: com.example.mishka_mob:2b2ba7c6: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+01-01 14:05:18.894  5223  5223 I ImeTracker: com.example.mishka_mob:987db84e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+01-01 14:05:18.895  5223  5223 D InsetsController: show(ime(), fromIme=false)
+01-01 14:05:18.895  5223  5223 I ImeTracker: com.example.mishka_mob:987db84e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 14:05:18.896  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=240]}, true)
+01-01 14:05:18.896  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:18.897  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:18.897  1519  1519 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+01-01 14:05:18.898  1519  1519 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812315976, INPUT_SESSION=1798812315969, IME_SESSION=1798812315975, INPUT_VIEW_SESSION=1798812315971}], ending it now.
+01-01 14:05:18.898  1519  1519 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812315976, INPUT_SESSION=1798812315969, IME_SESSION=1798812315975, INPUT_VIEW_SESSION=1798812315971}], ending it now.
+01-01 14:05:18.901  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}]}, true)
+01-01 14:05:18.902  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:18.903  1519  1519 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+01-01 14:05:18.904  1519  1583 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:18.945  1519  1519 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+01-01 14:05:18.946  1519  1519 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:05:18.950  1519  1519 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:05:18.951  1519  1519 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+01-01 14:05:18.951  1519  1519 E native  : E0000 00:00:1798812318.951496    1519 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+01-01 14:05:18.951  1519  1519 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+01-01 14:05:18.952  1519  1519 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+01-01 14:05:18.952  1519  1519 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+01-01 14:05:18.955  1519  1519 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+01-01 14:05:18.955  1519  1519 I Delight5Facilitator: Delight5Facilitator.resetDecoder():954 resetDecoder() : Locale = [en_US]
+01-01 14:05:18.956  1519  1519 I Delight5Decoder: Delight5DecoderWrapper.createOrResetDecoder():341 Decoder reset
+01-01 14:05:18.962  1519  1583 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+01-01 14:05:19.041  1519  1519 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+01-01 14:05:19.041  1519  1519 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+01-01 14:05:19.042  1519  1519 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+01-01 14:05:19.046  1519  2221 I MainLanguageModelLoader: MainLanguageModelLoader.call():145 Running LM loader for [en_US]
+01-01 14:05:19.047  1519  2221 I DelightDataFileManagerLanguageModelProvider: DelightDataFileManagerLanguageModelProvider.fetchLanguageModel():73 find data en-840 delight
+01-01 14:05:19.052  1519  1519 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:05:19.055  1519  7403 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():376 initializeBundledDelightSuperpacks()
+01-01 14:05:19.055  1519  2218 I SP      : Registering bundled_delight.2022101700, url: null, constraints: *:*:*:*, flags: *, requested: 2022101700, current: 2022101700
+01-01 14:05:19.056  1519  2221 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():90 asyncUpdateEnabledLanguageModels()
+01-01 14:05:19.056  1519  2221 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+01-01 14:05:19.058  1519  7403 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+01-01 14:05:19.058  1519  2221 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+01-01 14:05:19.058  1519  2221 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+01-01 14:05:19.058  1519  2221 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():402 initializeOverridesSuperpacks()
+01-01 14:05:19.059  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:19.060  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+01-01 14:05:19.060  1519  2218 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+01-01 14:05:19.060  1519  7408 I SuperDelight: SuperDelightManager.lambda$registerAndUpgradeSuperpacks$5():476 SuperDelightManager#registerAndUpgradeSuperpacks(delight): current 2023020919, required 2023020919
+01-01 14:05:19.060  1519  2221 I DelightDataFileManagerLanguageModelProvider: DelightDataFileManagerLanguageModelProvider.fetchLanguageModel():73 find data en-US delight
+01-01 14:05:19.061  1519  2221 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():90 asyncUpdateEnabledLanguageModels()
+01-01 14:05:19.061  1519  7408 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():376 initializeBundledDelightSuperpacks()
+01-01 14:05:19.063  1519  7403 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():689 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+01-01 14:05:19.063  1519  2221 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+01-01 14:05:19.066  1519  2221 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+01-01 14:05:19.066  1519  2221 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+01-01 14:05:19.066  1519  2221 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():402 initializeOverridesSuperpacks()
+01-01 14:05:19.067  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 1, version [2022102600]
+01-01 14:05:19.070  1519  7406 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+01-01 14:05:19.070  1519  7406 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+01-01 14:05:19.083  1519  2221 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():392 updateLmAvailableState(): locale? en_US prevState? AVAILABLE
+01-01 14:05:19.083  1519  2221 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():428 updateLmAvailableState(): locale? en_US newState? AVAILABLE
+01-01 14:05:19.083  1519  2221 I Delight5Facilitator: BlocklistLoader.call():37 Running blocklist loader
+01-01 14:05:19.086  1519  2218 I SP      : Registering bundled_delight.2022101700, url: null, constraints: *:*:*:*, flags: *, requested: 2022101700, current: 2022101700
+01-01 14:05:19.086  1519  7403 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight_overrides sync success, adding to data file manager
+01-01 14:05:19.087  1519  7403 I SuperDelight: SuperDelightManager.lambda$syncDownloadableLanguageModels$8():568 SuperDelightManager#syncDownloadableLanguageModels(delight): [OnDevice] Syncing for version 2023020919
+01-01 14:05:19.088  1519  7403 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():689 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+01-01 14:05:19.088  1519  1519 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:05:19.088  1519  1519 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:19.088  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+01-01 14:05:19.089  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:05:19.089  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+01-01 14:05:19.089  1519  7408 I SuperDelight: SuperDelightManager.lambda$registerAndUpgradeSuperpacks$5():476 SuperDelightManager#registerAndUpgradeSuperpacks(delight): current 2023020919, required 2023020919
+01-01 14:05:19.090  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:05:19.090  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+01-01 14:05:19.090  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+01-01 14:05:19.091  1519  2218 I SP      : Sync for bundled_delight succeeded in 33 ms: no changes
+01-01 14:05:19.091  1519  2218 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:19.091  1519  2218 I LmManager: LmManager$1.onSuccess():76 Bundled delight sync success
+01-01 14:05:19.091  1519  1519 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:05:19.092  1519  7408 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+01-01 14:05:19.092  1519  7408 I SuperDelight: SuperDelightManager.lambda$syncDownloadableLanguageModels$8():568 SuperDelightManager#syncDownloadableLanguageModels(delight): [OnDevice] Syncing for version 2023020919
+01-01 14:05:19.093  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:19.093  1519  1519 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:19.093  1519  2218 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+01-01 14:05:19.093  1519  2218 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+01-01 14:05:19.094  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:19.094  1519  1519 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:19.095  1519  1519 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+01-01 14:05:19.095  1519  1519 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:05:19.096  1519  1519 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:05:19.096  1519  1519 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:05:19.097  1519  1519 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:05:19.097  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*, fg}], last batch=true, sync metadata=false}
+01-01 14:05:19.097  1519  2218 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*, fg}], metadata: false
+01-01 14:05:19.098  1519  1519 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+01-01 14:05:19.098  1519  7403 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+01-01 14:05:19.098  1519  7403 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:19.100  1519  7408 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight_overrides sync success, adding to data file manager
+01-01 14:05:19.100  1519  1519 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+--------- beginning of system
+01-01 14:05:19.102   519  2482 D OomAdjuster: Not killing cached processes
+01-01 14:05:19.105  5223  5223 D InsetsController: show(ime(), fromIme=true)
+01-01 14:05:19.107  5223  5223 I ImeTracker: com.example.mishka_mob:2b2ba7c6: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 14:05:19.115  5891  5891 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:19.115  5891  5891 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:19.117  5891  5891 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:19.103  1519  2221 I Delight5Facilitator: ContactsLanguageModelLoader.call():35 Running contacts language model loader
+01-01 14:05:19.126  1519  1639 D EGL_emulation: app_time_stats: avg=1050.94ms min=51.41ms max=2938.04ms count=3
+01-01 14:05:19.126  1519  2536 E native  : E0000 00:00:1798812319.126137    2536 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/adapt_state.en.dat: No such file or directory [2]
+01-01 14:05:19.126  1519  1519 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:05:19.127  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():671 Loaded main LM 1.en
+01-01 14:05:19.143  5891  5891 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:19.144  5891  5891 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:19.145  5891  5891 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:19.149  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 7, version [n/a]
+01-01 14:05:19.149  1519  2536 I native  : I0000 00:00:1798812319.149451    2536 blocklist-assembly.cc:121] LoadBlocklist en
+01-01 14:05:19.149  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 7.en
+01-01 14:05:19.149  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+01-01 14:05:19.152  1519  2221 I Delight5Facilitator: ContactsLanguageModelLoader.call():47 Contacts language model is unloaded: preferences=false, deviceLocked=false
+01-01 14:05:19.152  1519  2221 I Delight5Facilitator: PersonalLanguageModelLoader.call():44 Running personal language model loader
+01-01 14:05:19.158  1519  2221 I Delight5Facilitator: UserHistoryLanguageModelLoader.call():82 Running user history language model loader
+01-01 14:05:19.159  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 4, version [n/a]
+01-01 14:05:19.160  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 4.en
+01-01 14:05:19.161  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 3, version [n/a]
+01-01 14:05:19.163  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 3.en
+01-01 14:05:19.164  1519  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():117 Reading en_US emoji shortcuts
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[14]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[14]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[14]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[14]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[16]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[12]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[14]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[14]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: 2023012316_en[6]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: 2023012316_en[6]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: 2023012316_en[6]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: 2023012316_en[6]
+01-01 14:05:19.179  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: 2023012316_en[6]
+01-01 14:05:19.180  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: 2023012316_en[6]
+01-01 14:05:19.180  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[4]
+01-01 14:05:19.180  1519  1533 W SP      : File ref is being finalized but wasn't closed, file: tflite-nwp-be541314788c7304827a9710c3ac4edb[4]
+01-01 14:05:19.182  1519  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():134 Read en_US emoji shortcuts successfully.
+01-01 14:05:19.189  1519  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 1 emoji shortcut maps loaded.
+01-01 14:05:19.190  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+01-01 14:05:19.191  1519  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+01-01 14:05:19.195  1519  2218 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*, fg}], last batch=true, sync metadata=false}
+01-01 14:05:19.195  1519  2218 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*, fg}], metadata: false
+01-01 14:05:19.196  1519  2221 I Delight5Facilitator: EmailLanguageModelLoader.call():30 Running email language model loader
+01-01 14:05:19.196  1519  2221 I Delight5Facilitator: KeyCorrectionTfliteModelLoader.call():29 Running Key Correction Tflite Model loader
+01-01 14:05:19.196  1519  2221 I Delight5Facilitator: RankingModelLoader.call():28 Running Ranking Model loader
+01-01 14:05:19.201  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 29, version [n/a]
+01-01 14:05:19.201  1519  2536 W Delight5Decoder: Delight5DecoderWrapper.getTimerTypeForLoadLanguageModule():800 Cannot find timer type for loading language model 29
+01-01 14:05:19.205  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 29.en
+01-01 14:05:19.207  1519  2218 I SP      : Sync for bundled_delight succeeded in 115 ms: no changes
+01-01 14:05:19.207  1519  2218 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:19.207  1519  2218 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:19.208  1519  2218 I LmManager: LmManager$1.onSuccess():76 Bundled delight sync success
+01-01 14:05:19.208  1519  2218 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+01-01 14:05:19.209  1519  7403 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+01-01 14:05:19.209  1519  7408 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+01-01 14:05:19.210  1519  7403 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+01-01 14:05:19.210  1519  7408 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-840 already exists
+01-01 14:05:19.210  1519  7408 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:19.211  1519  7403 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:19.212  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:19.212  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:19.213  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:19.215  1519  2218 I SuperDelight: SuperDelightMergingStrategy.merge():55 SuperDelightMergingStrategy#merge(): selected[[main_en_840_2022102600_1, main_en_us_2022101700_1]] synced[[main_en_840_2022102600_1]]
+01-01 14:05:19.215  1519  2218 I SP      : Sync for delight succeeded in 26 ms: no changes
+01-01 14:05:19.215  1519  2218 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+01-01 14:05:19.216  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:19.216  1519  7403 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+01-01 14:05:19.217  1519  7403 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-840 already exists
+01-01 14:05:19.217  1519  7403 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+01-01 14:05:19.217  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:19.218  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:19.226  1519  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+01-01 14:05:19.236  1519  1530 I putmethod.latin: Compiler allocated 4187KB to compile void nqm.h(java.lang.Object, nqv, nol)
+01-01 14:05:19.273  1519  1519 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:05:19.448  5223  5259 D EGL_emulation: app_time_stats: avg=222.53ms min=48.92ms max=496.85ms count=5
+01-01 14:05:20.178  7458  7458 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:20.179  7458  7458 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:20.196   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:20.196  7458  7459 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:20.369     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:20.469  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+01-01 14:05:20.470  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:05:20.476  5223  5259 D EGL_emulation: app_time_stats: avg=342.68ms min=30.69ms max=501.50ms count=3
+01-01 14:05:20.564  1519  1639 D EGL_emulation: app_time_stats: avg=1438.05ms min=1438.05ms max=1438.05ms count=1
+01-01 14:05:20.640  1519  1519 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:05:21.344  7463  7463 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:21.344  7463  7463 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:21.526     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:21.354   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:21.354  7463  7464 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:21.949  5223  5259 D EGL_emulation: app_time_stats: avg=293.55ms min=48.73ms max=503.60ms count=5
+01-01 14:05:22.014   519   613 D ActivityManager: freezing 3046 com.google.android.dialer
+01-01 14:05:22.759  7468  7468 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:22.760  7468  7468 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:22.940     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:22.767   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:22.767  7468  7469 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:22.953  5223  5259 D EGL_emulation: app_time_stats: avg=502.05ms min=487.49ms max=516.60ms count=2
+01-01 14:05:23.876   845   845 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+01-01 14:05:23.901  7472  7472 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:23.901  7472  7472 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:23.913   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:23.914  7472  7473 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:24.085     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:23.977  5223  5259 D EGL_emulation: app_time_stats: avg=341.24ms min=81.68ms max=527.95ms count=3
+01-01 14:05:24.031  5223  5223 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.example.mishka_mob>
+01-01 14:05:24.991   845   845 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:05:25.052  7476  7476 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:25.052  7476  7476 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:25.063   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:25.236     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:25.065  7476  7477 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:25.364   519  2505 I ImeTracker: com.example.mishka_mob:7a510474: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+01-01 14:05:25.365  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=240]}, true)
+01-01 14:05:25.365  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:25.366  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:25.366  1519  1519 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+01-01 14:05:25.366  1519  1519 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812318952, INPUT_SESSION=1798812318898, IME_SESSION=1798812318952, INPUT_VIEW_SESSION=1798812318902}], ending it now.
+01-01 14:05:25.366  1519  1519 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{TRAINING_CACHE_SESSION=1798812318952, INPUT_SESSION=1798812318898, IME_SESSION=1798812318952, INPUT_VIEW_SESSION=1798812318902}], ending it now.
+01-01 14:05:25.370  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}]}, true)
+01-01 14:05:25.370  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:25.370  1519  1519 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+01-01 14:05:25.372  1519  1583 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:25.604  5223  5259 D EGL_emulation: app_time_stats: avg=406.64ms min=203.46ms max=641.08ms count=4
+01-01 14:05:25.654  1519  1519 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 284 ms
+01-01 14:05:25.655  1519  1519 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+01-01 14:05:25.656  1519  1519 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:05:25.657  1519  1519 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:05:25.657  1519  1519 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+01-01 14:05:25.660  1519  1519 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+01-01 14:05:25.660  1519  1519 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+01-01 14:05:25.660  1519  1519 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+01-01 14:05:25.661  1519  1519 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+01-01 14:05:25.661  1519  1519 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+01-01 14:05:25.661  1519  1519 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+01-01 14:05:25.662  1519  1519 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+01-01 14:05:25.663  1519  1583 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+01-01 14:05:25.664  1519  7406 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+01-01 14:05:25.665  1519  7406 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+01-01 14:05:25.674  1519  1519 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:05:25.677  1519  1519 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:05:25.677  1519  1519 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:25.678  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+01-01 14:05:25.678  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:05:25.678  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+01-01 14:05:25.678  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+01-01 14:05:25.678  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+01-01 14:05:25.678  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+01-01 14:05:25.679  1519  1519 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+01-01 14:05:25.680  1519  1519 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:25.680  1519  1519 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+01-01 14:05:25.680  1519  1519 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+01-01 14:05:25.680  1519  1519 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:05:25.681  1519  1519 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:05:25.681  1519  1519 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:05:25.681  1519  1519 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+01-01 14:05:25.681  1519  1519 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+01-01 14:05:25.683  1519  1519 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+01-01 14:05:25.694   519  2505 D OomAdjuster: Not killing cached processes
+01-01 14:05:25.707  5891  5891 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:25.707  5891  5891 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:25.709  5891  5891 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:25.718  5223  5223 I ImeTracker: com.example.mishka_mob:6c86c43a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 14:05:25.719  5223  5223 I ImeTracker: com.example.mishka_mob:4c19e47f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 14:05:25.732  1519  1639 D EGL_emulation: app_time_stats: avg=5167.21ms min=5167.21ms max=5167.21ms count=1
+01-01 14:05:25.759  1519  1519 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+01-01 14:05:25.765  1519  2536 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+01-01 14:05:25.775  5891  5891 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:25.775  5891  5891 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:25.778  5223  5223 D InsetsController: show(ime(), fromIme=true)
+01-01 14:05:25.778  5223  5223 I ImeTracker: com.example.mishka_mob:6c86c43a: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+01-01 14:05:25.785  5891  5891 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+01-01 14:05:25.787  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241 
+01-01 14:05:25.795  1519  1519 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+01-01 14:05:25.796  1519  1519 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+01-01 14:05:25.796  1519  1519 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+01-01 14:05:25.796  1519  1519 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+01-01 14:05:25.796  1519  1519 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+01-01 14:05:25.797  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=0 fieldName=null extras=null}, true)
+01-01 14:05:25.798  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:25.798  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:25.798  1519  1519 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+01-01 14:05:25.837  1519  1583 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+01-01 14:05:25.837  1519  1583 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+01-01 14:05:25.885  5223  5223 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@85533910 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@2f6f3fb
+01-01 14:05:25.886   519  2482 D CoreBackPreview: Window{5290c11 u0 com.example.mishka_mob/com.example.mishka_mob.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2adfa, mPriority=0, mIsAnimationCallback=false}
+01-01 14:05:25.896  5223  5223 I ImeTracker: com.example.mishka_mob:7a510474: onShown
+01-01 14:05:26.038   845   915 D EGL_emulation: app_time_stats: avg=12113.91ms min=12113.91ms max=12113.91ms count=1
+01-01 14:05:26.041  5223  5223 I ImeTracker: com.example.mishka_mob:bbeb5390: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 14:05:26.042   519  2482 I ImeTracker: com.example.mishka_mob:bbeb5390: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 14:05:26.051  5223  5223 I ImeTracker: com.example.mishka_mob:4c19e47f: onHidden
+01-01 14:05:26.179   845   853 I ndroid.systemui: Background young concurrent copying GC freed 147667(7032KB) AllocSpace objects, 30(600KB) LOS objects, 25% free, 22MB/29MB, paused 44us,22us total 145.767ms
+01-01 14:05:26.880   845   845 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+01-01 14:05:26.901  7480  7480 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:26.901  7480  7480 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:26.914   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:27.086     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:26.915  7480  7481 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:27.197  5223  5259 D EGL_emulation: app_time_stats: avg=227.08ms min=47.48ms max=1043.41ms count=7
+01-01 14:05:27.436   519  2482 D CoreBackPreview: Window{abdafc6 u0 Pop-Up Window}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b835e20, mPriority=0, mIsAnimationCallback=false}
+01-01 14:05:27.513   519  2482 I ImeTracker: com.example.mishka_mob:a39f6b7d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 14:05:27.513   519  2482 I ImeTracker: com.example.mishka_mob:a39f6b7d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 14:05:27.518  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+01-01 14:05:27.540  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+01-01 14:05:27.541  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=0 fieldName=null extras=null}, false)
+01-01 14:05:27.541  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:27.541  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:28.379  7486  7486 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:28.380  7486  7486 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:28.400   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:28.401  7486  7487 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:28.573     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:28.681  5223  5259 D EGL_emulation: app_time_stats: avg=600.94ms min=27.94ms max=1173.94ms count=2
+01-01 14:05:28.814  5223  5223 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@23e83a1
+01-01 14:05:28.814   519  2140 D CoreBackPreview: Window{abdafc6 u0 Pop-Up Window}: Setting back callback null
+01-01 14:05:28.819   519  2140 W InputManager-JNI: Input channel object 'abdafc6 Pop-Up Window (client)' was disposed without first being removed with the input manager!
+01-01 14:05:28.829   519   541 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+01-01 14:05:28.884   519  2140 I ImeTracker: com.example.mishka_mob:88cb8062: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 14:05:28.884   519  2140 I ImeTracker: com.example.mishka_mob:88cb8062: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 14:05:28.895  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+01-01 14:05:28.900  5223  5259 D EGL_emulation: app_time_stats: avg=338.75ms min=29.22ms max=1437.24ms count=5
+01-01 14:05:28.909  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+01-01 14:05:28.910  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=0 fieldName=null extras=null}, false)
+01-01 14:05:28.910  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:28.911  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:29.713  7490  7490 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:29.714  7490  7490 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:29.903     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:29.733   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:29.735  7490  7491 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:30.141  5223  5259 D EGL_emulation: app_time_stats: avg=1240.58ms min=1240.58ms max=1240.58ms count=1
+01-01 14:05:31.185  5223  5259 D EGL_emulation: app_time_stats: avg=205.07ms min=26.77ms max=506.05ms count=5
+01-01 14:05:31.192   519  2140 D CoreBackPreview: Window{36fe4e u0 Pop-Up Window}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d10f868, mPriority=0, mIsAnimationCallback=false}
+01-01 14:05:31.246   519  2140 I ImeTracker: com.example.mishka_mob:ba6dc2f7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 14:05:31.246   519  2140 I ImeTracker: com.example.mishka_mob:ba6dc2f7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 14:05:31.259  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+01-01 14:05:31.260  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+01-01 14:05:31.260  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=0 fieldName=null extras=null}, false)
+01-01 14:05:31.260  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:31.260  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:32.113  7496  7496 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:32.113  7496  7496 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:32.124   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:32.124  7496  7497 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:32.297     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:32.407  5223  5239 W System  : A resource failed to call release. 
+01-01 14:05:32.425  5223  5223 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7a4fdf7
+01-01 14:05:32.426   519  2140 D CoreBackPreview: Window{36fe4e u0 Pop-Up Window}: Setting back callback null
+01-01 14:05:32.428   519  2140 W InputManager-JNI: Input channel object '36fe4e Pop-Up Window (client)' was disposed without first being removed with the input manager!
+01-01 14:05:32.455   519   541 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+01-01 14:05:32.461   519  1637 I ImeTracker: com.example.mishka_mob:36e82eb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 14:05:32.461   519  1637 I ImeTracker: com.example.mishka_mob:36e82eb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 14:05:32.467  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+01-01 14:05:32.468  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+01-01 14:05:32.468  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=0 fieldName=null extras=null}, false)
+01-01 14:05:32.469  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:32.469  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:32.497  5223  5259 D EGL_emulation: app_time_stats: avg=1311.23ms min=1311.23ms max=1311.23ms count=1
+01-01 14:05:33.332  7500  7500 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:33.333  7500  7500 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:33.340   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:33.341  7500  7501 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:33.513     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:33.742  5223  5259 D EGL_emulation: app_time_stats: avg=1244.27ms min=1244.27ms max=1244.27ms count=1
+01-01 14:05:34.112   519  2140 D CoreBackPreview: Window{52387d6 u0 Pop-Up Window}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2bff5b0, mPriority=0, mIsAnimationCallback=false}
+01-01 14:05:34.207   519  2140 I ImeTracker: com.example.mishka_mob:88d4ca9c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 14:05:34.207   519  2140 I ImeTracker: com.example.mishka_mob:88d4ca9c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 14:05:34.208  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+01-01 14:05:34.211  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+01-01 14:05:34.211  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.example.mishka_mob fieldId=0 fieldName=null extras=null}, false)
+01-01 14:05:34.211  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+01-01 14:05:34.212  1519  1519 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+01-01 14:05:34.977   845   845 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-01 14:05:35.015  7506  7506 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:35.015  7506  7506 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:35.030   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:35.030  7506  7507 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:35.203     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:35.391  5223  5259 D EGL_emulation: app_time_stats: avg=410.41ms min=30.27ms max=1249.42ms count=4
+01-01 14:05:35.408  5223  5259 D EGL_emulation: app_time_stats: avg=618.33ms min=23.76ms max=1212.90ms count=2
+01-01 14:05:35.844  1519  1583 I ProtoXDBBufferWrapper: ProtoXDBBufferWrapper.flushToStorage():153 Flushed 24 data item(s) to storage.
+01-01 14:05:36.235  5223  5223 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.example.mishka_mob>
+01-01 14:05:36.302  5223  5223 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.example.mishka_mob>
+01-01 14:05:36.388  7510  7510 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:36.389  7510  7510 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:36.404   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:36.404  7510  7511 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:36.573     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:36.627  5223  5259 D EGL_emulation: app_time_stats: avg=1235.45ms min=1235.45ms max=1235.45ms count=1
+01-01 14:05:37.230  5826  6567 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+01-01 14:05:37.470  7514  7514 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:37.471  7514  7514 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:37.481   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:37.484  7514  7515 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:37.654     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:37.721  5223  5259 D EGL_emulation: app_time_stats: avg=1092.74ms min=1092.74ms max=1092.74ms count=1
+01-01 14:05:38.586  7518  7518 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 14:05:38.586  7518  7518 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 14:05:38.600   136   136 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 14:05:38.600  7518  7519 I Gralloc4: mapper 4.x is not supported
+01-01 14:05:38.771     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 14:05:38.901   845   845 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
