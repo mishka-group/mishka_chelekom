@@ -73,7 +73,10 @@ defmodule MishkaMob.MixProject do
 
   # Only the device capture test runs; every other test invocation is skipped.
   defp capture_test(args) do
-    if "--only" in args and "device" in args do
+    # The e2e runner spawns `mix test --only device ... capture_test.exs`;
+    # MOB_CAPTURE_DIR is the capture script's own gate, so either signal
+    # runs the real test task. Every other test invocation is skipped.
+    if ("--only" in args and "device" in args) or System.get_env("MOB_CAPTURE_DIR") do
       Mix.Tasks.Test.run(args)
     else
       :ok

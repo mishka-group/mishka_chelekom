@@ -414,8 +414,17 @@ defmodule MishkaMob.Device.CaptureTest do
 
   defp capture(name, slug, steps) do
     case System.get_env("MOB_CAPTURE_DIR") do
-      nil -> :ok
-      dir -> if in_shard?(name), do: run_capture(dir, name, slug, steps), else: :ok
+      nil ->
+        IO.puts("capture #{name}: MOB_CAPTURE_DIR unset, skipping")
+        :ok
+
+      dir ->
+        if in_shard?(name) do
+          IO.puts("capture #{name} (#{slug}) -> #{dir}")
+          run_capture(dir, name, slug, steps)
+        else
+          :ok
+        end
     end
   end
 
@@ -452,6 +461,11 @@ defmodule MishkaMob.Device.CaptureTest do
   rescue
     e ->
       log_failure(dir, name, Exception.message(e))
+      # Whatever is on screen when it broke is the best diagnosis; a failed
+      # fresh_page otherwise leaves zero PNGs and no clue.
+      failed_out = Path.join(dir, name)
+      File.mkdir_p!(failed_out)
+      shot(failed_out, "00-failed")
       :ok
   end
 
@@ -469,20 +483,38 @@ defmodule MishkaMob.Device.CaptureTest do
     swipe({w * x1, h * y1}, {w * x2, h * y2})
   end
 
-  defp shot(out, label) do
+  # A real PNG (magic bytes), not just a big reply: a blank/black frame
+  # compresses under any size floor, and adb can print errors to stdout.
+  # Retry a few times; a transient screencap failure must not zero a shard.
+  defp shot(out, label, attempts \\ 3) do
     Process.sleep(700)
     serial = System.get_env("ANDROID_SERIAL", "emulator-5554")
 
-    case System.cmd("adb", ["-s", serial, "exec-out", "screencap", "-p"],
-           stderr_to_stdout: false
-         ) do
-      {png, 0} when byte_size(png) > 10_000 ->
+    result =
+      try do
+        System.cmd("adb", ["-s", serial, "exec-out", "screencap", "-p"],
+          stderr_to_stdout: false
+        )
+      rescue
+        e -> {Exception.message(e), -1}
+      end
+
+    case result do
+      {<<137, 80, 78, 71, _::binary>> = png, 0} when byte_size(png) > 1_000 ->
         File.write!(Path.join(out, label <> ".png"), png)
+
+      {png, status} when attempts > 1 ->
+        IO.puts(
+          "screencap #{label}: status #{status}, #{byte_size(png)} bytes, retrying"
+        )
+
+        shot(out, label, attempts - 1)
 
       {png, status} ->
         File.write!(
           Path.join(out, label <> ".failed.txt"),
-          "screencap status #{status}, #{byte_size(png)} bytes"
+          "screencap status #{status}, #{byte_size(png)} bytes, " <>
+            "head: #{inspect(binary_part(png, 0, min(byte_size(png), 120)))}"
         )
     end
   end
