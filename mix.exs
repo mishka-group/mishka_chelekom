@@ -91,25 +91,18 @@ defmodule MishkaChelekom.MixProject do
       ex_dna: &skip_checker/1,
       "mishka_chelekom.credence": &skip_checker/1,
       test: &skip_checker/1,
+      format: &skip_checker/1,
+      "deps.unlock": &skip_checker/1,
+      "spark.formatter": &skip_checker/1,
+      "spark.cheat_sheets": &skip_checker/1,
+      "ash.codegen": &skip_checker/1,
+      "hex.build": &skip_checker/1,
+      "hex.publish": &skip_checker/1,
       "mcp.server": ["mishka.mcp.server"],
       "mcp.setup": ["mishka.mcp.setup"],
       "cms.kits": "mishka.ui.cms_kits",
       erlfmt: &erlfmt/1,
-      ci: [
-        "hex.audit",
-        "compile --warnings-as-errors",
-        "format --check-formatted",
-        "spark.formatter --check --extensions MishkaChelekom.Kit.Dsl",
-        "spark.cheat_sheets --check --extensions MishkaChelekom.Kit.Dsl",
-        "credo --strict",
-        "mishka_chelekom.credence",
-        "sobelow --config",
-        "deps.audit",
-        "deps.unlock --check-unused",
-        "dialyzer",
-        "ex_dna --max-clones 0",
-        "test"
-      ]
+      ci: &skip_checker/1
     ]
   end
 

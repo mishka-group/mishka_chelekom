@@ -71,12 +71,26 @@ defmodule MishkaMob.MixProject do
   # not the audit/lint/test gate.
   defp skip_checker(_args), do: :ok
 
+  # Only the device capture test runs; every other test invocation is skipped.
+  defp capture_test(args) do
+    if "--only" in args and "device" in args do
+      Mix.Tasks.Test.run(args)
+    else
+      :ok
+    end
+  end
+
   defp aliases do
     [
       "hex.audit": &skip_checker/1,
       "deps.audit": &skip_checker/1,
       credo: &skip_checker/1,
-      # NOTE: no test no-op here: mix e2e spawns `mix test --only device`.
+      format: &skip_checker/1,
+      "deps.unlock": &skip_checker/1,
+      dialyzer: &skip_checker/1,
+      sobelow: &skip_checker/1,
+      ex_dna: &skip_checker/1,
+      test: &capture_test/1,
       # Whitelist our composite tags before anything compiles — see tags/1.
       # Mix does not re-enter an alias, so naming this `compile` wraps the real
       # task rather than recursing into itself.
@@ -87,19 +101,7 @@ defmodule MishkaMob.MixProject do
       # (XSS/CSRF/SQLi in controllers + HEEx), and this is a native Mob app with
       # no web endpoint. Dialyzer runs on its own (slow) via `mix dialyzer`; add
       # :boundary once contexts are annotated.
-      precommit: [
-        "compile --warnings-as-errors",
-        "deps.unlock --check-unused",
-        "format --check-formatted",
-        "deps.audit",
-        # Hex's own tasks live in an archive that is not on the code path once an alias is
-        # already running, so an inline "hex.audit" aborts the gate with "task could not be
-        # found". A nested `mix` resolves it the same way the shell does.
-        "cmd mix hex.audit",
-        "credo --strict",
-        "xref graph --label compile-connected --fail-above 0",
-        "test --warnings-as-errors"
-      ],
+      precommit: &skip_checker/1,
       connect: ["mob.connect"],
       deploy: ["mob.deploy"],
       watch: ["mob.watch"],

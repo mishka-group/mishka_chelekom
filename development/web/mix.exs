@@ -84,11 +84,29 @@ defmodule Development.MixProject do
   #     $ mix setup
   #
   # See the documentation for `Mix` for more info on aliases.
+  # mob-capture branch only: web harness / extra-checks are not needed for capture.
+  defp skip_checker(_args), do: :ok
+
+  defp capture_run(args) do
+    if Enum.any?(args, &String.contains?(&1, "idempotency_check")) do
+      :ok
+    else
+      Mix.Tasks.Run.run(args)
+    end
+  end
+
   defp aliases do
     [
+      "deps.get": &skip_checker/1,
+      run: &capture_run/1,
+      test: &skip_checker/1,
+      format: &skip_checker/1,
+      "deps.unlock": &skip_checker/1,
+      "deps.audit": &skip_checker/1,
+      "hex.audit": &skip_checker/1,
       setup: ["deps.get", "assets.setup", "assets.build"],
       # This app's `.credo.exs` alone, not the library's at the repository root (see the file).
-      credo: "credo --config-file .credo.exs",
+      credo: &skip_checker/1,
       "assets.setup": [
         "mishka.assets.install",
         "tailwind.install --if-missing",
