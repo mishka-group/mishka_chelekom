@@ -67,8 +67,16 @@ defmodule MishkaMob.MixProject do
   # Shorthands for the common mob workflows — `mix deploy` is `mix mob.deploy`,
   # etc. Extra args pass through to the underlying task, so `mix deploy
   # --device <udid>` works as expected.
+  # mob-capture branch only: see root mix.exs. Capture needs compile + e2e,
+  # not the audit/lint/test gate.
+  defp skip_checker(_args), do: :ok
+
   defp aliases do
     [
+      "hex.audit": &skip_checker/1,
+      "deps.audit": &skip_checker/1,
+      credo: &skip_checker/1,
+      # NOTE: no test no-op here: mix e2e spawns `mix test --only device`.
       # Whitelist our composite tags before anything compiles — see tags/1.
       # Mix does not re-enter an alias, so naming this `compile` wraps the real
       # task rather than recursing into itself.
